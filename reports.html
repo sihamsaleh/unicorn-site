@@ -20,7 +20,7 @@
 <meta name="twitter:site" content="@unicorn_1sa">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="https://sihamsaleh.github.io/unicorn-site/llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://sihamsaleh.github.io/unicorn-site/#org", "name": "مجموعة يونيكورن للاستشارات والاستثمارات", "alternateName": ["Unicorn Group", "يونيكورن"], "url": "https://sihamsaleh.github.io/unicorn-site/", "logo": "https://sihamsaleh.github.io/unicorn-site/assets/img/logo-white.png", "image": "https://sihamsaleh.github.io/unicorn-site/assets/img/hero-1.jpg", "description": "جهة سعودية مقرّها المدينة المنورة متخصصة في سوق المدينة العقاري: تقارير أسبوعية وشهرية، واستشارات مالية واستراتيجية، واستشارات التطوير العقاري، والتقييم الصناعي", "email": "PR@unicorn.com.sa", "address": {"@type": "PostalAddress", "streetAddress": "8991 هانئ بن سعيد النخعي، المذينب", "addressLocality": "المدينة المنورة", "postalCode": "42381", "addressCountry": "SA"}, "areaServed": {"@type": "City", "name": "المدينة المنورة"}, "knowsAbout": ["سوق المدينة المنورة العقاري", "الاستشارات المالية", "دراسات الجدوى", "التطوير العقاري", "التقييم الصناعي"], "contactPoint": [{"@type": "ContactPoint", "contactType": "العلاقات العامة", "email": "PR@unicorn.com.sa"}], "sameAs": ["https://www.linkedin.com/company/unicorn-ksa", "https://x.com/unicorn_1sa"]}, {"@type": "WebPage", "@id": "https://sihamsaleh.github.io/unicorn-site/reports.html", "url": "https://sihamsaleh.github.io/unicorn-site/reports.html", "name": "الدراسات والتقارير | مجموعة يونيكورن", "description": "تقارير أسبوعية وشهرية وخاصة عن سوق المدينة المنورة العقاري", "inLanguage": "ar", "isPartOf": {"@id": "https://sihamsaleh.github.io/unicorn-site/#site"}, "about": {"@id": "https://sihamsaleh.github.io/unicorn-site/#org"}}]}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261129020405">
+<link rel="stylesheet" href="assets/css/site.css?v=20261129021521">
 </head>
 <body>
 <a class="skip" href="#top">انتقل إلى المحتوى</a>
@@ -303,12 +303,18 @@
 <script>
 (function(){
   var tb=document.querySelector('.rt-tb');if(!tb)return;
+  var pns=document.querySelector('.rt-pns'),mq=matchMedia('(max-width:760px)');
   var bs=[].slice.call(tb.querySelectorAll('[role="tab"]'));
-  function sel(b,focus){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});if(focus)b.focus()}
+  function pn(b){return document.getElementById(b.getAttribute('aria-controls'))}
+  function sel(b,focus){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=(on||!b&&x===bs[0])?0:-1;pn(x).hidden=!on});if(focus&&b)b.focus()}
+  /* phone: each panel sits under its own button, so the tapped card opens in place */
+  function place(){bs.forEach(function(b){var p=pn(b);if(mq.matches)b.after(p);else pns.appendChild(p)});tb.classList.toggle('rt-acc',mq.matches);
+    if(!mq.matches&&!bs.some(function(b){return b.getAttribute('aria-selected')==='true'}))sel(bs[0])}
   bs.forEach(function(b,i){
-    b.addEventListener('click',function(){sel(b)});
+    b.addEventListener('click',function(){if(mq.matches&&b.getAttribute('aria-selected')==='true'){sel(null);return}sel(b)});
     b.addEventListener('keydown',function(e){var j=e.key==='ArrowDown'||e.key==='ArrowLeft'?i+1:e.key==='ArrowUp'||e.key==='ArrowRight'?i-1:null;if(j===null)return;e.preventDefault();sel(bs[(j+bs.length)%bs.length],true)});
   });
+  place();(mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place));
 })();
 </script>
 <script>
@@ -319,6 +325,9 @@
   var cnt=document.getElementById('rp-count'),empty=document.getElementById('rp-empty'),clr=document.getElementById('rp-clear'),fg=document.querySelector('.rp-f'),md=document.querySelector('.rp-md');
   var KN={w:'أسبوعية',m:'شهرية',s:'خاصة'},f='all',sel=null;
   function card(t){return document.getElementById(t.getAttribute('data-for'))}
+  /* phone: the open release sits right under its date in the timeline */
+  var mq=matchMedia('(max-width:900px)');
+  function place(){cards.forEach(function(c){list.appendChild(c)});if(mq.matches&&sel&&!sel.hidden&&!card(sel).hidden)sel.after(card(sel));md.classList.toggle('rp-acc',mq.matches)}
   function norm(t){return (t||'').toLowerCase().replace(/[ـً-ْ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
   cards.forEach(function(c){c._s=norm(c.getAttribute('data-s'))});
   var counts={};cards.forEach(function(c){var k=c.getAttribute('data-k');counts[k]=(counts[k]||0)+1});var keys=Object.keys(counts);
@@ -330,10 +339,10 @@
   function select(t,opts){
     opts=opts||{};sel=t;
     tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;card(x).hidden=!on});
-    var c=card(t);c.classList.remove('rp-in');void c.offsetWidth;c.classList.add('rp-in');
+    var c=card(t);c.classList.remove('rp-in');void c.offsetWidth;c.classList.add('rp-in');place();
     if(opts.focus)t.focus();
     if(opts.hash){try{history.replaceState(null,'','#'+c.id)}catch(e){}}
-    if(opts.scroll&&matchMedia('(max-width:900px)').matches)c.scrollIntoView({behavior:'smooth',block:'start'});
+    if(opts.scroll&&mq.matches)t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   }
   function apply(){
     var words=norm(q.value).split(' ').filter(Boolean),vis=[];
@@ -341,19 +350,20 @@
     tabs.slice().sort(function(a,b){var d=card(a).getAttribute('data-d').localeCompare(card(b).getAttribute('data-d'));return sS.value==='old'?d:-d}).forEach(function(t){tl.appendChild(t)});
     vis=tabs.filter(function(t){return !t.hidden}).sort(function(a,b){return [].indexOf.call(tl.children,a)-[].indexOf.call(tl.children,b)});
     var n=vis.length;empty.hidden=n>0;md.hidden=n===0;cnt.textContent=word(n)+(n<cards.length?' من '+cards.length:'');clr.hidden=!dirty();
-    if(n&&(!sel||sel.hidden))select(vis[0]);
+    if(n&&(!sel||sel.hidden))select(vis[0]);else place();
   }
   q.addEventListener('input',apply);[yS,mS,sS].forEach(function(x){x.addEventListener('change',apply)});
   clr.addEventListener('click',function(){q.value='';f='all';[].forEach.call(fg.children,function(x){x.setAttribute('aria-pressed',x.getAttribute('data-f')==='all')});apply();q.focus()});
   tabs.forEach(function(t){
-    t.addEventListener('click',function(){select(t,{hash:1,scroll:1})});
+    t.addEventListener('click',function(){if(mq.matches&&sel===t&&!card(t).hidden){card(t).hidden=true;t.setAttribute('aria-selected',false);return}select(t,{hash:1,scroll:1})});
     t.addEventListener('keydown',function(e){var d=(e.key==='ArrowDown'||e.key==='ArrowLeft')?1:(e.key==='ArrowUp'||e.key==='ArrowRight')?-1:0;if(!d)return;e.preventDefault();var vis=[].filter.call(tl.children,function(x){return !x.hidden}),k=vis.indexOf(t)+d;if(vis[k])select(vis[k],{focus:1,hash:1})});
   });
   function go(id){var t=tabs.filter(function(x){return x.getAttribute('data-for')===id})[0];if(!t)return;if(t.hidden)clr.click();select(t,{hash:1});
     var target=matchMedia('(max-width:900px)').matches?card(t):tl;target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
   list.addEventListener('click',function(e){var a=e.target.closest('[data-open]');if(!a)return;e.preventDefault();go(a.getAttribute('data-open'))});
   [].slice.call(document.querySelectorAll('[data-jump]')).forEach(function(a){a.addEventListener('click',function(){var b=fg.querySelector('[data-f="'+a.getAttribute('data-jump')+'"]');if(b)b.click()})});
-  apply();
+  function onMq(){if(!mq.matches&&sel&&card(sel).hidden)select(sel);else place()}
+  apply();(mq.addEventListener?mq.addEventListener('change',onMq):mq.addListener(onMq));
   if(/^#r-/.test(location.hash))setTimeout(function(){go(location.hash.slice(1))},300);
 })();
 </script>

@@ -2283,3 +2283,23 @@ main[tabindex="-1"]:focus{outline:none}
 .strip-cta:hover{background:var(--brand)}
 .strip-cta:hover svg{transform:translateX(-3px)}
 @media (max-width:760px){.strip.strip-lt .wrap{padding:28px 0;gap:22px;border-radius:0}}
+/* phone: the weekly chart scrolls sideways only, never up and down */
+@media (max-width:900px){.rp-bars-wrap{overflow-y:hidden;touch-action:pan-x pan-y;overscroll-behavior-y:auto}}
+/* phone: report types open as cards in place */
+.rt-tb.rt-acc{grid-auto-rows:auto;gap:10px}
+.rt-acc button[aria-selected="true"]{border-radius:18px 18px 0 0}
+.rt-acc .rt-pn{margin-top:-10px;border-radius:0 0 22px 22px;padding:6px 18px 22px;background:var(--ink);animation:rtOpen .4s cubic-bezier(.2,.8,.2,1)}
+.rt-acc .rt-pn .rt-k,.rt-acc .rt-pn h3{display:none}
+.rt-acc .rt-pn p{font-size:15px;line-height:1.85}
+.rt-acc button span{display:inline-flex;align-items:center;gap:8px}
+.rt-acc button span::after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .3s}
+.rt-acc button[aria-selected="true"] span::after{transform:rotate(-135deg) translateY(-2px)}
+@keyframes rtOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rt-acc .rt-pn{animation:none}}
+/* phone: the open release opens under its date in the timeline */
+.rp-md.rp-acc .rp-list{display:none}
+.rp-acc .rp-tl>.rp-card{margin:8px 0 16px;scroll-margin-top:90px}
+.rp-acc .rp-tl>.rp-card.rp-in{animation:rtOpen .4s cubic-bezier(.2,.8,.2,1)}
+.rp-acc .rp-tl button{scroll-margin-top:90px}
+.rp-acc .rp-tl button::after{content:"";position:absolute;left:18px;top:50%;width:7px;height:7px;margin-top:-6px;border-right:1.5px solid #9aa0bd;border-bottom:1.5px solid #9aa0bd;transform:rotate(45deg);transition:transform .3s}
+.rp-acc .rp-tl button[aria-selected="true"]::after{transform:rotate(-135deg);margin-top:-2px;border-color:var(--brand)}
