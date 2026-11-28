@@ -2321,3 +2321,12 @@ main[tabindex="-1"]:focus{outline:none}
   .rp-mfrow.mf-on .rp-mfc.is-on>*{align-self:flex-start;margin-inline:0}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.rp-mfrow.mf-on .rp-mfc.is-on{animation:none}}
+/* subscribe page: the same soft navy gradient as «ابحث عن فرصة», no photo */
+.phero.nl-hero{background:
+  linear-gradient(180deg,transparent calc(100% - 360px),#1a1d3a),
+  radial-gradient(60% 40% at 85% 6%,rgba(44,47,107,.95),transparent 70%),
+  radial-gradient(50% 35% at 10% 30%,rgba(95,63,94,.45),transparent 70%),
+  radial-gradient(55% 30% at 90% 70%,rgba(44,47,107,.7),transparent 70%),
+  radial-gradient(45% 25% at 15% 95%,rgba(95,63,94,.35),transparent 70%),
+  #0f1130}
+.phero.nl-hero::after{display:none}
