@@ -2260,3 +2260,10 @@ main[tabindex="-1"]:focus{outline:none}
 .nl-form .done{margin-top:4px}
 .nl-hero h1{font-size:clamp(34px,4.2vw,56px);line-height:1.25;text-wrap:balance}
 .rp-ks em.rp-neg{color:#b03a2e}
+
+/* reports hero: «اقرأ أحدث تقرير» */
+.phero-cta{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:11px 22px 11px 18px;border-radius:999px;font-family:var(--head);font-size:14px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,color .3s,border-color .3s;animation:heroIn 1.2s .6s cubic-bezier(.2,.7,.2,1) both}
+.phero-cta svg{width:16px;height:16px;fill:none;stroke:var(--glow);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.phero-cta:hover{background:#fff;color:var(--ink);border-color:#fff}
+.phero-cta:hover svg{transform:translateY(2px)}
+#list{scroll-margin-top:90px}
