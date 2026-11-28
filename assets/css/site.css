@@ -2091,3 +2091,29 @@ main[tabindex="-1"]:focus{outline:none}
   .rp-odg{grid-template-columns:1fr}
   .rp-src span+span{padding-inline-start:0;border-inline-start:0}
 }
+
+/* reports chart: period labels, tooltips, phone scroll */
+.rp-bars-wrap{position:relative;margin-top:4px;padding-top:62px}
+.rp-bars{height:240px}
+.rp-bars li{cursor:pointer;outline:none}
+.rp-bars li:focus-visible i{outline:2px solid var(--brand);outline-offset:3px}
+.rp-bw{display:flex;flex-direction:column;align-items:center;font-family:var(--body);font-size:11.5px;line-height:1.35;color:var(--ink-soft);text-align:center;white-space:nowrap;direction:rtl;min-height:2.7em}
+.rp-bw [dir="ltr"]{font-family:"Report Num",var(--latin);font-variant-numeric:lining-nums;font-size:12.5px;color:var(--ink)}
+.rp-bars li.is-now .rp-bw,.rp-bars li.is-now .rp-bw [dir="ltr"]{color:var(--brand)}
+.rp-tip{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translate(-50%,6px);z-index:5;display:flex;flex-direction:column;gap:2px;min-width:max-content;padding:10px 14px;border-radius:14px;background:var(--ink);color:#fff;direction:rtl;text-align:right;font-family:var(--body);font-size:13px;line-height:1.6;box-shadow:0 14px 30px -12px rgba(26,29,58,.5);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+.rp-tip b{font-weight:700;font-size:13.5px}
+.rp-tip span{color:rgba(255,255,255,.8)}
+.rp-bars li{position:relative}
+.rp-bars li .rp-tip{bottom:auto;top:-58px}
+.rp-bars li:nth-child(-n+2) .rp-tip{left:0;transform:translate(0,6px)}
+.rp-bars li:nth-last-child(-n+2) .rp-tip{left:auto;right:0;transform:translate(0,6px)}
+.rp-bars li:hover .rp-tip,.rp-bars li:focus-visible .rp-tip,.rp-bars li.is-tip .rp-tip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.rp-bars li:nth-child(-n+2):hover .rp-tip,.rp-bars li:nth-child(-n+2):focus-visible .rp-tip,.rp-bars li:nth-child(-n+2).is-tip .rp-tip,
+.rp-bars li:nth-last-child(-n+2):hover .rp-tip,.rp-bars li:nth-last-child(-n+2):focus-visible .rp-tip,.rp-bars li:nth-last-child(-n+2).is-tip .rp-tip{transform:none}
+.rp-bars li.is-tip i,.rp-bars li:focus-visible i{background:var(--brand-deep)}
+@media (max-width:760px){
+  .rp-bars-wrap{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin-inline:-4px;padding-inline:4px}
+  .rp-bars{min-width:720px;height:220px;gap:8px}
+  .rp-bv{font-size:10.5px;writing-mode:horizontal-tb;transform:none}
+}
+@media (prefers-reduced-motion:reduce){.rp-tip{transition:none}}
