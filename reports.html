@@ -368,9 +368,9 @@
     return {el:el,tn:tn,pre:m[1],suf:m[3],num:num,dec:dec,raw:raw}}).filter(Boolean);
   items.forEach(function(it){it.tn.nodeValue=it.pre+(0).toFixed(it.dec)+it.suf});
   function run(){
-    var t0=null,D=1400;
-    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/D,1),k=1-Math.pow(1-p,4);
-      items.forEach(function(it,i){var q=Math.min(Math.max((p*D-i*90)/(D-i*90),0),1),kk=1-Math.pow(1-q,4);it.tn.nodeValue=it.pre+(it.num*kk).toFixed(it.dec)+it.suf});
+    var t0=null,D=2800,G=180,last=0;
+    function step(ts){if(!t0)t0=ts;var T=D+G*(items.length-1),p=Math.min((ts-t0)/T,1);if(p<1&&ts-last<45){requestAnimationFrame(step);return}last=ts;
+      items.forEach(function(it,i){var q=Math.min(Math.max((p*T-i*G)/D,0),1),kk=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;it.tn.nodeValue=it.pre+(it.num*kk).toFixed(it.dec)+it.suf});
       if(p<1)requestAnimationFrame(step);else items.forEach(function(it){it.tn.nodeValue=it.raw})}
     requestAnimationFrame(step)}
   var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();run()}},{threshold:.35});
