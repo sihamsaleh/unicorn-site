@@ -20,7 +20,7 @@
 <meta name="twitter:site" content="@unicorn_1sa">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="https://sihamsaleh.github.io/unicorn-site/llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://sihamsaleh.github.io/unicorn-site/#org", "name": "مجموعة يونيكورن للاستشارات والاستثمارات", "alternateName": ["Unicorn Group", "يونيكورن"], "url": "https://sihamsaleh.github.io/unicorn-site/", "logo": "https://sihamsaleh.github.io/unicorn-site/assets/img/logo-white.png", "image": "https://sihamsaleh.github.io/unicorn-site/assets/img/hero-1.jpg", "description": "جهة سعودية مقرّها المدينة المنورة متخصصة في سوق المدينة العقاري: تقارير أسبوعية وشهرية، واستشارات مالية واستراتيجية، واستشارات التطوير العقاري، والتقييم الصناعي", "email": "PR@unicorn.com.sa", "address": {"@type": "PostalAddress", "streetAddress": "8991 هانئ بن سعيد النخعي، المذينب", "addressLocality": "المدينة المنورة", "postalCode": "42381", "addressCountry": "SA"}, "areaServed": {"@type": "City", "name": "المدينة المنورة"}, "knowsAbout": ["سوق المدينة المنورة العقاري", "الاستشارات المالية", "دراسات الجدوى", "التطوير العقاري", "التقييم الصناعي"], "contactPoint": [{"@type": "ContactPoint", "contactType": "العلاقات العامة", "email": "PR@unicorn.com.sa"}], "sameAs": ["https://www.linkedin.com/company/unicorn-ksa", "https://x.com/unicorn_1sa"]}, {"@type": "WebPage", "@id": "https://sihamsaleh.github.io/unicorn-site/subscribe.html", "url": "https://sihamsaleh.github.io/unicorn-site/subscribe.html", "name": "تواصل معنا | مجموعة يونيكورن", "description": "تواصل مع مجموعة يونيكورن في المدينة المنورة", "inLanguage": "ar", "isPartOf": {"@id": "https://sihamsaleh.github.io/unicorn-site/#site"}, "about": {"@id": "https://sihamsaleh.github.io/unicorn-site/#org"}}]}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261129000716">
+<link rel="stylesheet" href="assets/css/site.css?v=20261129000836">
 </head>
 <body>
 <a class="skip" href="#top">انتقل إلى المحتوى</a>
@@ -45,20 +45,20 @@
     <div class="wrap cg-grid">
       <div class="c-info nl-info">
         <div class="cg-head"><span class="eyebrow">NEWSLETTER</span>
-        <h1>اشتـرك في النشـرة العقـارية</h1>
-        <p class="cg-sub">تصلك قراءة ســوق المدينة المنورة العقـاري على بريدك فور صدورها</p></div>
+        <h1>تابع سوق المدينة المنورة العقاري</h1>
+        <p class="cg-sub">اشترك في النشرة العقارية من يونيكورن، لتصلك بيانات الصفقات وأبرز مؤشرات السوق وقراءتنا لتحرّكاته على بريدك الإلكتروني</p></div>
         <ul class="nl-points">
-          <li>النشرة العقارية الأسبوعية بأرقام الصفقات والقيم والأحياء الأنشط</li>
-          <li>أبرز المؤشرات والتغيرات في السوق مع كل إصدار</li>
-          <li>رسائل النشرة فقط، ويمكنك إلغاء الاشتراك في أي وقت</li>
+          <li>ملخص أسبوعي لقيمة الصفقات وعددها والأحياء الأكثر نشاطًا</li>
+          <li>متابعة تغيّرات الأسعار والتداولات، مع توضيح المقارنات الزمنية</li>
+          <li>قراءة تحليلية لأبرز النتائج والعوامل المؤثرة فيها</li>
         </ul>
       </div>
       <form class="form nl-form" id="nlform" novalidate>
-        <div class="full nl-fh"><h2>بياناتك</h2><p>نحتاج اسمك الأول وبريدك فقط</p></div>
-        <label class="full">الاسم الأول<input id="nfirst" name="nfirst" autocomplete="given-name" required></label>
+        <div class="full nl-fh"><h2>الاشتراك في النشرة</h2><p>أدخل اسمك وبريدك الإلكتروني لتصلك الإصدارات الجديدة</p></div>
+        <label class="full">الاسم الأول<input id="nfirst" name="nfirst" autocomplete="given-name" required placeholder="اسمك الأول"></label>
         <label class="full">البريد الإلكتروني<input id="nemail" name="nemail" type="email" autocomplete="email" dir="ltr" required placeholder="name@example.com"></label>
         <p class="err full" id="nerr" role="alert"></p>
-        <button type="submit" class="btn">اشترك الآن</button>
+        <button type="submit" class="btn">اشترك في النشرة</button>
         <p class="nl-note full">نستخدم بريدك لإرسال النشرة فقط، ولا نشاركه مع أي جهة</p>
         <div class="done full" id="ndone" hidden></div>
       </form>
@@ -96,7 +96,7 @@
     if(!n){err.textContent='اكتب اسمك الأول';f.elements.nfirst.focus();return}
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){err.textContent='اكتب بريدًا إلكترونيًا صحيحًا';f.elements.nemail.focus();return}
     var href='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent('اشتراك في النشرة العقارية')+'&body='+encodeURIComponent('الاسم الأول: '+n+'\nالبريد الإلكتروني: '+m+'\n\nأرغب في الاشتراك في النشرة العقارية');
-    var d=document.getElementById('ndone');d.textContent='شكرًا '+n+'، سجّلنا طلب اشتراكك وستصلك النشرة القادمة على '+m;d.hidden=false;
+    var d=document.getElementById('ndone');d.textContent='شكرًا لاشتراكك. ستصلك الإصدارات الجديدة على بريدك الإلكتروني';d.hidden=false;
     try{window.location.href=href}catch(x){}
   });
 })();
