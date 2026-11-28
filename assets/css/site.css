@@ -2222,3 +2222,9 @@ main[tabindex="-1"]:focus{outline:none}
 .rp-mf .rp-mf-src a:hover{color:var(--ink)}
 .rp-mf-sep{display:block;width:1px;align-self:stretch;background:var(--line)}
 @media (max-width:900px){.rp-mf-sep{width:64px;height:1px;justify-self:center;align-self:auto}}
+/* reports page: source line on the left, tighter section rhythm */
+.rp-mf .rp-mf-src{text-align:end}
+#pulse,#pulse~.block{padding-block:clamp(48px,6vw,84px)}
+#pulse~.block{padding-top:0}
+#pulse .rp-mf{margin-top:clamp(40px,4.4vw,60px)}
+#pulse~.block .rv[style*="margin-bottom"]{margin-bottom:clamp(22px,3vw,36px)!important}
