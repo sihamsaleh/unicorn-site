@@ -2176,7 +2176,7 @@ main[tabindex="-1"]:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.rp-md .rp-card.rp-in{animation:none}}
 
 /* reports: market factors (Saudi-wide indicators) under the weekly chart */
-.rp-mf{margin-top:clamp(40px,5vw,64px);padding-top:clamp(28px,3.4vw,40px);border-top:1px solid var(--line)}
+.rp-mf{margin-top:clamp(48px,6vw,80px)}
 .rp-mf-hd{display:grid;gap:8px;margin-bottom:22px;max-width:720px}
 .rp-mf-hd h3{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.3vw,28px);color:var(--ink)}
 .rp-mf-hd>p{font-size:15px;color:var(--ink-soft);line-height:1.8}
@@ -2198,3 +2198,27 @@ main[tabindex="-1"]:focus{outline:none}
 .rp-mf-src a{color:var(--brand);border-bottom:1px solid currentColor}
 .rp-mf-note{margin-top:6px;font-size:13px;color:var(--ink-soft)}
 @media (max-width:900px){.rp-mfg{grid-template-columns:1fr}}
+
+/* reports: search box sits at the far end of the category row */
+.rp-bar .rp-search{margin-inline-start:auto;flex:0 1 380px;max-width:380px}
+.rp-bar{margin-bottom:22px}
+@media (max-width:760px){.rp-bar .rp-search{margin-inline-start:0;flex:1 1 100%;max-width:none;order:-1}}
+
+/* reports market factors: centered columns with gold stars between (option 20 · 4) */
+.rp-mf{text-align:center}
+.rp-mf-hd{margin-inline:auto;justify-items:center}
+.rp-mf-per{justify-content:center}
+.rp-mfrow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;margin-top:clamp(26px,3vw,36px)}
+.rp-mfrow .rp-mfc{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 clamp(10px,1.6vw,22px);background:none;border:0;border-radius:0;min-width:0}
+.rp-mfrow h4{font-family:var(--display);font-weight:900;font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--ink)}
+.rp-mfrow .rp-mfv{justify-content:center;font-size:clamp(44px,4.4vw,56px);line-height:1.05}
+.rp-mfrow .rp-mfx{align-self:center;background:none;padding:0;font-size:14px}
+.rp-mfrow .rp-mfw{border:0;padding-top:4px;max-width:300px;flex:none}
+.rp-mfrow .rp-mfs{margin-top:2px}
+.rp-mf-star{width:14px;height:14px;margin-top:62px;fill:none;stroke:#d9b27a;stroke-width:1.4}
+@media (max-width:900px){.rp-mfrow{grid-template-columns:1fr;gap:30px}.rp-mf-star{margin:0 auto}}
+.rp-mf .rp-mf-src{text-align:start;margin-top:clamp(22px,2.6vw,32px);font-size:13px;color:#8a8da6}
+.rp-mf .rp-mf-src a{color:inherit;border-bottom:0;transition:color .25s}
+.rp-mf .rp-mf-src a:hover{color:var(--ink)}
+.rp-mf-sep{display:block;width:1px;align-self:stretch;background:var(--line)}
+@media (max-width:900px){.rp-mf-sep{width:64px;height:1px;justify-self:center;align-self:auto}}
