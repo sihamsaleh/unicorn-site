@@ -20,7 +20,7 @@
 <meta name="twitter:site" content="@unicorn_1sa">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="https://sihamsaleh.github.io/unicorn-site/llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://sihamsaleh.github.io/unicorn-site/#org", "name": "مجموعة يونيكورن للاستشارات والاستثمارات", "alternateName": ["Unicorn Group", "يونيكورن"], "url": "https://sihamsaleh.github.io/unicorn-site/", "logo": "https://sihamsaleh.github.io/unicorn-site/assets/img/logo-white.png", "image": "https://sihamsaleh.github.io/unicorn-site/assets/img/hero-1.jpg", "description": "جهة سعودية مقرّها المدينة المنورة متخصصة في سوق المدينة العقاري: تقارير أسبوعية وشهرية، واستشارات مالية واستراتيجية، واستشارات التطوير العقاري، والتقييم الصناعي", "email": "PR@unicorn.com.sa", "address": {"@type": "PostalAddress", "streetAddress": "8991 هانئ بن سعيد النخعي، المذينب", "addressLocality": "المدينة المنورة", "postalCode": "42381", "addressCountry": "SA"}, "areaServed": {"@type": "City", "name": "المدينة المنورة"}, "knowsAbout": ["سوق المدينة المنورة العقاري", "الاستشارات المالية", "دراسات الجدوى", "التطوير العقاري", "التقييم الصناعي"], "contactPoint": [{"@type": "ContactPoint", "contactType": "العلاقات العامة", "email": "PR@unicorn.com.sa"}], "sameAs": ["https://www.linkedin.com/company/unicorn-ksa", "https://x.com/unicorn_1sa"]}, {"@type": "WebPage", "@id": "https://sihamsaleh.github.io/unicorn-site/reports.html", "url": "https://sihamsaleh.github.io/unicorn-site/reports.html", "name": "الدراسات والتقارير | مجموعة يونيكورن", "description": "تقارير أسبوعية وشهرية وخاصة عن سوق المدينة المنورة العقاري", "inLanguage": "ar", "isPartOf": {"@id": "https://sihamsaleh.github.io/unicorn-site/#site"}, "about": {"@id": "https://sihamsaleh.github.io/unicorn-site/#org"}}]}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261129021521">
+<link rel="stylesheet" href="assets/css/site.css?v=20261129021908">
 </head>
 <body>
 <a class="skip" href="#top">انتقل إلى المحتوى</a>
@@ -101,6 +101,7 @@
           <p>مؤشرات ترصد اتجاهــات التمويل وتكاليـف البنــاء والإيجارات، وتساعد على قــراءة المشهـد العقــاري في المملكة</p>
           <p class="rp-mf-per"><span class="rp-per">المملكة العربية السعودية | سبتمبر 2026</span><span class="rp-per">المقارنة السنوية مع سبتمبر 2025</span></p>
         </div>
+        <div class="mf-tb" role="tablist" aria-label="عوامل مؤثرة في السوق"><button type="button" role="tab" aria-selected="true" data-i="0">التمويل السكني</button><button type="button" role="tab" aria-selected="false" data-i="1">تكاليف البناء</button><button type="button" role="tab" aria-selected="false" data-i="2">الإيجارات</button></div>
         <div class="rp-mfrow rv">
           <div class="rp-mfc">
             <h4>التمويـل العقـاري السكني للأفراد</h4>
@@ -386,6 +387,18 @@
     requestAnimationFrame(step)}
   var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();run()}},{threshold:.35});
   io.observe(document.querySelector('#pulse .rp-kpis'));
+})();
+</script>
+<script>
+/* عوامل مؤثرة في السوق: on phones, folder tabs show one indicator at a time */
+(function(){
+  var tb=document.querySelector('.mf-tb'),row=document.querySelector('.rp-mfrow');if(!tb||!row)return;
+  var bs=[].slice.call(tb.children),cs=[].slice.call(row.querySelectorAll('.rp-mfc'));
+  row.classList.add('mf-on');
+  function sel(k,focus){bs.forEach(function(b,i){b.setAttribute('aria-selected',i===k);b.tabIndex=i===k?0:-1});cs.forEach(function(c,i){c.classList.toggle('is-on',i===k)});if(focus)bs[k].focus()}
+  bs.forEach(function(b,i){b.addEventListener('click',function(){sel(i)});
+    b.addEventListener('keydown',function(e){var d=e.key==='ArrowLeft'?1:e.key==='ArrowRight'?-1:0;if(!d)return;e.preventDefault();sel((i+d+bs.length)%bs.length,true)})});
+  sel(0);
 })();
 </script>
 </body></html>
