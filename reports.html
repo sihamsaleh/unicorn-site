@@ -356,4 +356,25 @@
   if(/^#r-/.test(location.hash))setTimeout(function(){go(location.hash.slice(1))},300);
 })();
 </script>
+<script>
+/* أبرز المؤشرات: numbers count up once when the section comes into view */
+(function(){
+  var els=[].slice.call(document.querySelectorAll('#pulse .rp-kv'));if(!els.length)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window))return;
+  var items=els.map(function(el){var tn=null;for(var n=el.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&/\d/.test(n.nodeValue)){tn=n;break}}if(!tn)return null;
+    var raw=tn.nodeValue,m=raw.match(/^(\s*[+\-]?)([\d,]*\.?\d+)(.*)$/);if(!m)return null;
+    var num=parseFloat(m[2].replace(/,/g,'')),dec=(m[2].split('.')[1]||'').length;
+    el.style.minWidth=el.getBoundingClientRect().width+'px';
+    return {el:el,tn:tn,pre:m[1],suf:m[3],num:num,dec:dec,raw:raw}}).filter(Boolean);
+  items.forEach(function(it){it.tn.nodeValue=it.pre+(0).toFixed(it.dec)+it.suf});
+  function run(){
+    var t0=null,D=1400;
+    function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/D,1),k=1-Math.pow(1-p,4);
+      items.forEach(function(it,i){var q=Math.min(Math.max((p*D-i*90)/(D-i*90),0),1),kk=1-Math.pow(1-q,4);it.tn.nodeValue=it.pre+(it.num*kk).toFixed(it.dec)+it.suf});
+      if(p<1)requestAnimationFrame(step);else items.forEach(function(it){it.tn.nodeValue=it.raw})}
+    requestAnimationFrame(step)}
+  var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();run()}},{threshold:.35});
+  io.observe(document.querySelector('#pulse .rp-kpis'));
+})();
+</script>
 </body></html>
