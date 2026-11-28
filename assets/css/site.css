@@ -2228,3 +2228,24 @@ main[tabindex="-1"]:focus{outline:none}
 #pulse~.block{padding-top:0}
 #pulse .rp-mf{margin-top:clamp(40px,4.4vw,60px)}
 #pulse~.block .rv[style*="margin-bottom"]{margin-bottom:clamp(22px,3vw,36px)!important}
+#pulse{padding-top:clamp(40px,3.8vw,52px)}
+.rp-mfrow .rp-mfc{text-align:center}
+.rp-mfrow h4,.rp-mfrow .rp-mfw{text-wrap:balance}
+.rp-mfrow .rp-mfw{max-width:280px;margin-inline:auto;line-height:1.85}
+.rp-mfrow .rp-mfv{width:100%}
+/* market factors: rows aligned across columns */
+@supports (grid-template-rows:subgrid){
+  .rp-mfrow{grid-template-rows:auto auto auto auto;row-gap:10px}
+  .rp-mfrow .rp-mfc{display:grid;grid-row:1 / span 4;grid-template-rows:subgrid;justify-items:center;align-items:center;gap:0}
+  .rp-mfrow .rp-mfc>.rp-mfw{align-self:start}
+  .rp-mfrow .rp-mf-sep{grid-row:1 / span 4}
+}
+.rp-mfrow .rp-mfw{max-width:300px}
+@media (max-width:900px){@supports (grid-template-rows:subgrid){.rp-mfrow{grid-template-rows:none}.rp-mfrow .rp-mfc,.rp-mfrow .rp-mf-sep{grid-row:auto}.rp-mfrow .rp-mfc{grid-template-rows:none;gap:8px}}}
+/* market factors: number sits on the column's centre axis, unit hangs beside it */
+.rp-mfrow .rp-mfv{position:relative;display:inline-flex;width:auto}
+.rp-mfrow .rp-mfv small{position:absolute;right:100%;bottom:.32em;margin-right:8px;white-space:nowrap}
+.rp-mfrow .rp-mfp{transform:translateX(-.05em)}
+.rp-mfrow .rp-pc{font-size:.82em;margin-left:.02em}
+.rp-mfrow .rp-pc,.rp-kv .rp-pc{font-size:.6em;margin-left:.04em}
+.rp-mfrow .rp-mfp{transform:translateX(-.03em)}
