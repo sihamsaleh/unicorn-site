@@ -2349,3 +2349,11 @@ main[tabindex="-1"]:focus{outline:none}
   .home .hero picture img{scale:1.36;transform:translateY(-9.5%)}
   .hero-cap .shiny .w:nth-of-type(3){font-size:1.22em}
 }
+/* opportunities: figures in Times New Roman (built into Apple and Windows devices; other phones use their own serif) */
+.facts b{font-family:"Times New Roman",Times,"Liberation Serif","Noto Serif",serif;font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.2;font-variant-numeric:lining-nums proportional-nums;letter-spacing:0}
+/* newsletter: frosted white glass button, gold arrow in a navy circle, a soft light line on top */
+.cphero .form button.nl-go{position:relative;overflow:hidden;justify-self:start;display:inline-flex;flex-direction:row-reverse;align-items:center;gap:12px;padding:6px 24px 6px 6px;border-radius:999px;font-family:var(--head);font-weight:700;font-size:15px;letter-spacing:0;color:#1a1d3a;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 #fff;transition:background .35s}
+.cphero .form button.nl-go:hover{background:#fff;color:#1a1d3a;border-color:#fff}
+.nl-go i{width:38px;height:38px;border-radius:50%;background:#1a1d3a;display:grid;place-items:center;flex:none}
+.nl-go svg{width:16px;height:16px;fill:none;stroke:#e3c993;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+.nl-go:hover svg{transform:translateX(-3px)}
