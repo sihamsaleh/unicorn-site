@@ -2387,19 +2387,16 @@ main[tabindex="-1"]:focus{outline:none}
 @keyframes ispBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (max-width:600px){.inv-spot article{min-height:330px}.isp-nav button i{width:34px}}
 @media (prefers-reduced-motion:reduce){.inv-spot article.in{animation:none}}
-/* the indicators sit on the page's own light background */
-.art-nums.isp-sec{background:transparent;color:var(--ink);padding-block:clamp(24px,4vw,56px)}
-.art-nums.isp-sec h2{color:var(--ink)}
-.art-nums.isp-sec .kicker{color:var(--brand)}
-.isp-sec .isp-num{color:var(--ink)}
-.isp-sec .isp-num bdi i,.isp-sec .isp-num small{color:#a8834a}
-.isp-sec .isp-num em{color:var(--ink-soft)}
-.art .isp-sec .inv-spot h3{color:var(--ink)}
-.art .isp-sec .inv-spot p{color:var(--ink-soft)}
-.isp-sec .isp-nav button{color:#9a9db3}
-.isp-sec .isp-nav button:hover{color:var(--ink)}
-.isp-sec .isp-nav button i{background:var(--line)}
-.isp-sec .isp-nav button[aria-selected="true"]{color:#a8834a}
-.isp-sec .isp-nav button[aria-selected="true"] i::after{background:#a8834a}
-.isp-sec .isp-nav button:focus-visible{outline-color:#a8834a}
 @media (max-width:600px){.inv-spot article{min-height:250px}}
+/* indicators on navy, in the colours the page already uses (white text, soft blue accents) */
+.isp-num{color:#fff}
+.isp-num bdi i,.isp-num small{color:#8fb0ff}
+.isp-num em{color:rgba(255,255,255,.85)}
+.art .inv-spot h3{color:#fff}
+.art .inv-spot p{color:rgba(255,255,255,.74)}
+.isp-nav button{color:rgba(255,255,255,.45)}
+.isp-nav button:hover{color:#fff}
+.isp-nav button i{background:rgba(255,255,255,.18)}
+.isp-nav button[aria-selected="true"]{color:#fff}
+.isp-nav button[aria-selected="true"] i::after{background:#8fb0ff}
+.isp-nav button:focus-visible{outline-color:#8fb0ff}
