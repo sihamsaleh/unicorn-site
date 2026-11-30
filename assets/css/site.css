@@ -1113,7 +1113,7 @@ body.menu .mnav .btn{animation-delay:.44s}
   .hero.drift picture img{animation:heroZoom 14s ease-out both,heroDrift 24s ease-in-out 2s infinite alternate}
   .hero-mobile-title .logo{animation:heroRise 2.2s .5s cubic-bezier(.22,1,.36,1) both}
   .hero-cap .shiny .w{animation:heroRise 2.2s cubic-bezier(.22,1,.36,1) both;animation-delay:1.5s}
-  .hero-cap .shiny .w:nth-of-type(n+3){animation-delay:1.9s}
+  .hero-cap .shiny .w:nth-of-type(n+4){animation-delay:1.9s}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.hero-mobile-title .logo,.hero-cap .shiny .w{animation:none}}
 /* phone hero, final timing: logo in at a medium pace, the title straight after it; the photo stays still and only glides with the phone's tilt */
@@ -2342,3 +2342,5 @@ main[tabindex="-1"]:focus{outline:none}
 .nl-op input:checked+span::before{background:var(--glow);border-color:var(--glow)}
 .nl-op input:focus-visible+span{outline:2px solid var(--glow);outline-offset:2px}
 .nl-op span[lang=en]{font-family:var(--latin)}
+/* newsletter page: the intro sentence a little softer than the title */
+.cphero.nl-hero .c-info .cg-head p.cg-sub{color:rgba(255,255,255,.68)}
