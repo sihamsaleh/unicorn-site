@@ -402,18 +402,18 @@ const F={
   email:()=>text('البريد الإلكتروني','email',1,'mail','autocomplete="email" dir="ltr" placeholder="name@example.com"'),
   nat:()=>text('الجنسية','text',1,'globe','autocomplete="country-name"'),
   activity:()=>text('نشاطك الحالي','text',0,'brief',''),
-  notes:()=>{const id='i'+(++uid);return `<div class="q-f"><label class="q-lb" for="${id}">ملاحظات إضافية<small>(اختياري)</small></label><textarea id="${id}"></textarea></div>`},
+  notes:()=>{const id='i'+(++uid);return `<div class="q-f"><label class="q-lb" for="${id}">هل تودّ إطلاعنا على تفاصيل أخرى؟<small>(اختياري)</small></label><textarea id="${id}"></textarea></div>`},
   sit:()=>{const n='g'+(++uid);return `<div class="q-f"><span class="q-lb">أين أنت الآن؟</span><div class="q-pills grid" role="radiogroup">${SIT.map(([t])=>`<label><input type="radio" name="${n}" value="${t}"><span>${t}</span></label>`).join('')}</div></div>`},
   role:()=>pills('role'),size:()=>pills('size'),when:()=>pills('when'),how:()=>pills('how'),need:()=>pills('need'),ready:()=>pills('ready'),
   method:()=>{const n='g'+(++uid);return `<div class="q-f"><span class="q-lb">طريقة الجلسة</span><div class="q-tiles one" role="radiogroup" data-method>
-    <label><input type="radio" name="${n}" value="اجتماع مرئي عبر Zoom" checked><span><span class="ic">${svg(ICON.video)}</span>اجتماع مرئي عبر Zoom<i class="dot"></i></span></label>
+    <label><input type="radio" name="${n}" value="اجتماع مرئي عبر Google Meet" checked><span><span class="ic">${svg(ICON.video)}</span>اجتماع مرئي عبر Google Meet<i class="dot"></i></span></label>
   </div></div>`},
   dur:()=>`<div class="q-f"><span class="q-lb">مدة الجلسة</span><div class="q-tiles one q-dur"><div><span><span class="ic">${svg(ICON.clock)}</span>20 دقيقة</span></div></div></div>`,
   cal:()=>`<div class="q-f"><span class="q-lb">اختيار الموعد</span><div class="q-cal" data-cal></div></div>`
 };
 document.querySelectorAll('[data-f]').forEach(el=>{el.outerHTML=F[el.dataset.f]()});
 document.querySelectorAll('[data-big]').forEach(el=>{const n='g'+(++uid);el.innerHTML=SIT.map(([t,p])=>`<label><input type="radio" name="${n}" value="${t}"><span><span class="ic">${svg(p)}</span>${t}<i class="ck">${svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>')}</i></span></label>`).join('')});
-document.querySelectorAll('[data-sum]').forEach(el=>{el.className='q-sum';el.innerHTML=`<b>ملخص موعدك</b><div data-s-m>${svg(ICON.video)}<span class="on">اجتماع مرئي عبر Zoom</span></div><div data-s-c>${svg(ICON.cal)}<span>الموعد</span></div>`});
+document.querySelectorAll('[data-sum]').forEach(el=>{el.className='q-sum';el.innerHTML=`<b>ملخص موعدك</b><div data-s-m>${svg(ICON.video)}<span class="on">اجتماع مرئي عبر Google Meet</span></div><div data-s-c>${svg(ICON.cal)}<span>الموعد</span></div>`});
 
 /* calendar (visual only) */
 const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -452,7 +452,7 @@ function check(scope){let first=null;scope.querySelectorAll('.q-f.req').forEach(
 document.addEventListener('input',e=>{const f=e.target.closest('.q-f.bad');if(f&&e.target.value.trim())f.classList.remove('bad')});
 const toast=document.getElementById('toast');let tt;
 function success(form){toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),5000);form.reset();form.querySelectorAll('[data-cal]').forEach(c=>c.reset());
-  const s=sumOf(form);if(s){const m=s.querySelector('[data-s-m]');m.querySelector('span').textContent='اجتماع مرئي عبر Zoom';m.querySelector('span').classList.add('on');m.querySelector('svg').innerHTML=ICON.video}
+  const s=sumOf(form);if(s){const m=s.querySelector('[data-s-m]');m.querySelector('span').textContent='اجتماع مرئي عبر Google Meet';m.querySelector('span').classList.add('on');m.querySelector('svg').innerHTML=ICON.video}
   if(form.goto)form.goto(1)}
 document.querySelectorAll('[data-form]').forEach(form=>{
   const steps=form.hasAttribute('data-steps');let cur=1;
