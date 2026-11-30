@@ -2344,3 +2344,8 @@ main[tabindex="-1"]:focus{outline:none}
 .nl-op span[lang=en]{font-family:var(--latin)}
 /* newsletter page: the intro sentence a little softer than the title */
 .cphero.nl-hero .c-info .cg-head p.cg-sub{color:rgba(255,255,255,.68)}
+/* home on phones: lift the photo so the green dome sits above the tagline, and let «للاستثمار» stand out */
+@media (max-width:760px){
+  .home .hero picture img{scale:1.3;transform:translateY(-12%)}
+  .hero-cap .shiny .w:nth-of-type(3){font-size:1.22em}
+}
