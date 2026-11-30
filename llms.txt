@@ -31,6 +31,7 @@
 - [من نحن | مجموعة يونيكورن](https://sihamsaleh.github.io/unicorn-site/about.html): رؤيتنا ورسالتنا وقيمنا وخبراتنا
 - [خدماتنا | مجموعة يونيكورن](https://sihamsaleh.github.io/unicorn-site/services.html): الاستشارات المالية والاستراتيجية والتطوير العقاري والتقييم الصناعي
 - [الدراسات والتقارير | مجموعة يونيكورن](https://sihamsaleh.github.io/unicorn-site/reports.html): تقارير أسبوعية وشهرية وخاصة عن سوق المدينة المنورة العقاري
+- [التقارير الخاصة | مجموعة يونيكورن](https://sihamsaleh.github.io/unicorn-site/special-reports.html): تقارير تُعدّ بالطلب، ومثالها قراءة في تقرير أداء الربع الأول لقطاع الضيافة 2026
 - [الفرص الاستثمارية | مجموعة يونيكورن](https://sihamsaleh.github.io/unicorn-site/opportunities.html): فرص استثمارية مدروسة في المدينة المنورة
 - [المدينة المنورة | مجموعة يونيكورن](https://sihamsaleh.github.io/unicorn-site/medina.html): مؤشرات النشاط الاستثماري في المدينة المنورة (Medina)
 - [تواصل معنا | مجموعة يونيكورن](https://sihamsaleh.github.io/unicorn-site/contact.html): تواصل مع مجموعة يونيكورن في المدينة المنورة
