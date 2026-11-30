@@ -20,7 +20,7 @@
 <meta name="twitter:site" content="@unicorn_1sa">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="https://sihamsaleh.github.io/unicorn-site/llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://sihamsaleh.github.io/unicorn-site/#org", "name": "مجموعة يونيكورن للاستشارات والاستثمارات", "alternateName": ["Unicorn Group", "يونيكورن"], "url": "https://sihamsaleh.github.io/unicorn-site/", "logo": "https://sihamsaleh.github.io/unicorn-site/assets/img/logo-white.png", "image": "https://sihamsaleh.github.io/unicorn-site/assets/img/hero-1.jpg", "description": "جهة سعودية مقرّها المدينة المنورة متخصصة في سوق المدينة العقاري: تقارير أسبوعية وشهرية، واستشارات مالية واستراتيجية، واستشارات التطوير العقاري، والتقييم الصناعي", "email": "PR@unicorn.com.sa", "address": {"@type": "PostalAddress", "streetAddress": "8991 هانئ بن سعيد النخعي، المذينب", "addressLocality": "المدينة المنورة", "postalCode": "42381", "addressCountry": "SA"}, "areaServed": {"@type": "City", "name": "المدينة المنورة"}, "knowsAbout": ["سوق المدينة المنورة العقاري", "الاستشارات المالية", "دراسات الجدوى", "التطوير العقاري", "التقييم الصناعي"], "contactPoint": [{"@type": "ContactPoint", "contactType": "العلاقات العامة", "email": "PR@unicorn.com.sa"}], "sameAs": ["https://www.linkedin.com/company/unicorn-ksa", "https://x.com/unicorn_1sa"]}, {"@type": "WebPage", "@id": "https://sihamsaleh.github.io/unicorn-site/find-opportunity.html", "url": "https://sihamsaleh.github.io/unicorn-site/find-opportunity.html", "name": "ابحث عن فرصة | مجموعة يونيكورن", "description": "أخبرنا أين أنت الآن، وسنساعدك في إيجاد الفرصة الاستثمارية المناسبة في المدينة المنورة", "inLanguage": "ar", "isPartOf": {"@id": "https://sihamsaleh.github.io/unicorn-site/#site"}, "about": {"@id": "https://sihamsaleh.github.io/unicorn-site/#org"}}]}</script>
-<link rel="stylesheet" href="assets/css/site.css?v=20261201011154">
+<link rel="stylesheet" href="assets/css/site.css?v=20261201012329">
 <style>
 /* ================= tokens per look ================= */
 .d-stage{width:100%;container-type:inline-size;
@@ -302,7 +302,7 @@
         <div data-f="activity"></div>
         <hr class="q-hr">
         <div class="q-row"><div data-f="name"></div><div data-f="phone"></div></div>
-        <div data-f="email"></div>
+        <div class="q-row"><div data-f="email"></div><div data-f="nat"></div></div>
         <div data-f="method"></div>
         <div data-f="dur"></div>
         <div data-f="cal"></div>
@@ -359,6 +359,7 @@ const ICON={
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
   phone:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6l8.5 7 8.5-7"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/>',
   brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2M3 13h18"/>',
   video:'<rect x="2.5" y="6" width="13" height="12" rx="2"/><path d="M15.5 10.5l6-3.5v10l-6-3.5"/>',
   cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
@@ -378,6 +379,7 @@ const F={
   name:()=>text('الاسم الكامل','text',1,'user','autocomplete="name"'),
   phone:()=>text('رقم الجوال','tel',0,'phone','inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"'),
   email:()=>text('البريد الإلكتروني','email',1,'mail','autocomplete="email" dir="ltr" placeholder="name@example.com"'),
+  nat:()=>text('الجنسية','text',1,'globe','autocomplete="country-name"'),
   activity:()=>text('نشاطك الحالي','text',0,'brief',''),
   notes:()=>{const id='i'+(++uid);return `<div class="q-f"><label class="q-lb" for="${id}">هل تودّ إطلاعنا على تفاصيل أخرى؟<small>(اختياري)</small></label><textarea id="${id}"></textarea></div>`},
   sit:()=>{const n='g'+(++uid);return `<div class="q-f"><span class="q-lb">أين أنت الآن؟</span><div class="q-pills grid" role="radiogroup">${SIT.map(([t])=>`<label><input type="radio" name="${n}" value="${t}"><span>${t}</span></label>`).join('')}</div></div>`},

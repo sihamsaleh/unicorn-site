@@ -2330,3 +2330,15 @@ main[tabindex="-1"]:focus{outline:none}
   radial-gradient(45% 25% at 15% 95%,rgba(95,63,94,.35),transparent 70%),
   #0f1130}
 .phero.nl-hero::after{display:none}
+/* newsletter: language and report choices */
+.nl-fs{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
+.nl-fs legend{padding:0;margin-bottom:8px;font-size:14px;color:rgba(255,255,255,.82)}
+.nl-opts{display:flex;flex-wrap:wrap;gap:8px}
+.nl-form .nl-op{display:block;position:relative;cursor:pointer}
+.nl-form .nl-op input{position:absolute;opacity:0;width:1px;height:1px;padding:0;border:0}
+.nl-op span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);font-size:14px;color:rgba(255,255,255,.85);transition:background .25s,border-color .25s,color .25s}
+.nl-op span::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);transition:background .25s,border-color .25s}
+.nl-op input:checked+span{background:rgba(240,196,138,.16);border-color:var(--glow);color:#fff}
+.nl-op input:checked+span::before{background:var(--glow);border-color:var(--glow)}
+.nl-op input:focus-visible+span{outline:2px solid var(--glow);outline-offset:2px}
+.nl-op span[lang=en]{font-family:var(--latin)}
