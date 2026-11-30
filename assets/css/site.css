@@ -2390,13 +2390,13 @@ main[tabindex="-1"]:focus{outline:none}
 @media (max-width:600px){.inv-spot article{min-height:250px}}
 /* indicators on navy, in the colours the page already uses (white text, soft blue accents) */
 .isp-num{color:#fff}
-.isp-num bdi i,.isp-num small{color:#8fb0ff}
+.isp-num bdi i,.isp-num small{color:#d9bd8a}
 .isp-num em{color:rgba(255,255,255,.85)}
 .art .inv-spot h3{color:#fff}
 .art .inv-spot p{color:rgba(255,255,255,.74)}
 .isp-nav button{color:rgba(255,255,255,.45)}
 .isp-nav button:hover{color:#fff}
 .isp-nav button i{background:rgba(255,255,255,.18)}
-.isp-nav button[aria-selected="true"]{color:#fff}
-.isp-nav button[aria-selected="true"] i::after{background:#8fb0ff}
-.isp-nav button:focus-visible{outline-color:#8fb0ff}
+.isp-nav button[aria-selected="true"]{color:#d9bd8a}
+.isp-nav button[aria-selected="true"] i::after{background:#d9bd8a}
+.isp-nav button:focus-visible{outline-color:#d9bd8a}
