@@ -32,7 +32,20 @@
 .art .ivs-b>div>div{display:flex;flex-direction:column;gap:6px}
 .art .ivs-b p{font-size:15.5px;line-height:1.95}
 .ivs-n{font-family:"Report Num";font-weight:400;font-size:40px;line-height:1;color:#d9bd8a}
-@media(max-width:760px){.art .ivs{grid-template-columns:1fr}.art .ivs-a h2{font-size:26px}.art .ivs-b>div{grid-template-columns:48px 1fr}.ivs-n{font-size:32px}}
+.ivs-dots{display:none}
+@media(max-width:760px){
+.art .ivs{grid-template-columns:1fr;gap:14px;border-radius:0;overflow:visible;box-shadow:none}
+.art .ivs-a{border-radius:24px;padding:28px 22px}
+.art .ivs-a h2{font-size:25px}
+.art .ivs-b{background:none;padding:4px 0 22px;margin-bottom:-12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.art .ivs-b::-webkit-scrollbar{display:none}
+.art .ivs-b>div{flex:0 0 80%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;background:#fff;border:0;border-radius:20px;padding:22px;box-shadow:0 20px 40px -34px rgba(26,29,58,.5)}
+.art .ivs-b>div:last-child{border:0}
+.ivs-n{font-size:34px}
+.ivs-dots{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.ivs-dots i{width:6px;height:6px;border-radius:6px;background:#c8cbe0;transition:width .3s,background .3s}
+.ivs-dots i.on{width:18px;background:#1a1d3a}
+}
 </style>
 </head>
 <body>
@@ -109,6 +122,8 @@
           <div><span class="ivs-n">03</span><div><h3>توسع النشاط العمــراني</h3><p>تعيد مشروعات التطوير تشكيل بعض المناطق ويتوقف أثرها الاستثماري على مواقعها ومراحل تنفيذها</p></div></div>
           <div><span class="ivs-n">04</span><div><h3>تنــوع احتيـاجات السكان والأعمال</h3><p>يمتد الطلب إلى ما يتجاوز خدمة الزوار، ليشمل متطلبات الأحياء السكنية وقطاع الأعمال</p></div></div>
         </div>
+        <div class="ivs-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+        <script>(function(){var b=document.querySelector('.ivs-b'),d=document.querySelectorAll('.ivs-dots i');if(!b)return;b.addEventListener('scroll',function(){var c=b.children[0],w=c.offsetWidth+12,k=Math.min(d.length-1,Math.round(Math.abs(b.scrollLeft)/w));d.forEach(function(x,n){x.classList.toggle('on',n===k)})},{passive:true})})();</script>
       </section>
     </div>
 
