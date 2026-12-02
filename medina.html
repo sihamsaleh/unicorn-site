@@ -37,14 +37,23 @@
 .art .ivs{grid-template-columns:1fr;gap:14px;border-radius:0;overflow:visible;box-shadow:none}
 .art .ivs-a{border-radius:24px;padding:28px 22px}
 .art .ivs-a h2{font-size:25px}
-.art .ivs-b{background:none;padding:4px 0 22px;margin-bottom:-12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.art .ivs-b{background:none;padding:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .art .ivs-b::-webkit-scrollbar{display:none}
-.art .ivs-b>div{flex:0 0 80%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;background:#fff;border:0;border-radius:20px;padding:22px;box-shadow:0 20px 40px -34px rgba(26,29,58,.5)}
-.art .ivs-b>div:last-child{border:0}
+.art .ivs-b>div{flex:0 0 80%;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid #ebe5d6;border-radius:20px;padding:22px}
+.art .ivs-b>div:last-child{border:1px solid #ebe5d6}
 .ivs-n{font-size:34px}
-.ivs-dots{display:flex;gap:6px;justify-content:center;margin-top:2px}
+.ivs-dots{display:flex;gap:6px;justify-content:center;margin-top:4px}
 .ivs-dots i{width:6px;height:6px;border-radius:6px;background:#c8cbe0;transition:width .3s,background .3s}
 .ivs-dots i.on{width:18px;background:#1a1d3a}
+}
+</style>
+<style>
+.sec-k,.sec-ln{display:none}
+@media(max-width:760px){
+.art .sec-k{display:block;font-family:var(--latin);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brand);margin-bottom:-8px}
+.art .sec-k+h2{font-size:25px}
+.art .sec-ln{display:block;width:46px;height:2px;border-radius:2px;background:#d9bd8a;margin-top:-2px}
+.art .sec-ln+.art-sectors>li:first-child{border-top:0}
 }
 </style>
 </head>
@@ -129,7 +138,9 @@
 
     <div class="art-wrap art-wide">
       <section class="art-sec rv">
+        <span class="sec-k" aria-hidden="true">Investment Sectors</span>
         <h2>قطاعات استثمـارية متعـددة</h2>
+        <span class="sec-ln" aria-hidden="true"></span>
         <ul class="art-sectors">
           <li><h3>الفنادق والضيافة</h3><p>الفنادق والشقق المخدومة ومرافق الإيواء التي تستقبل زوار المدينة المنورة</p></li>
           <li><h3>خدمات الحج والعمرة</h3><p>استقبال الحجاج والمعتمرين وتنسيق تنقّلاتهم وبرامج زياراتهم داخل المدينة</p></li>
