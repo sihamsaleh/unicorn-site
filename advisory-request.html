@@ -181,6 +181,23 @@ main#top{background:
 .ar-fail[hidden],.rq-roles[hidden]{display:none}
 .ar-f em{white-space:normal}
 .ar-f:has(.rq-multi) .ar-l em{display:block;margin:4px 0 0}
+/* multi-select dropdown */
+.rq-dd{position:relative}
+.rq-dd-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font:inherit;font-size:16px;color:#fff;text-align:start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:13px 16px;cursor:pointer;transition:border-color .25s,background .25s}
+.rq-dd-btn::after{content:"";flex:none;width:18px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3c993' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .25s}
+.rq-dd-btn[aria-expanded=true]{border-color:#e3c993;background:rgba(255,255,255,.12)}
+.rq-dd-btn[aria-expanded=true]::after{transform:rotate(180deg)}
+.rq-dd-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.rq-dd-btn.is-empty .rq-dd-t{color:rgba(255,255,255,.45)}
+.rq-dd-p{position:absolute;z-index:20;top:calc(100% + 6px);inset-inline:0;max-height:320px;overflow:auto;background:#1f2350;border:1px solid rgba(227,201,147,.35);border-radius:16px;padding:6px;box-shadow:0 24px 50px -20px rgba(0,0,0,.7)}
+.rq-dd-p[hidden]{display:none}
+.rq-dd-p .ar-seg{display:grid;gap:2px}
+.rq-dd-p .ar-seg label{display:block}
+.rq-dd-p .ar-seg span{display:flex;width:100%;border:0;border-radius:10px;background:none;padding:11px 12px;font-size:15px;color:#fff}
+.rq-dd-p .ar-seg span:hover{background:rgba(255,255,255,.08)}
+.rq-dd-p .ar-seg input:checked+span{background:rgba(227,201,147,.14);color:#fff}
+.rq-dd-p .ar-seg input:checked+span::before{background-color:#e3c993;border-color:#e3c993;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%231a1d3a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8'/%3E%3C/svg%3E")}
+.ar-f:has(.ar-err:not(:empty)) .rq-dd-btn{border-color:#ffb4ab}
 @media(max-width:900px){.rq-rcards{grid-template-columns:1fr}}
 @media(max-width:760px){.rq-form,.rq-roles{scroll-margin-top:84px}.ar-seg span{padding:10px 16px;font-size:14.5px}}
 
@@ -283,7 +300,7 @@ main#top{background:
         <h2 class="ar-q">سجّل اهتمامك بفرص التشغيل</h2>
         <div class="ar-grid">
           <div class="ar-f ar-full" data-req="chip" data-name="p_sectors" data-label="القطاعات"><span class="ar-l">ما القطاعات التي تتخصص في تشغيل مشاريعها؟ <em>مطلوب · يمكنك اختيار أكثر من قطاع</em></span>
-            <div class="ar-seg rq-multi rq-sectors" data-name="p_sectors" data-other="1"></div><p class="ar-err" role="alert"></p></div>
+            <div class="rq-dd"><button type="button" class="rq-dd-btn" aria-expanded="false"><span class="rq-dd-t">اختر القطاعات</span></button><div class="rq-dd-p" hidden><div class="ar-seg rq-multi rq-sectors" data-name="p_sectors" data-other="1"></div></div></div><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full rq-other" data-req="text" hidden><label for="p-other">اذكر القطاع <em>مطلوب</em></label><input id="p-other" name="p_other" data-label="قطاع آخر"><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="text"><label for="p-type">ما نوع المشاريع أو المنشآت التي ترغب في تشغيلها؟ <em>مطلوب</em></label>
             <textarea id="p-type" name="p_type" data-label="نوع المشاريع أو المنشآت" rows="3" placeholder="مراكز تعليمية جاهزة للتشغيل في المدينة المنورة"></textarea><p class="ar-err" role="alert"></p></div>
@@ -314,7 +331,7 @@ main#top{background:
         <h2 class="ar-q">حدّد الفرصة التي تبحث عنها</h2>
         <div class="ar-grid">
           <div class="ar-f ar-full" data-req="chip" data-name="i_sectors" data-label="القطاعات"><span class="ar-l">في أي قطاعات ترغب في الاستثمار؟ <em>مطلوب · يمكنك اختيار أكثر من قطاع</em></span>
-            <div class="ar-seg rq-multi rq-sectors" data-name="i_sectors"></div><p class="ar-err" role="alert"></p></div>
+            <div class="rq-dd"><button type="button" class="rq-dd-btn" aria-expanded="false"><span class="rq-dd-t">اختر القطاعات</span></button><div class="rq-dd-p" hidden><div class="ar-seg rq-multi rq-sectors" data-name="i_sectors"></div></div></div><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="chip" data-name="i_type" data-label="نوع الفرصة"><span class="ar-l">ما نوع الفرصة التي تبحث عنها؟ <em>مطلوب · يمكنك اختيار أكثر من إجابة</em></span>
             <div class="ar-seg rq-multi"><label><input type="checkbox" name="i_type" value="شراء أصل"><span>شراء أصل</span></label><label><input type="checkbox" name="i_type" value="استئجار أصل للاستثمار"><span>استئجار أصل للاستثمار</span></label><label><input type="checkbox" name="i_type" value="شراكة في مشروع قائم"><span>شراكة في مشروع قائم</span></label><label><input type="checkbox" name="i_type" value="تطوير مشروع جديد"><span>تطوير مشروع جديد</span></label><label><input type="checkbox" name="i_type" value="صيغة أخرى"><span>صيغة أخرى</span></label></div>
             <p class="ar-err" role="alert"></p></div>
@@ -392,6 +409,18 @@ main#top{background:
     box.innerHTML=SECTORS.concat(box.hasAttribute('data-other')?['قطاع آخر']:[]).map(function(s){return '<label><input type="checkbox" name="'+n+'" value="'+s+'"><span>'+s+'</span></label>'}).join('')});
   var sel=$('#o-sector');sel.innerHTML+=SECTORS.concat(['قطاع آخر']).map(function(s){return '<option>'+s+'</option>'}).join('');
 
+  /* multi-select dropdowns */
+  $$('.rq-dd').forEach(function(dd){
+    var b=$('.rq-dd-btn',dd),p=$('.rq-dd-p',dd),t=$('.rq-dd-t',dd);
+    function label(){var v=$$('input:checked',p).map(function(i){return i.value});b.classList.toggle('is-empty',!v.length);t.textContent=v.length?(v.length>2?v.slice(0,2).join('، ')+' و'+String(v.length-2).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})+' أخرى':v.join('، ')):'اختر القطاعات'}
+    function open(on){p.hidden=!on;b.setAttribute('aria-expanded',on)}
+    b.addEventListener('click',function(){open(p.hidden)});
+    p.addEventListener('change',label);
+    document.addEventListener('click',function(e){if(!dd.contains(e.target))open(false)});
+    dd.addEventListener('keydown',function(e){if(e.key==='Escape'){open(false);b.focus()}});
+    label();
+  });
+
   /* show/hide helpers: hidden fields are disabled so they are neither validated nor sent */
   function show(el,on){el.hidden=!on;$$('input,textarea,select',el).forEach(function(i){i.disabled=!on})}
 
@@ -450,7 +479,7 @@ main#top{background:
   function collect(f){
     var rows=[['صفة مقدّم الطلب',f.getAttribute('data-role')]],seen={};
     $$('input,textarea,select',f).forEach(function(i){
-      if(i.disabled||i.closest('[hidden]'))return;
+      if(i.disabled||i.closest('[hidden]:not(.rq-dd-p)'))return;
       var fld=i.closest('.ar-f'),lab=i.getAttribute('data-label')||(fld&&fld.getAttribute('data-label'));if(!lab)return;
       if(i.type==='radio'||i.type==='checkbox'){if(seen[i.name])return;seen[i.name]=1;
         var v=$$('input[name="'+i.name+'"]:checked',f).map(function(x){return x.value}).join('، ');if(v)rows.push([lab,v]);return}
