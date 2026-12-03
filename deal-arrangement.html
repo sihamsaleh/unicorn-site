@@ -32,6 +32,15 @@
 .da-ibtns .btn.da-b2{background:transparent;color:var(--brand);border-color:var(--brand)}
 .da-ibtns .btn.da-b2:hover{background:var(--brand);color:#fff}
 @media(max-width:760px){.da-ibtns .btn{width:100%;justify-content:center}}
+.da-how{padding-block:clamp(48px,6vw,88px)!important}
+.da-how-h{margin-bottom:clamp(22px,3vw,44px)}
+.da-hw{gap:clamp(18px,2.4vw,32px)}
+.da-hw .step{border-top:1px solid rgba(255,255,255,.16);padding-top:clamp(18px,2vw,26px)}
+.da-hw .step b{display:flex;align-items:center;gap:14px;font-family:"Report Num",var(--latin);font-weight:400;font-size:clamp(46px,5vw,64px);line-height:1;letter-spacing:0;color:var(--glow)}
+.da-hw .step b::after{content:"";flex:0 0 36px;height:1px;background:rgba(240,196,138,.5)}
+.da-hw .step h3{margin-block:14px 8px}
+.da-hw .step p{margin:0}
+@media(max-width:900px){.da-hw .step+.step{margin-top:6px}}
 .da-hw{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px)}
 .da-hw .step h3{font-size:clamp(20px,1.8vw,24px)}
 .da-hw .step p{line-height:1.95}
@@ -80,9 +89,9 @@
     </div>
   </section>
 
-  <section class="block dark" style="padding-top:clamp(64px,9vw,120px)">
+  <section class="block dark da-how">
     <div class="wrap">
-      <div class="rv" style="margin-bottom:clamp(32px,4vw,56px)"><span class="kicker">HOW WE WORK</span><h2 class="h2">كيف نصنع الفرصة؟</h2></div>
+      <div class="rv da-how-h"><span class="kicker">HOW WE WORK</span><h2 class="h2">كيف نصنع الفرصة؟</h2></div>
       <div class="steps da-hw">
         <div class="step rv"><b>01</b><h3 style="color:#fff">نفهم نقطة البداية</h3><p style="color:rgba(255,255,255,.75)">نبدأ بما لديك وما تسعى إليه. إذا كنت مالكًا، نتعرّف إلى الأصل وحالته وما ترغب في تحقيقه من استثماره. وإذا كنت مستثمرًا أو مشغّلًا، نحدّد معك مواصفات الفرصة التي تبحث عنها، من الموقع والحجم إلى متطلبات التجهيز والتشغيل</p></div>
         <div class="step rv d1"><b>02</b><h3 style="color:#fff">نصوغ تصور الصفقة</h3><p style="color:rgba(255,255,255,.75)">نضع تصورًا يوضّح كيف يمكن استثمار الأصل، وما يحتاج إليه المشروع، وما يتولاه كل طرف. قد يأخذ الاتفاق صورة إيجار طويل الأجل، أو شراكة في التطوير، أو اتفاق مع جهة تتولى التشغيل، بحسب طبيعة الفرصة وأهداف أصحابها</p></div>
