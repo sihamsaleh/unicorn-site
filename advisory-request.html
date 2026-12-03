@@ -237,15 +237,14 @@ main#top{background:
     <div class="wrap">
       <span class="eyebrow">ADVISORY REQUEST</span>
       <h1>طلب المشورة</h1>
-      <p class="ar-sub">ما القرار الاستثماري الذي تحتاج إلى دراسة قبل اتخاذه؟</p>
-      <p class="ar-lead">سواء كنت تدرس دخول سوق جديد، أو تقيّم جدوى مشروع، أو تبحث عن أعلى وأفضل استخدام لأصل عقاري، أخبرنا بما ترغب في حسمه. يراجع فريق يونيكورن طلبك ويتواصل معك لمناقشة نطاق الدراسة المناسبة.</p>
+      <p class="ar-lead">تقدّم مجموعة يونيكورن لأصحاب الأصول والمشغّلين والمستثمرين مشورة تستند إلى دراسات متخصصة. نحدّد معك نطاق الدراسة بحسب القرار الذي تسعى إلى اتخاذه، سواء كنت تفاضل بين استخدامات أصل تملكه، أو تدرس جدوى تشغيل مشروع، أو تقيّم فرصة استثمارية جديدة.</p>
     </div>
   </section>
 
   <section class="ar-body">
     <div class="wrap">
       <div class="ar-form rq-roles" id="rq-roles">
-        <h2 class="ar-q">بأي صفة تتقدّم بطلبك؟</h2>
+        <h2 class="ar-q">بأي صفــة تطلب المشـــورة ؟</h2>
         <div class="rq-rcards" role="radiogroup" aria-label="صفة مقدّم الطلب">
           <label class="ar-card rq-rc"><input type="radio" name="role" value="owner"><span class="ar-tick" aria-hidden="true"></span><b>أنا مالك</b><small>أملك أصلًا أو مشروعًا وأرغب في تأجيره أو تطويره بالشراكة أو إسناد تشغيله</small></label>
           <label class="ar-card rq-rc"><input type="radio" name="role" value="operator"><span class="ar-tick" aria-hidden="true"></span><b>أنا مشغّل</b><small>أبحث عن مشروع أو منشأة أتولى تشغيلها ضمن مجال تخصصي</small></label>
@@ -287,6 +286,7 @@ main#top{background:
           <div class="ar-grid">
             <div class="ar-f" data-req="text"><label for="o-name">الاسم <em>مطلوب</em></label><input id="o-name" name="o_name" data-label="الاسم" autocomplete="name"><p class="ar-err" role="alert"></p></div>
             <div class="ar-f" data-req="phone"><label for="o-phone">رقم الجوال <em>مطلوب</em></label><input id="o-phone" name="o_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f ar-full" data-req="email"><label for="o-email">البريد الإلكتروني <em>مطلوب</em></label><input id="o-email" name="o_email" data-label="البريد الإلكتروني" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com"><p class="ar-err" role="alert"></p></div>
             <div class="ar-f ar-full" data-req="chip" data-name="o_cap" data-label="الصفة"><span class="ar-l">الصفة <em>مطلوب</em></span>
               <div class="ar-seg"><label><input type="radio" name="o_cap" value="مالك"><span>مالك</span></label><label><input type="radio" name="o_cap" value="ممثّل عن المالك"><span>ممثّل عن المالك</span></label></div><p class="ar-err" role="alert"></p></div>
           </div>
@@ -320,6 +320,7 @@ main#top{background:
             <div class="ar-f" data-req="text"><label for="p-name">اسم المشغّل أو الجهة <em>مطلوب</em></label><input id="p-name" name="p_name" data-label="اسم المشغّل أو الجهة" autocomplete="organization"><p class="ar-err" role="alert"></p></div>
             <div class="ar-f rq-person" data-req="text" hidden><label for="p-person">اسم مسؤول التواصل <em>مطلوب</em></label><input id="p-person" name="p_person" data-label="اسم مسؤول التواصل" autocomplete="name"><p class="ar-err" role="alert"></p></div>
             <div class="ar-f" data-req="phone"><label for="p-phone">رقم الجوال <em>مطلوب</em></label><input id="p-phone" name="p_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f ar-full" data-req="email"><label for="p-email">البريد الإلكتروني <em>مطلوب</em></label><input id="p-email" name="p_email" data-label="البريد الإلكتروني" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com"><p class="ar-err" role="alert"></p></div>
           </div>
         </div>
         <div class="ar-send"><button type="submit" class="ar-go"><span>سجّل اهتمامك بالتشغيل</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div>
@@ -351,6 +352,7 @@ main#top{background:
           <div class="ar-grid">
             <div class="ar-f" data-req="text"><label for="i-name">الاسم أو اسم الجهة <em>مطلوب</em></label><input id="i-name" name="i_name" data-label="الاسم أو اسم الجهة" autocomplete="name"><p class="ar-err" role="alert"></p></div>
             <div class="ar-f" data-req="phone"><label for="i-phone">رقم الجوال <em>مطلوب</em></label><input id="i-phone" name="i_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f ar-full" data-req="email"><label for="i-email">البريد الإلكتروني <em>مطلوب</em></label><input id="i-email" name="i_email" data-label="البريد الإلكتروني" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com"><p class="ar-err" role="alert"></p></div>
           </div>
         </div>
         <div class="ar-send"><button type="submit" class="ar-go"><span>أرسل متطلباتك الاستثمارية</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div>
@@ -463,6 +465,8 @@ main#top{background:
       var msg='';
       if(t==='chip'){var n=fld.getAttribute('data-name');if(!$('input[name="'+n+'"]:checked',fld))msg='اختر إجابة'}
       else if(t==='text'){var i=$('input,textarea,select',fld);if(i&&!i.value.trim())msg=i.tagName==='SELECT'?'اختر القطاع':'أكمل هذا الحقل'}
+      else if(t==='email'){var em=$('input',fld).value.trim();
+        if(!em)msg='اكتب البريد الإلكتروني';else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))msg='اكتب بريدًا إلكترونيًا صحيحًا'}
       else if(t==='phone'){var p=$('input',fld).value.replace(/[\s\-()]/g,'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});
         if(!p)msg='اكتب رقم الجوال';else if(!/^\+?\d{9,15}$/.test(p))msg='اكتب رقم جوال صحيحًا'}
       if(msg){fieldErr(fld,msg);if(!first)first=fld}
