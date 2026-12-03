@@ -347,7 +347,8 @@ body{background:#1a1d3a}
             <p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full rq-tother" data-req="text" hidden><label for="i-tother">ما الموضوع الذي ترغب في مناقشته؟ <em>مطلوب</em></label><input id="i-tother" name="i_tother" data-label="الموضوع الآخر"><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="chip" data-name="i_sectors" data-label="القطاعات"><span class="ar-l">في أي قطاعات ترغب في الاستثمار؟ <em>مطلوب <span class="rq-many">· يمكنك اختيار أكثر من قطاع</span></em></span>
-            <div class="rq-dd"><button type="button" class="rq-dd-btn" aria-expanded="false"><span class="rq-dd-t">اختر القطاعات</span></button><div class="rq-dd-p" hidden><div class="ar-seg rq-multi rq-sectors" data-name="i_sectors" data-none="لم أحدّد القطاع بعد"></div></div></div><p class="ar-err" role="alert"></p></div>
+            <div class="rq-dd"><button type="button" class="rq-dd-btn" aria-expanded="false"><span class="rq-dd-t">اختر القطاعات</span></button><div class="rq-dd-p" hidden><div class="ar-seg rq-multi rq-sectors" data-name="i_sectors" data-other="1" data-none="لم أحدّد القطاع بعد"></div></div></div><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full rq-other" data-req="text" hidden><label for="i-other">اذكر القطاع <em>مطلوب</em></label><input id="i-other" name="i_other" data-label="قطاع آخر"><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="text"><label for="i-geo">ما النطاق الجغرافي المستهدف؟ <em>مطلوب</em></label>
             <input id="i-geo" name="i_geo" data-label="النطاق الجغرافي" placeholder="المدينة أو المنطقة"><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="chip" data-name="i_size" data-label="حجم الاستثمار التقريبي"><span class="ar-l">ما حجم الاستثمار التقريبي؟ <em>مطلوب</em></span>
@@ -471,7 +472,7 @@ body{background:#1a1d3a}
   forms.owner.addEventListener('change',syncOwner);
   forms.operator.addEventListener('change',syncOperator);
   /* "موضوع آخر" shows a short field in each form */
-  function syncTopic(){Object.keys(forms).forEach(function(k){var f=forms[k];if(f.hidden)return;show($('.rq-tother',f),!!$('input[name$="_topic"][value="موضوع آخر"]:checked',f))})}
+  function syncTopic(){Object.keys(forms).forEach(function(k){var f=forms[k];if(f.hidden)return;show($('.rq-tother',f),!!$('input[name$="_topic"][value="موضوع آخر"]:checked',f));var o=$('.rq-other',f);if(o)show(o,!!$('input[name$="_sectors"][value="قطاع آخر"]:checked',f))})}
   Object.keys(forms).forEach(function(k){forms[k].addEventListener('change',syncTopic)});
 
   /* validation */
