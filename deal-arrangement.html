@@ -53,7 +53,16 @@ main>.block.deal-intro{padding-top:clamp(26px,2.6vw,36px)!important}
 .da-ex-a h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.2vw,40px);line-height:1.45;color:#fff;margin:0}
 .da-ex-b{background:#fff;padding:clamp(30px,4.6vw,64px);display:grid;gap:16px;align-content:center;border:1px solid var(--line);border-inline-start:0;border-radius:0 28px 28px 0}
 .da-ex-b p{margin:0;font-size:clamp(16px,1.4vw,18px);line-height:2;color:var(--ink-soft)}
-.da-study .lyp-tx p{max-width:62ch;line-height:2}
+.da-adv{display:grid;grid-template-columns:84px 1fr;background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -44px rgba(26,29,58,.4)}
+.da-adv-k{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#e9cf9f,#c9a46a 60%,#a8823f);color:#1a1d3a}
+.da-adv-k em{font-style:normal;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--latin);letter-spacing:.45em;font-size:13px}
+.da-adv-b{padding:clamp(28px,4vw,52px)}
+.da-adv h3{font-family:var(--display);font-weight:900;font-size:clamp(24px,2.8vw,34px);line-height:1.45;color:var(--ink);margin:0 0 12px}
+.da-adv p{margin:0;font-size:clamp(16px,1.4vw,18px);line-height:2;color:var(--ink-soft);max-width:640px}
+.da-adv-a{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:13px 26px;border-radius:99px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:800;font-size:15px;text-decoration:none;transition:.25s}
+.da-adv-a:hover{background:#2b2f5c;gap:16px}
+.da-adv-a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:900px){.da-adv{grid-template-columns:52px 1fr}}
 @media(max-width:900px){.da-hw{grid-template-columns:1fr}}
 @media(max-width:760px){.da-ex{grid-template-columns:1fr}.da-ex-b{border-inline-start:1px solid var(--line);border-top:0;border-radius:0 0 28px 28px}}
 .da-tl{position:relative;max-width:900px;margin-inline:auto}
@@ -141,23 +150,12 @@ main>.block.deal-intro{padding-top:clamp(26px,2.6vw,36px)!important}
         <div class="da-ex2-dg"><svg class="da-hub" viewBox="0 0 560 420" role="img" aria-label="مجموعة يونيكورن تجمع مالك المبنى والمستثمر والمشغّل الفندقي"><defs><mask id="da-logo" maskUnits="userSpaceOnUse" x="0" y="0" width="560" height="420"><image href="assets/img/logo-white.png" x="236" y="195" width="88" height="60" preserveAspectRatio="xMidYMid meet"/></mask></defs><circle class="orb" cx="280" cy="225" r="100"/><circle class="orb" cx="280" cy="225" r="165"/><circle class="orb" cx="280" cy="225" r="215"/><line x1="280" y1="225" x2="280" y2="62"/><line x1="280" y1="225" x2="105" y2="350"/><line x1="280" y1="225" x2="455" y2="350"/><g class="n-uni"><circle class="halo" cx="280" cy="225" r="74"/><circle class="cc" cx="280" cy="225" r="60"/><rect x="226" y="185" width="108" height="80" fill="#1a1d3a" mask="url(#da-logo)"/></g><g class="n"><circle class="cc" cx="280" cy="62" r="34"/><path class="ic" transform="translate(249.4 31.4) scale(1.275)" d="M10 42V14l14-8 14 8v28M10 42h28M18 42V30h12v12M17 18h4M27 18h4M17 24h4M27 24h4"/><text x="280" y="12">مالك المبنى</text></g><g class="n"><circle class="cc" cx="105" cy="350" r="34"/><path class="ic" transform="translate(74.4 319.4) scale(1.275)" d="M24 8a7 7 0 1 0 0.01 0M10 42c0-8 6-14 14-14s14 6 14 14"/><text x="105" y="412">المستثمر</text></g><g class="n"><circle class="cc" cx="455" cy="350" r="34"/><path class="ic" transform="translate(424.4 319.4) scale(1.275)" d="M8 40h32M12 40V20h24v20M18 20v-6h12v6M20 29h8M24 25v8"/><text x="455" y="412">المشغّل الفندقي</text></g></svg></div>
       </div>
 
-      <div class="lyp da-study rv">
-        <div class="lyp-tx"><span class="lyp-k">Advisory</span><h3>المشــورة والدراسات المتخصصة</h3>
+      <div class="da-adv rv">
+        <span class="da-adv-k" aria-hidden="true"><em>ADVISORY</em></span>
+        <div class="da-adv-b"><h3>المشــورة والدراسات المتخصصة</h3>
           <p>نساعــدك على تقييــم خياراتك الاستثمارية من خلال دراســات السـوق والجدوى ودراسات أعلى وأفضل استخدام للأصــــول العقارية</p>
-          <a href="services.html#feasibility" class="lyp-b">اطّلع على تفاصيل الخدمة<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
+          <a href="services.html#feasibility" class="da-adv-a">اطّلع على تفاصيل الخدمة<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
         </div>
-        <svg class="lyp-pl" viewBox="0 0 360 260" aria-hidden="true">
-          <rect x="70" y="20" width="190" height="225" rx="10"></rect>
-          <path d="M95 52h110M95 72h80M95 210h140M95 226h100"></path>
-          <path d="M95 190h140"></path>
-          <rect x="105" y="150" width="18" height="40"></rect><rect x="135" y="125" width="18" height="65"></rect><rect x="195" y="135" width="18" height="55"></rect>
-          <path class="lyp-fill" d="M165 100h18v90h-18z"></path>
-          <path class="lyp-hot" d="M165 100h18v90h-18z"></path>
-          <path d="M95 150l40-22 35 14 36-10 34-30"></path>
-          <circle cx="262" cy="112" r="40"></circle><path d="M290 140l34 34"></path>
-          <circle class="lyp-ring" cx="206" cy="132" r="10"></circle>
-          <circle class="lyp-pin" cx="206" cy="132" r="5"></circle>
-        </svg>
       </div>
     </div>
   </section>
