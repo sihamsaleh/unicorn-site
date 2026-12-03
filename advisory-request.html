@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلب المشورة | مجموعة يونيكورن</title>
+<meta name="description" content="اطلب دراسة سوق أو دراسة جدوى أو دراسة أعلى وأفضل استخدام لأصل عقاري، أو ناقش مع فريق يونيكورن نوع الدراسة المناسبة لقرارك الاستثماري">
+<link rel="canonical" href="https://sihamsaleh.github.io/unicorn-site/advisory-request.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="مجموعة يونيكورن">
+<meta property="og:title" content="طلب المشورة | مجموعة يونيكورن">
+<meta property="og:description" content="اطلب دراسة سوق أو دراسة جدوى أو دراسة أعلى وأفضل استخدام لأصل عقاري، أو ناقش مع فريق يونيكورن نوع الدراسة المناسبة لقرارك الاستثماري">
+<meta property="og:url" content="https://sihamsaleh.github.io/unicorn-site/advisory-request.html">
+<meta property="og:image" content="https://sihamsaleh.github.io/unicorn-site/assets/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="شعار مجموعة يونيكورن">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@unicorn_1sa">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="https://sihamsaleh.github.io/unicorn-site/llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "@id": "https://sihamsaleh.github.io/unicorn-site/advisory-request.html", "url": "https://sihamsaleh.github.io/unicorn-site/advisory-request.html", "name": "طلب المشورة | مجموعة يونيكورن", "description": "اطلب دراسة سوق أو دراسة جدوى أو دراسة أعلى وأفضل استخدام لأصل عقاري، أو ناقش مع فريق يونيكورن نوع الدراسة المناسبة لقرارك الاستثماري", "inLanguage": "ar", "about": {"@id": "https://sihamsaleh.github.io/unicorn-site/#org"}}</script>
+<link rel="stylesheet" href="assets/css/site.css?v=20261201025154">
+<style>
+/* Advisory request page (ar-) */
+.ar-hero{position:relative;color:#fff;padding:calc(clamp(96px,10vw,132px) + env(safe-area-inset-top,0px)) 0 clamp(36px,4.4vw,60px);background:
+  radial-gradient(60% 60% at 88% 0%,rgba(44,47,107,.95),transparent 70%),
+  radial-gradient(45% 50% at 8% 40%,rgba(95,63,94,.45),transparent 70%),
+  radial-gradient(50% 50% at 70% 110%,rgba(240,196,138,.10),transparent 70%),
+  #0f1130;overflow:hidden}
+.ar-hero .wrap{max-width:920px}
+.ar-hero .eyebrow{display:block;color:var(--glow);opacity:.9;margin-bottom:10px}
+.ar-hero h1{font-family:var(--display);font-weight:900;font-size:clamp(34px,4.6vw,58px);line-height:1.25}
+.ar-sub{margin-top:clamp(10px,1.2vw,16px);font-family:var(--display);font-weight:900;font-size:clamp(19px,2vw,25px);line-height:1.6;color:#e3c993;text-wrap:balance}
+.ar-lead{margin-top:12px;max-width:760px;font-size:clamp(15.5px,1.4vw,17.5px);line-height:2;color:rgba(255,255,255,.78);text-wrap:pretty}
+
+.ar-body{padding:clamp(22px,3vw,40px) 0 clamp(64px,8vw,110px);background:var(--paper)}
+.ar-body .wrap{max-width:920px}
+.ar-form,.ar-done{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(22px,3.6vw,48px);box-shadow:0 30px 60px -50px rgba(26,29,58,.5)}
+.ar-form{display:grid;gap:clamp(30px,3.6vw,44px);margin-top:calc(-1 * clamp(0px,1.6vw,22px));position:relative}
+.ar-step{border:0;margin:0;padding:0;min-width:0}
+.ar-step>legend{float:right;width:100%}
+.ar-step>legend+*{clear:both}
+.ar-q{padding:0;font-family:var(--display);font-weight:900;font-size:clamp(21px,2.1vw,26px);line-height:1.5;color:var(--ink);margin-bottom:clamp(14px,1.6vw,20px)}
+.ar-step+.ar-step{border-top:1px solid var(--line);padding-top:clamp(28px,3.2vw,40px)}
+
+/* study type cards */
+.ar-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ar-card{position:relative;display:grid;gap:6px;align-content:start;padding:20px 20px 20px 56px;border:1px solid var(--line);border-radius:20px;background:var(--paper);cursor:pointer;transition:border-color .25s,background .25s,box-shadow .25s}
+.ar-card input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.ar-card b{font-family:var(--display);font-weight:900;font-size:18px;line-height:1.5;color:var(--ink)}
+.ar-card small{font-size:14.5px;line-height:1.85;color:var(--ink-soft)}
+.ar-tick{position:absolute;top:22px;inset-inline-end:20px;width:22px;height:22px;border-radius:50%;border:1.5px solid rgba(26,29,58,.3);background:#fff;display:grid;place-items:center;transition:background .25s,border-color .25s}
+.ar-tick::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg);opacity:0;transition:opacity .2s}
+.ar-card:hover{border-color:rgba(26,29,58,.35)}
+.ar-card:has(input:checked){background:#fff;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink),0 18px 36px -28px rgba(26,29,58,.6)}
+.ar-card:has(input:checked) .ar-tick{background:var(--ink);border-color:var(--ink)}
+.ar-card:has(input:checked) .ar-tick::after{opacity:1}
+.ar-card:has(input:focus-visible){outline:2px solid var(--brand);outline-offset:3px}
+
+/* fields */
+.ar-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.ar-full{grid-column:1/-1}
+.ar-f[hidden]{display:none}
+.ar-f{display:grid;gap:8px;align-content:start;min-width:0}
+.ar-f>label,.ar-l{font-family:var(--head);font-weight:700;font-size:14.5px;color:var(--ink)}
+.ar-f em,.ar-f i{font-style:normal;font-weight:400;font-size:12.5px;margin-inline-start:6px;color:var(--ink-soft)}
+.ar-f em{color:#a8875a}
+.ar-f input,.ar-f textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:13px 16px;width:100%;min-width:0;transition:border-color .25s,background .25s,box-shadow .25s}
+.ar-f textarea{min-height:130px;resize:vertical;line-height:1.9}
+.ar-f input::placeholder,.ar-f textarea::placeholder{color:rgba(74,78,109,.6)}
+.ar-f input:focus,.ar-f textarea:focus{outline:none;background:#fff;border-color:var(--ink);box-shadow:0 0 0 3px rgba(33,86,179,.12)}
+.ar-f [aria-invalid=true]{border-color:#b3261e;background:#fff}
+.ar-f input[dir=ltr]{text-align:right}
+.ar-f input[dir=ltr]:not(:placeholder-shown){text-align:left}
+.ar-seg{display:flex;flex-wrap:wrap;gap:8px}
+.ar-seg label{position:relative;cursor:pointer}
+.ar-seg input{position:absolute;opacity:0;width:1px;height:1px}
+.ar-seg span{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-size:15px;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
+.ar-seg span::before{content:"";width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(26,29,58,.35);transition:background .25s,border-color .25s}
+.ar-seg input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.ar-seg input:checked+span::before{background:#e3c993;border-color:#e3c993}
+.ar-seg input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.ar-err{color:#b3261e;font-size:13px;min-height:0}
+.ar-err:empty{display:none}
+.ar-step>.ar-err{margin-top:10px}
+.ar-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* send */
+.ar-send{display:grid;gap:14px;justify-items:start}
+.ar-go{display:inline-flex;align-items:center;gap:12px;padding:6px 6px 6px 26px;padding-inline-start:26px;padding-inline-end:6px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font-family:var(--head);font-weight:700;font-size:16px;cursor:pointer;transition:background .25s,color .25s,opacity .25s}
+.ar-go i{width:42px;height:42px;border-radius:50%;background:#e3c993;display:grid;place-items:center;flex:none}
+.ar-go svg{width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+.ar-go:hover{background:#2b2f5c}
+.ar-go:hover svg{transform:translateX(-3px)}
+.ar-go[disabled]{opacity:.65;cursor:progress}
+.ar-fail{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:14px 18px;border-radius:16px;background:#fdf2f1;border:1px solid rgba(179,38,30,.25);color:#8c1d16;font-size:14.5px}
+.ar-fail[hidden]{display:none}
+.ar-retry{font:inherit;font-family:var(--head);font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;border:1px solid #8c1d16;background:none;color:#8c1d16;cursor:pointer}
+.ar-retry:hover{background:#8c1d16;color:#fff}
+
+.ar-done{display:grid;justify-items:center;text-align:center;gap:16px;padding-block:clamp(40px,5vw,64px)}
+.ar-done[hidden]{display:none}
+.ar-form[hidden]{display:none}
+.ar-done:focus{outline:none}
+.ar-done-i{width:62px;height:62px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.ar-done-i svg{width:28px;height:28px;fill:none;stroke:#e3c993;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ar-done p{max-width:560px;font-family:var(--display);font-weight:900;font-size:clamp(18px,1.9vw,22px);line-height:1.8;color:var(--ink)}
+
+/* navy form */
+.ar-form,.ar-done{background:radial-gradient(90% 60% at 100% 0%,#2a3a8a 0%,transparent 60%),radial-gradient(70% 50% at 0% 100%,rgba(95,63,94,.35),transparent 70%),#1a1d3a;border-color:#1a1d3a;color:#fff;box-shadow:0 40px 70px -50px rgba(26,29,58,.8)}
+.ar-q{color:#fff}
+.ar-step+.ar-step{border-top-color:rgba(227,201,147,.22)}
+.ar-card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.ar-card b{color:#fff}
+.ar-card small{color:rgba(255,255,255,.68)}
+.ar-card:hover{border-color:rgba(255,255,255,.4)}
+.ar-tick{background:transparent;border-color:rgba(255,255,255,.45)}
+.ar-tick::after{border-color:#1a1d3a}
+.ar-card:has(input:checked){background:rgba(227,201,147,.12);border-color:#e3c993;box-shadow:0 0 0 1px #e3c993,0 18px 36px -28px rgba(0,0,0,.6)}
+.ar-card:has(input:checked) .ar-tick{background:#e3c993;border-color:#e3c993}
+.ar-card:has(input:focus-visible){outline-color:#e3c993}
+.ar-f>label,.ar-l{color:rgba(255,255,255,.9)}
+.ar-f i{color:rgba(255,255,255,.5)}
+.ar-f em{color:#e3c993}
+.ar-f input,.ar-f textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff}
+.ar-f input::placeholder,.ar-f textarea::placeholder{color:rgba(255,255,255,.42)}
+.ar-f input:focus,.ar-f textarea:focus{background:rgba(255,255,255,.14);border-color:#e3c993;box-shadow:0 0 0 3px rgba(227,201,147,.16)}
+.ar-f [aria-invalid=true]{border-color:#ffb4ab;background:rgba(255,180,171,.08)}
+.ar-seg span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.88)}
+.ar-seg span::before{border-color:rgba(255,255,255,.5)}
+.ar-seg input:checked+span{background:#e3c993;border-color:#e3c993;color:#1a1d3a}
+.ar-seg input:checked+span::before{background:#1a1d3a;border-color:#1a1d3a}
+.ar-seg input:focus-visible+span{outline-color:#e3c993}
+.ar-err{color:#ffb4ab}
+.ar-go{background:#fff;border-color:#fff;color:#1a1d3a}
+.ar-go i{background:#1a1d3a}
+.ar-go svg{stroke:#e3c993}
+.ar-go:hover{background:#e3c993;border-color:#e3c993}
+.ar-fail{background:rgba(255,180,171,.1);border-color:rgba(255,180,171,.35);color:#ffd8d3}
+.ar-retry{border-color:#ffd8d3;color:#ffd8d3}
+.ar-retry:hover{background:#ffd8d3;color:#1a1d3a}
+.ar-done-i{background:#e3c993}
+.ar-done-i svg{stroke:#1a1d3a}
+.ar-done p{color:#fff}
+.ar-mailnote{font-size:14px;line-height:1.9;color:rgba(255,255,255,.7);max-width:520px}
+.ar-mailnote[hidden]{display:none}
+.ar-mailnote a{color:#e3c993;text-decoration:underline;text-underline-offset:5px}
+.ar-f input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 40px #262a52 inset;caret-color:#fff}
+
+/* whole page navy, like the newsletter page */
+main#top{background:
+  radial-gradient(60% 30% at 85% 2%,rgba(44,47,107,.95),transparent 70%),
+  radial-gradient(50% 25% at 10% 18%,rgba(95,63,94,.45),transparent 70%),
+  radial-gradient(55% 25% at 90% 62%,rgba(44,47,107,.7),transparent 70%),
+  radial-gradient(45% 22% at 15% 95%,rgba(95,63,94,.35),transparent 70%),
+  #0f1130}
+.ar-hero{background:none}
+.ar-body{background:none}
+.ar-form,.ar-done{background:rgba(14,18,51,.45);-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(255,255,255,.18);box-shadow:none}
+
+/* role-based request */
+.ar-form+.ar-form,.ar-form+.ar-fail,.rq-roles+.ar-done{margin-top:16px}
+.rq-roles{gap:0}
+.rq-rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rq-form{scroll-margin-top:96px}
+.rq-roles{scroll-margin-top:96px}
+.rq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-12px}
+.rq-who{font-family:var(--latin);font-size:12px;letter-spacing:.2em;color:#e3c993;display:inline-flex;align-items:center;gap:8px}
+.rq-who::before{content:"";width:7px;height:7px;border-radius:50%;background:#e3c993}
+.rq-change{font:inherit;font-family:var(--head);font-weight:700;font-size:13.5px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:7px 16px;cursor:pointer;transition:background .25s,border-color .25s}
+.rq-change:hover{background:rgba(255,255,255,.16);border-color:#e3c993}
+.rq-contact{border-top:1px solid rgba(227,201,147,.22);padding-top:clamp(24px,3vw,34px)}
+.rq-sub{font-family:var(--display);font-weight:900;font-size:clamp(18px,1.7vw,21px);color:#fff;margin-bottom:16px}
+.ar-f select{font:inherit;font-size:16px;color:#fff;background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3c993' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center/18px;border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:13px 16px 13px 44px;width:100%;-webkit-appearance:none;appearance:none}
+.ar-f select:focus{outline:none;border-color:#e3c993;box-shadow:0 0 0 3px rgba(227,201,147,.16)}
+.ar-f select option{color:#1a1d3a;background:#fff}
+.ar-f select[aria-invalid=true]{border-color:#ffb4ab}
+.rq-multi span::before{border-radius:4px}
+.ar-seg input[type=checkbox]:checked+span::before{background:#1a1d3a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23e3c993' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8'/%3E%3C/svg%3E") center/10px no-repeat}
+.ar-fail[hidden],.rq-roles[hidden]{display:none}
+.ar-f em{white-space:normal}
+.ar-f:has(.rq-multi) .ar-l em{display:block;margin:4px 0 0}
+@media(max-width:900px){.rq-rcards{grid-template-columns:1fr}}
+@media(max-width:760px){.rq-form,.rq-roles{scroll-margin-top:84px}.ar-seg span{padding:10px 16px;font-size:14.5px}}
+
+@media(max-width:760px){
+  .ar-hero{padding-bottom:30px}
+  .ar-lead{line-height:1.95}
+  .ar-form{margin-top:0;border-radius:22px}
+  .ar-cards,.ar-grid{grid-template-columns:1fr}
+  .ar-card{padding:16px 16px 16px 50px;border-radius:18px}
+  .ar-tick{top:18px;inset-inline-end:16px}
+  .ar-card b{font-size:17px}
+  .ar-card small{font-size:14px}
+  .ar-send{justify-items:stretch}
+  .ar-go{justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">انتقل إلى المحتوى</a>
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="مجموعة يونيكورن — الرئيسية"></a>
+    <nav class="nav" aria-label="القائمة الرئيسية">
+      <a class="navlink" href="about.html">من نحن</a><a class="navlink" href="services.html">خدماتنا</a><a class="navlink" href="deal-arrangement.html">ترتيب الصفقات</a><a class="navlink" href="reports.html">الدراسات والتقارير</a><div class="dd nav-more"><button class="navlink" type="button" aria-expanded="false" aria-haspopup="true" aria-label="المزيد"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 2h18M2 8h18M2 14h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button><ul><li><a href="medina.html">عن المدينة المنورة</a></li><li><a href="opportunities.html">الفرص الاستثمارية</a></li><li><a href="find-opportunity.html">ابحث عن فرصة</a></li></ul></div>
+      <a href="contact.html" class="btn btn-light">تواصل معنا</a>
+      <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <div><h5>MENU</h5><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="services.html">خدماتنا</a><a href="medina.html">عن المدينة المنورة</a><a href="deal-arrangement.html">ترتيب الصفقات</a><a href="reports.html">الدراسات والتقارير</a><a href="opportunities.html">الفرص الاستثمارية</a><a href="find-opportunity.html">ابحث عن فرصة استثمارية</a></div>
+  <div><a href="contact.html" class="btn btn-light" style="font-size:15px">تواصل معنا</a></div>
+</div>
+
+<main id="top" tabindex="-1">
+  <section class="ar-hero">
+    <div class="wrap">
+      <span class="eyebrow">ADVISORY REQUEST</span>
+      <h1>طلب المشورة</h1>
+      <p class="ar-sub">ما القرار الاستثماري الذي تحتاج إلى دراسة قبل اتخاذه؟</p>
+      <p class="ar-lead">سواء كنت تدرس دخول سوق جديد، أو تقيّم جدوى مشروع، أو تبحث عن أعلى وأفضل استخدام لأصل عقاري، أخبرنا بما ترغب في حسمه. يراجع فريق يونيكورن طلبك ويتواصل معك لمناقشة نطاق الدراسة المناسبة.</p>
+    </div>
+  </section>
+
+  <section class="ar-body">
+    <div class="wrap">
+      <div class="ar-form rq-roles" id="rq-roles">
+        <h2 class="ar-q">بأي صفة تتقدّم بطلبك؟</h2>
+        <div class="rq-rcards" role="radiogroup" aria-label="صفة مقدّم الطلب">
+          <label class="ar-card rq-rc"><input type="radio" name="role" value="owner"><span class="ar-tick" aria-hidden="true"></span><b>أنا مالك</b><small>أملك أصلًا أو مشروعًا وأرغب في تأجيره أو تطويره بالشراكة أو إسناد تشغيله</small></label>
+          <label class="ar-card rq-rc"><input type="radio" name="role" value="operator"><span class="ar-tick" aria-hidden="true"></span><b>أنا مشغّل</b><small>أبحث عن مشروع أو منشأة أتولى تشغيلها ضمن مجال تخصصي</small></label>
+          <label class="ar-card rq-rc"><input type="radio" name="role" value="investor"><span class="ar-tick" aria-hidden="true"></span><b>أنا مستثمر</b><small>أبحث عن أصل أو مشروع للاستثمار فيه وفق أهدافي وميزانيتي</small></label>
+        </div>
+      </div>
+
+      <!-- Owner -->
+      <form class="ar-form rq-form" id="rq-owner" data-role="مالك" data-subject="عرض فرصة استثمارية" novalidate hidden>
+        <div class="rq-head"><span class="rq-who">مالك</span><button type="button" class="rq-change">تغيير الصفة</button></div>
+        <h2 class="ar-q">اعرض فرصتك الاستثمارية</h2>
+        <div class="ar-grid">
+          <div class="ar-f ar-full" data-req="chip" data-name="asset" data-label="نوع الأصل"><span class="ar-l">ما الأصل أو المشروع الذي ترغب في عرضه؟ <em>مطلوب</em></span>
+            <div class="ar-seg"><label><input type="radio" name="asset" value="أرض"><span>أرض</span></label><label><input type="radio" name="asset" value="مبنى"><span>مبنى</span></label><label><input type="radio" name="asset" value="منشأة مجهّزة"><span>منشأة مجهّزة</span></label><label><input type="radio" name="asset" value="مشروع قائم"><span>مشروع قائم</span></label></div>
+            <p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="text"><label for="o-desc">وصف مختصر <em>مطلوب</em></label>
+            <textarea id="o-desc" name="o_desc" data-label="وصف الأصل" rows="3" placeholder="مثال: مبنى سكني من ٤ أدوار قريب من المسجد النبوي"></textarea><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f" data-req="text"><label for="o-sector">القطاع <em>مطلوب</em></label>
+            <select id="o-sector" name="o_sector" data-label="القطاع" class="rq-sectors-select"><option value="">اختر القطاع</option></select><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f" data-req="text"><label for="o-loc">أين يقع الأصل أو المشروع؟ <em>مطلوب</em></label>
+            <input id="o-loc" name="o_loc" data-label="الموقع" placeholder="المدينة والحي"><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="status" data-label="الحالة الحالية" id="o-status-f" hidden><span class="ar-l">ما حالته الحالية؟ <em>مطلوب</em></span>
+            <div class="ar-seg" id="o-status"></div><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f rq-sf" data-show-sector="الفنادق والضيافة"><label for="o-rooms">عدد الغرف <i>اختياري</i></label><input id="o-rooms" name="o_rooms" data-label="عدد الغرف" inputmode="numeric" dir="ltr" placeholder="مثال: 120"></div>
+          <div class="ar-f rq-sf" data-show-sector="الخدمات اللوجستية"><label for="o-store">المساحة التخزينية (م²) <i>اختياري</i></label><input id="o-store" name="o_store" data-label="المساحة التخزينية (م²)" inputmode="decimal" dir="ltr" placeholder="مثال: 5000"></div>
+          <div class="ar-f rq-sf" data-show-sector="السكن الجماعي للأفراد"><label for="o-beds">الطاقة الاستيعابية (عدد الأسرّة) <i>اختياري</i></label><input id="o-beds" name="o_beds" data-label="الطاقة الاستيعابية" inputmode="numeric" dir="ltr" placeholder="مثال: 300"></div>
+          <div class="ar-f rq-sf" data-show-sector="التجارة والتجزئة"><label for="o-units">عدد المحلات أو الوحدات التجارية <i>اختياري</i></label><input id="o-units" name="o_units" data-label="عدد المحلات" inputmode="numeric" dir="ltr" placeholder="مثال: 12"></div>
+          <div class="ar-f rq-sf" data-show-sector="الرعاية الصحية"><label for="o-clinics">عدد العيادات أو الأسرّة الطبية <i>اختياري</i></label><input id="o-clinics" name="o_clinics" data-label="عدد العيادات أو الأسرّة" inputmode="numeric" dir="ltr"></div>
+          <div class="ar-f rq-sf" data-show-sector="الزراعة"><label for="o-farm">المساحة الزراعية (م²) <i>اختياري</i></label><input id="o-farm" name="o_farm" data-label="المساحة الزراعية (م²)" inputmode="decimal" dir="ltr"></div>
+          <div class="ar-f rq-sf" data-show-asset="أرض|مبنى"><label for="o-area">المساحة (م²) <i>اختياري</i></label><input id="o-area" name="o_area" data-label="المساحة (م²)" inputmode="decimal" dir="ltr" placeholder="مثال: 2500"></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="deal" data-label="نوع الاتفاق"><span class="ar-l">ما نوع الاتفاق الذي تبحث عنه؟ <em>مطلوب · يمكنك اختيار أكثر من إجابة</em></span>
+            <div class="ar-seg rq-multi"><label><input type="checkbox" name="deal" value="تأجير الأصل"><span>تأجير الأصل</span></label><label><input type="checkbox" name="deal" value="شراكة في التطوير"><span>شراكة في التطوير</span></label><label><input type="checkbox" name="deal" value="إسناد التشغيل"><span>إسناد التشغيل</span></label><label><input type="checkbox" name="deal" value="صيغة أخرى"><span>صيغة أخرى</span></label></div>
+            <p class="ar-err" role="alert"></p></div>
+          <div class="ar-f rq-rent" hidden><label for="o-rent">الإيجار السنوي المتوقع (ريال) <i>اختياري</i></label><input id="o-rent" name="o_rent" data-label="الإيجار السنوي المتوقع" inputmode="decimal" dir="ltr" placeholder="مثال: 1,500,000"></div>
+          <div class="ar-f rq-rent" hidden><label for="o-term">مدة الإيجار المقترحة <i>اختياري</i></label><input id="o-term" name="o_term" data-label="مدة الإيجار المقترحة" placeholder="مثال: ١٠ سنوات"></div>
+        </div>
+        <div class="rq-contact">
+          <h3 class="rq-sub">بيانات التواصل</h3>
+          <div class="ar-grid">
+            <div class="ar-f" data-req="text"><label for="o-name">الاسم <em>مطلوب</em></label><input id="o-name" name="o_name" data-label="الاسم" autocomplete="name"><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f" data-req="phone"><label for="o-phone">رقم الجوال <em>مطلوب</em></label><input id="o-phone" name="o_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f ar-full" data-req="chip" data-name="o_cap" data-label="الصفة"><span class="ar-l">الصفة <em>مطلوب</em></span>
+              <div class="ar-seg"><label><input type="radio" name="o_cap" value="مالك"><span>مالك</span></label><label><input type="radio" name="o_cap" value="ممثّل عن المالك"><span>ممثّل عن المالك</span></label></div><p class="ar-err" role="alert"></p></div>
+          </div>
+        </div>
+        <div class="ar-send"><button type="submit" class="ar-go"><span>أرسل تفاصيل الفرصة</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div>
+      </form>
+
+      <!-- Operator -->
+      <form class="ar-form rq-form" id="rq-operator" data-role="مشغّل" data-subject="اهتمام بفرص التشغيل" novalidate hidden>
+        <div class="rq-head"><span class="rq-who">مشغّل</span><button type="button" class="rq-change">تغيير الصفة</button></div>
+        <h2 class="ar-q">سجّل اهتمامك بفرص التشغيل</h2>
+        <div class="ar-grid">
+          <div class="ar-f ar-full" data-req="chip" data-name="p_sectors" data-label="القطاعات"><span class="ar-l">ما القطاعات التي تتخصص في تشغيل مشاريعها؟ <em>مطلوب · يمكنك اختيار أكثر من قطاع</em></span>
+            <div class="ar-seg rq-multi rq-sectors" data-name="p_sectors" data-other="1"></div><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full rq-other" data-req="text" hidden><label for="p-other">اذكر القطاع <em>مطلوب</em></label><input id="p-other" name="p_other" data-label="قطاع آخر"><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="text"><label for="p-type">ما نوع المشاريع أو المنشآت التي ترغب في تشغيلها؟ <em>مطلوب</em></label>
+            <textarea id="p-type" name="p_type" data-label="نوع المشاريع أو المنشآت" rows="3" placeholder="مراكز تعليمية جاهزة للتشغيل في المدينة المنورة"></textarea><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="text"><label for="p-geo">ما النطاق الجغرافي الذي تستهدفه؟ <em>مطلوب</em></label>
+            <input id="p-geo" name="p_geo" data-label="النطاق الجغرافي" placeholder="المدينة أو المنطقة"><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="p_mode" data-label="صيغة التشغيل المفضّلة"><span class="ar-l">ما صيغة التشغيل التي تفضّلها؟ <em>مطلوب</em></span>
+            <div class="ar-seg"><label><input type="radio" name="p_mode" value="عقد إدارة وتشغيل"><span>عقد إدارة وتشغيل</span></label><label><input type="radio" name="p_mode" value="استئجار الأصل وتشغيله"><span>استئجار الأصل وتشغيله</span></label><label><input type="radio" name="p_mode" value="شراكة تشغيلية"><span>شراكة تشغيلية</span></label><label><input type="radio" name="p_mode" value="بحسب الفرصة"><span>بحسب الفرصة</span></label></div>
+            <p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full"><label for="p-exp">نبذة عن خبرتك التشغيلية <i>اختياري</i></label>
+            <textarea id="p-exp" name="p_exp" data-label="الخبرة التشغيلية" rows="3" placeholder="مثال: نشغّل ٣ مراكز منذ ٢٠١٨"></textarea></div>
+        </div>
+        <div class="rq-contact">
+          <h3 class="rq-sub">بيانات التواصل</h3>
+          <div class="ar-grid">
+            <div class="ar-f ar-full" data-req="chip" data-name="p_as" data-label="التقديم باسم"><span class="ar-l">تتقدّم باسم <em>مطلوب</em></span>
+              <div class="ar-seg"><label><input type="radio" name="p_as" value="فرد"><span>فرد</span></label><label><input type="radio" name="p_as" value="جهة"><span>جهة</span></label></div><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f" data-req="text"><label for="p-name">اسم المشغّل أو الجهة <em>مطلوب</em></label><input id="p-name" name="p_name" data-label="اسم المشغّل أو الجهة" autocomplete="organization"><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f rq-person" data-req="text" hidden><label for="p-person">اسم مسؤول التواصل <em>مطلوب</em></label><input id="p-person" name="p_person" data-label="اسم مسؤول التواصل" autocomplete="name"><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f" data-req="phone"><label for="p-phone">رقم الجوال <em>مطلوب</em></label><input id="p-phone" name="p_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"><p class="ar-err" role="alert"></p></div>
+          </div>
+        </div>
+        <div class="ar-send"><button type="submit" class="ar-go"><span>سجّل اهتمامك بالتشغيل</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div>
+      </form>
+
+      <!-- Investor -->
+      <form class="ar-form rq-form" id="rq-investor" data-role="مستثمر" data-subject="متطلبات استثمارية" novalidate hidden>
+        <div class="rq-head"><span class="rq-who">مستثمر</span><button type="button" class="rq-change">تغيير الصفة</button></div>
+        <h2 class="ar-q">حدّد الفرصة التي تبحث عنها</h2>
+        <div class="ar-grid">
+          <div class="ar-f ar-full" data-req="chip" data-name="i_sectors" data-label="القطاعات"><span class="ar-l">في أي قطاعات ترغب في الاستثمار؟ <em>مطلوب · يمكنك اختيار أكثر من قطاع</em></span>
+            <div class="ar-seg rq-multi rq-sectors" data-name="i_sectors"></div><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="i_type" data-label="نوع الفرصة"><span class="ar-l">ما نوع الفرصة التي تبحث عنها؟ <em>مطلوب · يمكنك اختيار أكثر من إجابة</em></span>
+            <div class="ar-seg rq-multi"><label><input type="checkbox" name="i_type" value="شراء أصل"><span>شراء أصل</span></label><label><input type="checkbox" name="i_type" value="استئجار أصل للاستثمار"><span>استئجار أصل للاستثمار</span></label><label><input type="checkbox" name="i_type" value="شراكة في مشروع قائم"><span>شراكة في مشروع قائم</span></label><label><input type="checkbox" name="i_type" value="تطوير مشروع جديد"><span>تطوير مشروع جديد</span></label><label><input type="checkbox" name="i_type" value="صيغة أخرى"><span>صيغة أخرى</span></label></div>
+            <p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="text"><label for="i-spec">ما المواصفات التي تهمك في الفرصة؟ <em>مطلوب</em></label>
+            <textarea id="i-spec" name="i_spec" data-label="المواصفات المطلوبة" rows="3" placeholder="مثال: فندق بين ٨٠ و١٥٠ غرفة على بعد لا يتجاوز كيلومترًا من المسجد النبوي"></textarea><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="text"><label for="i-geo">ما النطاق الجغرافي المستهدف؟ <em>مطلوب</em></label>
+            <input id="i-geo" name="i_geo" data-label="النطاق الجغرافي" placeholder="المدينة أو المنطقة"><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="i_size" data-label="حجم الاستثمار التقريبي"><span class="ar-l">ما حجم الاستثمار التقريبي؟ <em>مطلوب</em></span>
+            <div class="ar-seg"><label><input type="radio" name="i_size" value="أقل من مليون ريال"><span>أقل من مليون ريال</span></label><label><input type="radio" name="i_size" value="من مليون إلى ١٠ ملايين"><span>من مليون إلى ١٠ ملايين</span></label><label><input type="radio" name="i_size" value="من ١٠ إلى ١٠٠ مليون"><span>من ١٠ إلى ١٠٠ مليون</span></label><label><input type="radio" name="i_size" value="أكثر من ١٠٠ مليون"><span>أكثر من ١٠٠ مليون</span></label><label><input type="radio" name="i_size" value="لم أحدده بعد"><span>لم أحدده بعد</span></label></div>
+            <p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="i_when" data-label="موعد الاستثمار"><span class="ar-l">متى تخطّط للاستثمار؟ <em>مطلوب</em></span>
+            <div class="ar-seg"><label><input type="radio" name="i_when" value="خلال ٣ أشهر"><span>خلال ٣ أشهر</span></label><label><input type="radio" name="i_when" value="بعد ٣ إلى ٦ أشهر"><span>بعد ٣ إلى ٦ أشهر</span></label><label><input type="radio" name="i_when" value="بعد ٦ إلى ١٢ شهرًا"><span>بعد ٦ إلى ١٢ شهرًا</span></label><label><input type="radio" name="i_when" value="أستكشف الفرص المتاحة"><span>أستكشف الفرص المتاحة</span></label></div>
+            <p class="ar-err" role="alert"></p></div>
+        </div>
+        <div class="rq-contact">
+          <h3 class="rq-sub">بيانات التواصل</h3>
+          <div class="ar-grid">
+            <div class="ar-f" data-req="text"><label for="i-name">الاسم أو اسم الجهة <em>مطلوب</em></label><input id="i-name" name="i_name" data-label="الاسم أو اسم الجهة" autocomplete="name"><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f" data-req="phone"><label for="i-phone">رقم الجوال <em>مطلوب</em></label><input id="i-phone" name="i_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"><p class="ar-err" role="alert"></p></div>
+          </div>
+        </div>
+        <div class="ar-send"><button type="submit" class="ar-go"><span>أرسل متطلباتك الاستثمارية</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div>
+      </form>
+
+      <div class="ar-fail" id="ar-fail" role="alert" hidden><p>تعذّر إرسال طلبك الآن. إجاباتك محفوظة، ويمكنك المحاولة مجددًا</p><button type="button" class="ar-retry" id="ar-retry">حاول مجددًا</button></div>
+      <div class="ar-done" id="ar-done" role="status" tabindex="-1" hidden>
+        <span class="ar-done-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <p>شكرًا لك. استلمنا طلبك، وسيتواصل معك فريق يونيكورن على رقم جوالك لمناقشة التفاصيل.</p>
+        <small class="ar-mailnote" id="ar-mailnote" hidden>إذا لم يُفتح البريد تلقائيًا، <a id="ar-mail" href="mailto:PR@unicorn.com.sa">اضغط هنا لإرسال طلبك</a> أو راسلنا على PR@unicorn.com.sa</small>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="bwf bwf-l6" data-in="false">
+  <div class="mft"><span class="mft-stars" aria-hidden="true"><i style="top:6%;left:4%;animation-delay:0s"></i><i style="top:10%;left:18%;animation-delay:1.4s"></i><i style="top:47%;left:71%;animation-delay:2.1s"></i><i style="top:14%;left:32%;animation-delay:2.8s"></i><i style="top:51%;left:85%;animation-delay:3.5s"></i><i style="top:55%;left:7%;animation-delay:0.9s"></i><i style="top:59%;left:21%;animation-delay:2.3s"></i><i style="top:26%;left:74%;animation-delay:3s"></i><i style="top:63%;left:35%;animation-delay:3.7s"></i><i style="top:30%;left:88%;animation-delay:0.4s"></i></span><div class="mft-head"><span class="mft-logo" role="img" aria-label="مجموعة يونيكورن"></span><p class="mft-tg">وجهتك الأولى للاستثمار بالمدينة المنورة</p></div><nav class="mft-nav" aria-label="روابط مختصرة"><a href="about.html">من نحن</a><span class="mft-dot" aria-hidden="true"></span><a href="services.html">خدماتنا</a><a href="opportunities.html">الفرص الاستثمارية</a><span class="mft-dot" aria-hidden="true"></span><a href="deal-arrangement.html" aria-current="page">ترتيب الصفقات</a></nav><div class="mft-soc"><a href="https://www.linkedin.com/company/unicorn-ksa" target="_blank" rel="noopener" aria-label="لينكدإن"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"></rect><path d="M8 10.5V16M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.4V16"></path><circle cx="8" cy="7.7" r=".55" fill="currentColor"></circle></svg></a><a href="https://x.com/unicorn_1sa" target="_blank" rel="noopener" aria-label="إكس"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.1"><path d="M17.6 3.5h2.9l-6.3 7.2 7.4 9.8h-5.8l-4.5-5.9-5.2 5.9H3.2l6.7-7.7L2.8 3.5h5.9l4.1 5.4 4.8-5.4Zm-1 15.3h1.6L7.9 5.1H6.2l10.4 13.7Z"></path></svg></a><a href="mailto:PR@unicorn.com.sa" aria-label="البريد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg></a></div><svg class="mft-draw" viewBox="0 0 375 172" aria-hidden="true"><path pathLength="1000" d="M0 168 L61 168 L61 111.2 L58 111.2 L58 106.2 L62.4 106.2 L62.4 82.8 L59.4 82.8 L59.4 81.1 L63.9 77.8 L63.9 62.2 L61.5 62.2 L61.5 60.6 L65.1 58 L65.1 52.3 C63.9 47.3 66.6 39.5 70 35.9 L70 31 A3.2 3.2 0 1 0 70 24.6 A3.2 3.2 0 1 0 70 31 L70 35.9 C73.4 39.5 76.1 47.3 74.9 52.3 L74.9 58 L78.5 60.6 L78.5 62.2 L76.1 62.2 L76.1 77.8 L80.6 81.1 L80.6 82.8 L77.6 82.8 L77.6 106.2 L82 106.2 L82 111.2 L79 111.2 L79 168 L135 168 L135 154.6 L140 154.6 L140 152.6 C140 100.4 161.6 94.6 188 91.2 L188 86.2 A1.8 1.8 0 1 0 188 82.6 A1.8 1.8 0 1 0 188 86.2 L188 82.6 L188 76.2 L188 91.2 C214.4 94.6 236 100.4 236 152.6 L236 154.6 L241 154.6 L241 168 L297 168 L297 111.2 L294 111.2 L294 106.2 L298.4 106.2 L298.4 82.8 L295.4 82.8 L295.4 81.1 L299.9 77.8 L299.9 62.2 L297.5 62.2 L297.5 60.6 L301.1 58 L301.1 52.3 C299.9 47.3 302.6 39.5 306 35.9 L306 31 A3.2 3.2 0 1 0 306 24.6 A3.2 3.2 0 1 0 306 31 L306 35.9 C309.4 39.5 312.1 47.3 310.9 52.3 L310.9 58 L314.5 60.6 L314.5 62.2 L312.1 62.2 L312.1 77.8 L316.6 81.1 L316.6 82.8 L313.6 82.8 L313.6 106.2 L318 106.2 L318 111.2 L315 111.2 L315 168 L375 168"></path></svg></div>
+  <div class="bwf-rule" aria-hidden="true"></div>
+  <div class="bwf-sky" aria-hidden="true"><div class="bwf-wash"></div><div class="bwf-bands"></div><div class="bwf-beam"></div><div class="bwf-glow"></div><div class="bwf-grain"></div></div>
+  <div class="bwf-inner">
+    <div class="bwf-col bwf-brand-col"><div class="bwf-brand bwf-fade"><span class="bwf-logo" role="img" aria-label="مجموعة يونيكورن"></span><p class="bwf-tg">وجهتك الأولى للاستثمار بالمدينة المنورة</p></div></div>
+    <div class="bwf-col bwf-cta"><a class="bwf-go bwf-fade" href="contact.html">تواصل معنا</a>
+      <ul class="bwf-socials">
+        <li class="bwf-fade"><a class="bwf-soc" href="https://www.linkedin.com/company/unicorn-ksa" target="_blank" rel="noopener" aria-label="لينكدإن"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"></rect><path d="M8 10.5V16M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.4V16"></path><circle cx="8" cy="7.7" r=".55" fill="currentColor"></circle></g></svg><span class="bwf-tip" aria-hidden="true">LinkedIn</span></a></li>
+        <li class="bwf-fade"><a class="bwf-soc" href="https://x.com/unicorn_1sa" target="_blank" rel="noopener" aria-label="إكس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 3.5h2.9l-6.3 7.2 7.4 9.8h-5.8l-4.5-5.9-5.2 5.9H3.2l6.7-7.7L2.8 3.5h5.9l4.1 5.4 4.8-5.4Zm-1 15.3h1.6L7.9 5.1H6.2l10.4 13.7Z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"></path></svg><span class="bwf-tip" aria-hidden="true">X</span></a></li>
+        <li class="bwf-fade"><a class="bwf-soc" href="mailto:PR@unicorn.com.sa" aria-label="البريد"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></g></svg><span class="bwf-tip" aria-hidden="true">PR@unicorn.com.sa</span></a></li>
+      </ul></div>
+    <nav class="bwf-col bwf-row" aria-label="روابط الموقع"><ul class="bwf-links bwf-line"><li class="bwf-fade bwf-inl"><a class="bwf-link" href="about.html"><span class="bwf-link-t">من نحن</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 9.5l-7-7M8 2.5H2.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li><li class="bwf-fade bwf-inl"><a class="bwf-link" href="services.html"><span class="bwf-link-t">خدماتنا</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 9.5l-7-7M8 2.5H2.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li><li class="bwf-fade bwf-inl"><a class="bwf-link" href="deal-arrangement.html"><span class="bwf-link-t">ترتيب الصفقات</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 9.5l-7-7M8 2.5H2.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li><li class="bwf-fade bwf-inl"><a class="bwf-link" href="contact.html"><span class="bwf-link-t">تواصل معنا</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 9.5l-7-7M8 2.5H2.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li><li class="bwf-fade bwf-inl"><a class="bwf-link" href="reports.html"><span class="bwf-link-t">الدراسات والتقارير</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 9.5l-7-7M8 2.5H2.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li><li class="bwf-fade bwf-inl"><a class="bwf-link" href="opportunities.html"><span class="bwf-link-t">الفرص الاستثمارية</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 9.5l-7-7M8 2.5H2.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li><li class="bwf-fade bwf-inl"><a class="bwf-link" href="find-opportunity.html"><span class="bwf-link-t">ابحث عن فرصة</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 9.5l-7-7M8 2.5H2.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li><li class="bwf-fade bwf-inl"><a class="bwf-link" href="opportunities.html#list"><span class="bwf-link-t">اعرض موقعك</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M9.5 9.5l-7-7M8 2.5H2.5V8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></li></ul></nav>
+  </div>
+  <div class="bwf-word" dir="ltr">
+    <p class="sr-only">UNICORN</p>
+    <div class="bwf-word-box"><div class="bwf-word-in" aria-hidden="true"><span class="bwf-lw" style="--bwf-d:260ms"><span class="bwf-l">U</span></span><span class="bwf-lw" style="--bwf-d:335ms"><span class="bwf-l">N</span></span><span class="bwf-lw" style="--bwf-d:410ms"><span class="bwf-l">I</span></span><span class="bwf-lw" style="--bwf-d:485ms"><span class="bwf-l">C</span></span><span class="bwf-lw" style="--bwf-d:560ms"><span class="bwf-l">O</span></span><span class="bwf-lw" style="--bwf-d:635ms"><span class="bwf-l">R</span></span><span class="bwf-lw" style="--bwf-d:710ms"><span class="bwf-l">N</span></span></div></div>
+    <div class="bwf-foot" aria-hidden="true"></div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js?v=20261124202733"></script>
+<script>
+/* Request by role: owner / operator / investor. Each form sends only its own visible fields plus the role.
+   No receiving service yet: with an empty data-endpoint the request is handed to the visitor's email app. */
+(function(){
+  var ENDPOINT='';
+  var SECTORS=['الفنادق والضيافة','خدمات الحج والعمرة','السياحة والترفيه','التطوير العقاري والمقاولات','السكن الجماعي للأفراد','التجارة والتجزئة','الخدمات اللوجستية','الصناعة','التعدين','الزراعة','الرعاية الصحية','التدريب والتأهيل المهني'];
+  var STATUS={
+    'أرض':['أرض خام','مخططة ومتوفرة فيها الخدمات','لها رخصة بناء','أخرى'],
+    'مبنى':['تحت الإنشاء','مكتمل وشاغر','مكتمل ومؤجّر جزئيًا','يحتاج إلى ترميم'],
+    'منشأة مجهّزة':['جاهزة للتشغيل','تحتاج إلى تجهيز إضافي','متوقفة عن التشغيل'],
+    'مشروع قائم':['يعمل حاليًا','متوقف مؤقتًا','في مرحلة التأسيس']
+  };
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+  var roles=$('#rq-roles'),forms={owner:$('#rq-owner'),operator:$('#rq-operator'),investor:$('#rq-investor')};
+  var done=$('#ar-done'),fail=$('#ar-fail'),current=null;
+  var mq=matchMedia('(max-width:760px)');
+
+  /* fill sector lists */
+  $$('.rq-sectors').forEach(function(box){var n=box.getAttribute('data-name');
+    box.innerHTML=SECTORS.concat(box.hasAttribute('data-other')?['قطاع آخر']:[]).map(function(s){return '<label><input type="checkbox" name="'+n+'" value="'+s+'"><span>'+s+'</span></label>'}).join('')});
+  var sel=$('#o-sector');sel.innerHTML+=SECTORS.concat(['قطاع آخر']).map(function(s){return '<option>'+s+'</option>'}).join('');
+
+  /* show/hide helpers: hidden fields are disabled so they are neither validated nor sent */
+  function show(el,on){el.hidden=!on;$$('input,textarea,select',el).forEach(function(i){i.disabled=!on})}
+
+  function pick(role,opts){
+    opts=opts||{};current=role;
+    $$('input[name=role]').forEach(function(r){r.checked=r.value===role});
+    Object.keys(forms).forEach(function(k){show(forms[k],k===role)});
+    done.hidden=true;fail.hidden=true;roles.classList.add('rq-picked');
+    syncOwner();syncOperator();
+    if(opts.scroll!==false&&(mq.matches||opts.force)){var f=forms[role];requestAnimationFrame(function(){f.scrollIntoView({behavior:opts.instant?'instant':'smooth',block:'start'})})}
+  }
+  $$('input[name=role]').forEach(function(r){r.addEventListener('change',function(){pick(r.value)})});
+  $$('.rq-change').forEach(function(b){b.addEventListener('click',function(){roles.scrollIntoView({behavior:'smooth',block:'start'});var c=$('input[name=role]:checked');(c||$('input[name=role]')).focus({preventScroll:true})})});
+
+  /* owner: status options by asset type, rent fields, sector-specific fields */
+  function syncOwner(){
+    var f=forms.owner;if(f.hidden)return;
+    var a=($('input[name=asset]:checked',f)||{}).value,sec=sel.value,sf=$('#o-status-f'),box=$('#o-status');
+    if(a&&box.getAttribute('data-for')!==a){box.setAttribute('data-for',a);box.innerHTML=STATUS[a].map(function(s){return '<label><input type="radio" name="status" value="'+s+'"><span>'+s+'</span></label>'}).join('')}
+    show(sf,!!a);
+    $$('[data-show-sector]',f).forEach(function(el){show(el,el.getAttribute('data-show-sector')===sec)});
+    $$('[data-show-asset]',f).forEach(function(el){show(el,!!a&&el.getAttribute('data-show-asset').split('|').indexOf(a)>-1)});
+    var rent=!!$('input[name=deal][value="تأجير الأصل"]:checked',f);$$('.rq-rent',f).forEach(function(el){show(el,rent)});
+  }
+  function syncOperator(){
+    var f=forms.operator;if(f.hidden)return;
+    show($('.rq-other',f),!!$('input[name=p_sectors][value="قطاع آخر"]:checked',f));
+    show($('.rq-person',f),(($('input[name=p_as]:checked',f)||{}).value)==='جهة');
+  }
+  forms.owner.addEventListener('change',syncOwner);
+  forms.operator.addEventListener('change',syncOperator);
+
+  /* validation */
+  function fieldErr(fld,msg){var e=$('.ar-err',fld);if(e)e.textContent=msg||'';var i=$('input:not([type=radio]):not([type=checkbox]),textarea,select',fld);if(i){if(msg)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}}
+  function validate(f){
+    var first=null;
+    $$('.ar-f',f).forEach(function(fld){
+      var t=fld.getAttribute('data-req');fieldErr(fld,'');
+      var vis=!fld.hidden;if(!vis)return;
+      var msg='';
+      if(t==='chip'){var n=fld.getAttribute('data-name');if(!$('input[name="'+n+'"]:checked',fld))msg='اختر إجابة'}
+      else if(t==='text'){var i=$('input,textarea,select',fld);if(i&&!i.value.trim())msg=i.tagName==='SELECT'?'اختر القطاع':'أكمل هذا الحقل'}
+      else if(t==='phone'){var p=$('input',fld).value.replace(/[\s\-()]/g,'').replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)});
+        if(!p)msg='اكتب رقم الجوال';else if(!/^\+?\d{9,15}$/.test(p))msg='اكتب رقم جوال صحيحًا'}
+      if(msg){fieldErr(fld,msg);if(!first)first=fld}
+    });
+    if(first){var i=$('input,textarea,select',first);if(i)i.focus({preventScroll:true});first.scrollIntoView({behavior:'smooth',block:'center'})}
+    return !first;
+  }
+  [forms.owner,forms.operator,forms.investor].forEach(function(f){
+    f.addEventListener('input',function(e){var fld=e.target.closest('.ar-f');if(fld&&$('.ar-err',fld)&&$('.ar-err',fld).textContent)fieldErr(fld,'')});
+    f.addEventListener('change',function(e){var fld=e.target.closest('.ar-f');if(fld&&(e.target.type==='radio'||e.target.type==='checkbox'))fieldErr(fld,'')});
+  });
+
+  /* collect only this form's visible fields, in order */
+  function collect(f){
+    var rows=[['صفة مقدّم الطلب',f.getAttribute('data-role')]],seen={};
+    $$('input,textarea,select',f).forEach(function(i){
+      if(i.disabled||i.closest('[hidden]'))return;
+      var fld=i.closest('.ar-f'),lab=i.getAttribute('data-label')||(fld&&fld.getAttribute('data-label'));if(!lab)return;
+      if(i.type==='radio'||i.type==='checkbox'){if(seen[i.name])return;seen[i.name]=1;
+        var v=$$('input[name="'+i.name+'"]:checked',f).map(function(x){return x.value}).join('، ');if(v)rows.push([lab,v]);return}
+      var v2=i.value.trim();if(v2)rows.push([lab,v2]);
+    });
+    return rows;
+  }
+
+  function finish(){Object.keys(forms).forEach(function(k){forms[k].hidden=true});roles.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({behavior:'smooth',block:'center'})}
+  function send(f){
+    var rows=collect(f),subject=f.getAttribute('data-subject')+' — '+f.getAttribute('data-role')+' — '+rows[rows.length-1][1];
+    var nameRow=rows.filter(function(r){return /^(الاسم|اسم المشغّل أو الجهة|الاسم أو اسم الجهة)$/.test(r[0])})[0];if(nameRow)subject=f.getAttribute('data-subject')+' — '+nameRow[1];
+    var url=ENDPOINT||f.getAttribute('data-endpoint');
+    if(!url){
+      var h='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(rows.map(function(r){return r[0]+': '+r[1]}).join('\n'));
+      $('#ar-mail').setAttribute('href',h);$('#ar-mailnote').hidden=false;finish();try{window.location.href=h}catch(x){}return;
+    }
+    var go=$('.ar-go',f),lbl=$('span',go),old=lbl.textContent,data={subject:subject,_subject:subject};rows.forEach(function(r){data[r[0]]=r[1]});
+    fail.hidden=true;go.disabled=true;lbl.textContent='جارٍ الإرسال…';
+    fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success===false||j.ok===false)throw 0})})
+      .then(finish,function(){go.disabled=false;lbl.textContent=old;f.appendChild(fail);fail.hidden=false});
+  }
+  [forms.owner,forms.operator,forms.investor].forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault();if(validate(f))send(f)})});
+  $('#ar-retry').addEventListener('click',function(){var f=forms[current];if(f&&validate(f))send(f)});
+
+  /* start: nothing chosen, all forms closed; ?role= opens one directly */
+  Object.keys(forms).forEach(function(k){show(forms[k],false)});
+  var q=new URLSearchParams(location.search).get('role');
+  if(forms[q]){pick(q,{force:true,instant:true});addEventListener('load',function(){setTimeout(function(){forms[q].scrollIntoView({block:'start',behavior:'instant'})},60)})}
+})();
+</script>
+</body></html>
