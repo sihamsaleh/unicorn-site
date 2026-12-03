@@ -221,6 +221,7 @@ main#top{background:
 .rq-who{font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:0;color:#e3c993;background:rgba(227,201,147,.1);border:1px solid rgba(227,201,147,.32);border-radius:999px;padding:6px 14px 6px 16px;gap:8px;line-height:1.4}
 .rq-who::before{width:6px;height:6px}
 body{background:#1a1d3a}
+.rq-many{color:rgba(255,255,255,.5);font-weight:400}
 .rq-form .ar-q{font-size:clamp(28px,3.2vw,36px);line-height:1.4;margin:calc(-1 * clamp(30px,3.6vw,44px) + 16px) 0 calc(-1 * clamp(30px,3.6vw,44px) + 26px)}
 @media(max-width:760px){.ar-body{padding-bottom:28px}.rq-form .ar-q{font-size:28px}}
 </style>
@@ -253,7 +254,7 @@ body{background:#1a1d3a}
 
   <section class="ar-body">
     <div class="wrap">
-      <div class="ar-form rq-roles" id="rq-roles">
+      <div class="ar-form rq-roles rq-picked" id="rq-roles">
         <h2 class="ar-q">بأي صفــة تطلب المشـــورة ؟</h2>
         <div class="rq-rcards" role="radiogroup" aria-label="صفة مقدّم الطلب">
           <label class="ar-card rq-rc"><input type="radio" name="role" value="owner"><span class="ar-tick" aria-hidden="true"></span><b>أنا مالك</b><small>أملك أصلًا أو مشروعًا وأرغب في دراسة خيارات استخدامه أو تطويره أو تشغيله</small></label>
@@ -263,90 +264,90 @@ body{background:#1a1d3a}
       </div>
 
       <!-- Owner -->
-      <form class="ar-form rq-form" id="rq-owner" data-role="مالك" data-subject="طلب مشورة بشأن أصل أو مشروع" novalidate hidden>
-        <div class="rq-head"><span class="rq-who">مالك</span></div>
+      <form class="ar-form rq-form" id="rq-owner" data-role="مالك" data-subject="طلب مشورة بشأن أصل أو مشروع" novalidate="" hidden="">
+        <div class="rq-head"><span class="rq-who">مالــك</span></div>
         <h2 class="ar-q">طلب مشـــورة بشأن أصل أو مشروع</h2>
         <div class="ar-grid">
-          <div class="ar-f ar-full" data-req="chip" data-name="o_topic" data-label="موضوع المشورة"><span class="ar-l">ما الذي ترغب في دراسته بشأن الأصل أو المشروع؟ <em>مطلوب · يمكنك اختيار أكثر من إجابة</em></span>
-            <div class="ar-seg rq-multi"><label><input type="checkbox" name="o_topic" value="تحديد أعلى وأفضل استخدام للأصل"><span>تحديد أعلى وأفضل استخدام للأصل</span></label><label><input type="checkbox" name="o_topic" value="دراسة جدوى تطوير الأصل أو المشروع"><span>دراسة جدوى تطوير الأصل أو المشروع</span></label><label><input type="checkbox" name="o_topic" value="المفاضلة بين التأجير والشراكة في التطوير وإسناد التشغيل"><span>المفاضلة بين التأجير والشراكة في التطوير وإسناد التشغيل</span></label><label><input type="checkbox" name="o_topic" value="موضوع آخر"><span>موضوع آخر</span></label></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="o_topic" data-label="موضوع المشورة"><span class="ar-l">ما الذي ترغب في دراسته بشأن الأصل أو المشروع؟ <em>مطلوب <span class="rq-many">· يمكنك اختيار أكثر من إجابة</span></em></span>
+            <div class="ar-seg rq-multi"><label><input type="checkbox" name="o_topic" value="تحديد أعلى وأفضل استخدام للأصل" disabled=""><span>تحديد أعلى وأفضل استخدام للأصل</span></label><label><input type="checkbox" name="o_topic" value="دراسة جدوى تطوير الأصل أو المشروع" disabled=""><span>دراسة جدوى تطوير الأصل أو المشروع</span></label><label><input type="checkbox" name="o_topic" value="المفاضلة بين التأجير والشراكة في التطوير وإسناد التشغيل" disabled=""><span>المفاضلة بين التأجير والشراكة في التطوير وإسناد التشغيل</span></label><label><input type="checkbox" name="o_topic" value="موضوع آخر" disabled=""><span>موضوع آخر</span></label></div>
             <p class="ar-err" role="alert"></p></div>
-          <div class="ar-f ar-full rq-tother" data-req="text" hidden><label for="o-tother">ما الموضوع الذي ترغب في مناقشته؟ <em>مطلوب</em></label><input id="o-tother" name="o_tother" data-label="الموضوع الآخر"><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full rq-tother" data-req="text" hidden=""><label for="o-tother">ما الموضوع الذي ترغب في مناقشته؟ <em>مطلوب</em></label><input id="o-tother" name="o_tother" data-label="الموضوع الآخر" disabled=""><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="chip" data-name="asset" data-label="نوع الأصل أو المشروع"><span class="ar-l">ما نوع الأصل أو المشروع؟ <em>مطلوب</em></span>
-            <div class="ar-seg"><label><input type="radio" name="asset" value="أرض"><span>أرض</span></label><label><input type="radio" name="asset" value="مبنى"><span>مبنى</span></label><label><input type="radio" name="asset" value="منشأة مجهّزة"><span>منشأة مجهّزة</span></label><label><input type="radio" name="asset" value="مشروع قائم"><span>مشروع قائم</span></label></div>
+            <div class="ar-seg"><label><input type="radio" name="asset" value="أرض" disabled=""><span>أرض</span></label><label><input type="radio" name="asset" value="مبنى" disabled=""><span>مبنى</span></label><label><input type="radio" name="asset" value="منشأة مجهّزة" disabled=""><span>منشأة مجهّزة</span></label><label><input type="radio" name="asset" value="مشروع قائم" disabled=""><span>مشروع قائم</span></label></div>
             <p class="ar-err" role="alert"></p></div>
-          <div class="ar-f ar-full" data-req="chip" data-name="status" data-label="الحالة الحالية" id="o-status-f" hidden><span class="ar-l">ما حالته الحالية؟ <em>مطلوب</em></span>
+          <div class="ar-f ar-full" data-req="chip" data-name="status" data-label="الحالة الحالية" id="o-status-f" hidden=""><span class="ar-l">ما حالته الحالية؟ <em>مطلوب</em></span>
             <div class="ar-seg" id="o-status"></div><p class="ar-err" role="alert"></p></div>
           <div class="ar-f" data-req="text"><label for="o-loc">أين يقع الأصل أو المشروع؟ <em>مطلوب</em></label>
-            <input id="o-loc" name="o_loc" data-label="الموقع" placeholder="المدينة والحي"><p class="ar-err" role="alert"></p></div>
+            <input id="o-loc" name="o_loc" data-label="الموقع" placeholder="المدينة والحي" disabled=""><p class="ar-err" role="alert"></p></div>
           <div class="ar-f" data-req="text"><label for="o-sector">القطاع <em>مطلوب</em></label>
-            <select id="o-sector" name="o_sector" data-label="القطاع" class="rq-sectors-select"><option value="">اختر القطاع</option></select><p class="ar-err" role="alert"></p></div>
-          <div class="ar-f rq-sf" data-show-sector="الفنادق والضيافة"><label for="o-rooms">عدد الغرف <i>اختياري</i></label><input id="o-rooms" name="o_rooms" data-label="عدد الغرف" inputmode="numeric" dir="ltr" placeholder="مثال: 120"></div>
-          <div class="ar-f rq-sf" data-show-sector="الخدمات اللوجستية"><label for="o-store">المساحة التخزينية (م²) <i>اختياري</i></label><input id="o-store" name="o_store" data-label="المساحة التخزينية (م²)" inputmode="decimal" dir="ltr" placeholder="مثال: 5000"></div>
-          <div class="ar-f rq-sf" data-show-sector="السكن الجماعي للأفراد"><label for="o-beds">الطاقة الاستيعابية (عدد الأسرّة) <i>اختياري</i></label><input id="o-beds" name="o_beds" data-label="الطاقة الاستيعابية" inputmode="numeric" dir="ltr" placeholder="مثال: 300"></div>
-          <div class="ar-f rq-sf" data-show-sector="التجارة والتجزئة"><label for="o-units">عدد المحلات أو الوحدات التجارية <i>اختياري</i></label><input id="o-units" name="o_units" data-label="عدد المحلات" inputmode="numeric" dir="ltr" placeholder="مثال: 12"></div>
-          <div class="ar-f rq-sf" data-show-sector="الرعاية الصحية"><label for="o-clinics">عدد العيادات أو الأسرّة الطبية <i>اختياري</i></label><input id="o-clinics" name="o_clinics" data-label="عدد العيادات أو الأسرّة" inputmode="numeric" dir="ltr"></div>
-          <div class="ar-f rq-sf" data-show-sector="الزراعة"><label for="o-farm">المساحة الزراعية (م²) <i>اختياري</i></label><input id="o-farm" name="o_farm" data-label="المساحة الزراعية (م²)" inputmode="decimal" dir="ltr"></div>
-          <div class="ar-f rq-sf" data-show-asset="أرض|مبنى"><label for="o-area">المساحة (م²) <i>اختياري</i></label><input id="o-area" name="o_area" data-label="المساحة (م²)" inputmode="decimal" dir="ltr" placeholder="مثال: 2500"></div>
+            <select id="o-sector" name="o_sector" data-label="القطاع" class="rq-sectors-select" disabled=""><option value="">اختر القطاع</option><option>الفنادق والضيافة</option><option>خدمات الحج والعمرة</option><option>السياحة والترفيه</option><option>التطوير العقاري والمقاولات</option><option>السكن الجماعي للأفراد</option><option>التجارة والتجزئة</option><option>الخدمات اللوجستية</option><option>الصناعة</option><option>التعدين</option><option>الزراعة</option><option>الرعاية الصحية</option><option>التدريب والتأهيل المهني</option><option>قطاع آخر</option><option>لم يُحدَّد بعد</option></select><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f rq-sf" data-show-sector="الفنادق والضيافة" hidden=""><label for="o-rooms">عدد الغرف <i>اختياري</i></label><input id="o-rooms" name="o_rooms" data-label="عدد الغرف" inputmode="numeric" dir="ltr" placeholder="مثال: 120" disabled=""></div>
+          <div class="ar-f rq-sf" data-show-sector="الخدمات اللوجستية" hidden=""><label for="o-store">المساحة التخزينية (م²) <i>اختياري</i></label><input id="o-store" name="o_store" data-label="المساحة التخزينية (م²)" inputmode="decimal" dir="ltr" placeholder="مثال: 5000" disabled=""></div>
+          <div class="ar-f rq-sf" data-show-sector="السكن الجماعي للأفراد" hidden=""><label for="o-beds">الطاقة الاستيعابية (عدد الأسرّة) <i>اختياري</i></label><input id="o-beds" name="o_beds" data-label="الطاقة الاستيعابية" inputmode="numeric" dir="ltr" placeholder="مثال: 300" disabled=""></div>
+          <div class="ar-f rq-sf" data-show-sector="التجارة والتجزئة" hidden=""><label for="o-units">عدد المحلات أو الوحدات التجارية <i>اختياري</i></label><input id="o-units" name="o_units" data-label="عدد المحلات" inputmode="numeric" dir="ltr" placeholder="مثال: 12" disabled=""></div>
+          <div class="ar-f rq-sf" data-show-sector="الرعاية الصحية" hidden=""><label for="o-clinics">عدد العيادات أو الأسرّة الطبية <i>اختياري</i></label><input id="o-clinics" name="o_clinics" data-label="عدد العيادات أو الأسرّة" inputmode="numeric" dir="ltr" disabled=""></div>
+          <div class="ar-f rq-sf" data-show-sector="الزراعة" hidden=""><label for="o-farm">المساحة الزراعية (م²) <i>اختياري</i></label><input id="o-farm" name="o_farm" data-label="المساحة الزراعية (م²)" inputmode="decimal" dir="ltr" disabled=""></div>
+          <div class="ar-f rq-sf" data-show-asset="أرض|مبنى" hidden=""><label for="o-area">المساحة (م²) <i>اختياري</i></label><input id="o-area" name="o_area" data-label="المساحة (م²)" inputmode="decimal" dir="ltr" placeholder="مثال: 2500" disabled=""></div>
           <div class="ar-f ar-full"><label for="o-desc">ما الذي تودّ توضيحه عن الأصل أو المشروع؟ <i>اختياري</i></label>
-            <textarea id="o-desc" name="o_desc" data-label="توضيح عن الأصل أو المشروع" rows="3" placeholder="مثال: أرض على طريق رئيسي قرب المسجد النبوي، ولم نحدّد بعد النشاط الأنسب لها"></textarea></div>
+            <textarea id="o-desc" name="o_desc" data-label="توضيح عن الأصل أو المشروع" rows="3" placeholder="مثال: أرض على طريق رئيسي قرب المسجد النبوي، ولم نحدّد بعد النشاط الأنسب لها" disabled=""></textarea></div>
         </div>
         <div class="rq-contact">
           <h3 class="rq-sub">بيانات التواصـل</h3>
           <div class="ar-grid">
-            <div class="ar-f" data-req="text"><label for="o-name">الاسم <em>مطلوب</em></label><input id="o-name" name="o_name" data-label="الاسم" autocomplete="name"><p class="ar-err" role="alert"></p></div>
-            <div class="ar-f" data-req="phone"><label for="o-phone">رقم الجوال <em>مطلوب</em></label><input id="o-phone" name="o_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"><p class="ar-err" role="alert"></p></div>
-            <div class="ar-f ar-full" data-req="email"><label for="o-email">البريد الإلكتروني <em>مطلوب</em></label><input id="o-email" name="o_email" data-label="البريد الإلكتروني" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com"><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f" data-req="text"><label for="o-name">الاسم <em>مطلوب</em></label><input id="o-name" name="o_name" data-label="الاسم" autocomplete="name" disabled=""><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f" data-req="phone"><label for="o-phone">رقم الجوال <em>مطلوب</em></label><input id="o-phone" name="o_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx" disabled=""><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f ar-full" data-req="email"><label for="o-email">البريد الإلكتروني <em>مطلوب</em></label><input id="o-email" name="o_email" data-label="البريد الإلكتروني" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" disabled=""><p class="ar-err" role="alert"></p></div>
             <div class="ar-f ar-full" data-req="chip" data-name="o_cap" data-label="الصفة"><span class="ar-l">الصفة <em>مطلوب</em></span>
-              <div class="ar-seg"><label><input type="radio" name="o_cap" value="مالك"><span>مالك</span></label><label><input type="radio" name="o_cap" value="ممثّل عن المالك"><span>ممثّل عن المالك</span></label></div><p class="ar-err" role="alert"></p></div>
+              <div class="ar-seg"><label><input type="radio" name="o_cap" value="مالك" disabled=""><span>مالك</span></label><label><input type="radio" name="o_cap" value="ممثّل عن المالك" disabled=""><span>ممثّل عن المالك</span></label></div><p class="ar-err" role="alert"></p></div>
           </div>
         </div>
-        <div class="ar-send"><button type="submit" class="ar-go"><span>إرسال طلب المشورة</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div>
+        <div class="ar-send"><button type="submit" class="ar-go"><span>إرسال طلب المشورة</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></i></button></div>
       </form>
 
       <!-- Operator -->
-      <form class="ar-form rq-form" id="rq-operator" data-role="مشغّل" data-subject="طلب مشورة بشأن تشغيل مشروع" novalidate hidden>
-        <div class="rq-head"><span class="rq-who">مشغّل</span></div>
+      <form class="ar-form rq-form" id="rq-operator" data-role="مشغّل" data-subject="طلب مشورة بشأن تشغيل مشروع" novalidate="" hidden="">
+        <div class="rq-head"><span class="rq-who">مشغّــل</span></div>
         <h2 class="ar-q">طلب مشـــورة بشأن تشغيـل مشروع</h2>
         <div class="ar-grid">
-          <div class="ar-f ar-full" data-req="chip" data-name="p_topic" data-label="موضوع المشورة"><span class="ar-l">ما الذي ترغب في تقييمه قبل اتخاذ قرار التشغيل؟ <em>مطلوب · يمكنك اختيار أكثر من إجابة</em></span>
-            <div class="ar-seg rq-multi"><label><input type="checkbox" name="p_topic" value="جدوى تشغيل مشروع أو منشأة"><span>جدوى تشغيل مشروع أو منشأة</span></label><label><input type="checkbox" name="p_topic" value="مدى ملاءمة المشروع لخبرتي وإمكاناتي التشغيلية"><span>مدى ملاءمة المشروع لخبرتي وإمكاناتي التشغيلية</span></label><label><input type="checkbox" name="p_topic" value="المفاضلة بين عقد الإدارة والتشغيل، والاستئجار، والشراكة التشغيلية"><span>المفاضلة بين عقد الإدارة والتشغيل، والاستئجار، والشراكة التشغيلية</span></label><label><input type="checkbox" name="p_topic" value="موضوع آخر"><span>موضوع آخر</span></label></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="p_topic" data-label="موضوع المشورة"><span class="ar-l">ما الذي ترغب في تقييمه قبل اتخاذ قرار التشغيل؟ <em>مطلوب <span class="rq-many">· يمكنك اختيار أكثر من إجابة</span></em></span>
+            <div class="ar-seg rq-multi"><label><input type="checkbox" name="p_topic" value="جدوى تشغيل مشروع أو منشأة" disabled=""><span>جدوى تشغيل مشروع أو منشأة</span></label><label><input type="checkbox" name="p_topic" value="مدى ملاءمة المشروع لخبرتي وإمكاناتي التشغيلية" disabled=""><span>مدى ملاءمة المشروع لخبرتي وإمكاناتي التشغيلية</span></label><label><input type="checkbox" name="p_topic" value="المفاضلة بين عقد الإدارة والتشغيل، والاستئجار، والشراكة التشغيلية" disabled=""><span>المفاضلة بين عقد الإدارة والتشغيل، والاستئجار، والشراكة التشغيلية</span></label><label><input type="checkbox" name="p_topic" value="موضوع آخر" disabled=""><span>موضوع آخر</span></label></div>
             <p class="ar-err" role="alert"></p></div>
-          <div class="ar-f ar-full rq-tother" data-req="text" hidden><label for="p-tother">ما الموضوع الذي ترغب في مناقشته؟ <em>مطلوب</em></label><input id="p-tother" name="p_tother" data-label="الموضوع الآخر"><p class="ar-err" role="alert"></p></div>
-          <div class="ar-f ar-full" data-req="chip" data-name="p_sectors" data-label="القطاعات"><span class="ar-l">ما القطاعات التي تتخصص في تشغيل مشاريعها؟ <em>مطلوب · يمكنك اختيار أكثر من قطاع</em></span>
-            <div class="rq-dd"><button type="button" class="rq-dd-btn" aria-expanded="false"><span class="rq-dd-t">اختر القطاعات</span></button><div class="rq-dd-p" hidden><div class="ar-seg rq-multi rq-sectors" data-name="p_sectors" data-other="1"></div></div></div><p class="ar-err" role="alert"></p></div>
-          <div class="ar-f ar-full rq-other" data-req="text" hidden><label for="p-other">اذكر القطاع <em>مطلوب</em></label><input id="p-other" name="p_other" data-label="قطاع آخر"><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full rq-tother" data-req="text" hidden=""><label for="p-tother">ما الموضوع الذي ترغب في مناقشته؟ <em>مطلوب</em></label><input id="p-tother" name="p_tother" data-label="الموضوع الآخر" disabled=""><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="p_sectors" data-label="القطاعات"><span class="ar-l">ما القطاعات التي تتخصص في تشغيل مشاريعها؟ <em>مطلوب <span class="rq-many">· يمكنك اختيار أكثر من قطاع</span></em></span>
+            <div class="rq-dd"><button type="button" class="rq-dd-btn is-empty" aria-expanded="false"><span class="rq-dd-t">اختر القطاعات</span></button><div class="rq-dd-p" hidden=""><div class="ar-seg rq-multi rq-sectors" data-name="p_sectors" data-other="1"><label><input type="checkbox" name="p_sectors" value="الفنادق والضيافة" disabled=""><span>الفنادق والضيافة</span></label><label><input type="checkbox" name="p_sectors" value="خدمات الحج والعمرة" disabled=""><span>خدمات الحج والعمرة</span></label><label><input type="checkbox" name="p_sectors" value="السياحة والترفيه" disabled=""><span>السياحة والترفيه</span></label><label><input type="checkbox" name="p_sectors" value="التطوير العقاري والمقاولات" disabled=""><span>التطوير العقاري والمقاولات</span></label><label><input type="checkbox" name="p_sectors" value="السكن الجماعي للأفراد" disabled=""><span>السكن الجماعي للأفراد</span></label><label><input type="checkbox" name="p_sectors" value="التجارة والتجزئة" disabled=""><span>التجارة والتجزئة</span></label><label><input type="checkbox" name="p_sectors" value="الخدمات اللوجستية" disabled=""><span>الخدمات اللوجستية</span></label><label><input type="checkbox" name="p_sectors" value="الصناعة" disabled=""><span>الصناعة</span></label><label><input type="checkbox" name="p_sectors" value="التعدين" disabled=""><span>التعدين</span></label><label><input type="checkbox" name="p_sectors" value="الزراعة" disabled=""><span>الزراعة</span></label><label><input type="checkbox" name="p_sectors" value="الرعاية الصحية" disabled=""><span>الرعاية الصحية</span></label><label><input type="checkbox" name="p_sectors" value="التدريب والتأهيل المهني" disabled=""><span>التدريب والتأهيل المهني</span></label><label><input type="checkbox" name="p_sectors" value="قطاع آخر" disabled=""><span>قطاع آخر</span></label></div></div></div><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full rq-other" data-req="text" hidden=""><label for="p-other">اذكر القطاع <em>مطلوب</em></label><input id="p-other" name="p_other" data-label="قطاع آخر" disabled=""><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="text"><label for="p-type">ما نوع المشروع أو المنشأة التي يدور حولها طلبك؟ <em>مطلوب</em></label>
-            <textarea id="p-type" name="p_type" data-label="نوع المشروع أو المنشأة" rows="3" placeholder="مثال: مركز تعليمي جاهز للتشغيل في المدينة المنورة"></textarea><p class="ar-err" role="alert"></p></div>
+            <textarea id="p-type" name="p_type" data-label="نوع المشروع أو المنشأة" rows="3" placeholder="مثال: مركز تعليمي جاهز للتشغيل في المدينة المنورة" disabled=""></textarea><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="text"><label for="p-geo">موقع المشروع أو النطاق الجغرافي المستهدف <em>مطلوب</em></label>
-            <input id="p-geo" name="p_geo" data-label="موقع المشروع أو النطاق الجغرافي" placeholder="المدينة أو المنطقة"><p class="ar-err" role="alert"></p></div>
+            <input id="p-geo" name="p_geo" data-label="موقع المشروع أو النطاق الجغرافي" placeholder="المدينة أو المنطقة" disabled=""><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full"><label for="p-exp">نبذة عن خبرتك التشغيلية <i>اختياري</i></label>
-            <textarea id="p-exp" name="p_exp" data-label="الخبرة التشغيلية" rows="3" placeholder="مثال: القطاعات التي تعمل فيها، وعدد المشاريع التي تشغّلها، وسنوات خبرتك"></textarea></div>
+            <textarea id="p-exp" name="p_exp" data-label="الخبرة التشغيلية" rows="3" placeholder="مثال: القطاعات التي تعمل فيها، وعدد المشاريع التي تشغّلها، وسنوات خبرتك" disabled=""></textarea></div>
         </div>
         <div class="rq-contact">
           <h3 class="rq-sub">بيانات التواصل</h3>
           <div class="ar-grid">
             <div class="ar-f ar-full" data-req="chip" data-name="p_as" data-label="التقديم باسم"><span class="ar-l">تتقدّم باسم <em>مطلوب</em></span>
-              <div class="ar-seg"><label><input type="radio" name="p_as" value="فرد"><span>فرد</span></label><label><input type="radio" name="p_as" value="جهة"><span>جهة</span></label></div><p class="ar-err" role="alert"></p></div>
-            <div class="ar-f" data-req="text"><label for="p-name">اسم المشغّل أو الجهة <em>مطلوب</em></label><input id="p-name" name="p_name" data-label="اسم المشغّل أو الجهة" autocomplete="organization"><p class="ar-err" role="alert"></p></div>
-            <div class="ar-f rq-person" data-req="text" hidden><label for="p-person">اسم مسؤول التواصل <em>مطلوب</em></label><input id="p-person" name="p_person" data-label="اسم مسؤول التواصل" autocomplete="name"><p class="ar-err" role="alert"></p></div>
-            <div class="ar-f" data-req="phone"><label for="p-phone">رقم الجوال <em>مطلوب</em></label><input id="p-phone" name="p_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"><p class="ar-err" role="alert"></p></div>
-            <div class="ar-f ar-full" data-req="email"><label for="p-email">البريد الإلكتروني <em>مطلوب</em></label><input id="p-email" name="p_email" data-label="البريد الإلكتروني" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com"><p class="ar-err" role="alert"></p></div>
+              <div class="ar-seg"><label><input type="radio" name="p_as" value="فرد" disabled=""><span>فرد</span></label><label><input type="radio" name="p_as" value="جهة" disabled=""><span>جهة</span></label></div><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f" data-req="text"><label for="p-name">اسم المشغّل أو الجهة <em>مطلوب</em></label><input id="p-name" name="p_name" data-label="اسم المشغّل أو الجهة" autocomplete="organization" disabled=""><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f rq-person" data-req="text" hidden=""><label for="p-person">اسم مسؤول التواصل <em>مطلوب</em></label><input id="p-person" name="p_person" data-label="اسم مسؤول التواصل" autocomplete="name" disabled=""><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f" data-req="phone"><label for="p-phone">رقم الجوال <em>مطلوب</em></label><input id="p-phone" name="p_phone" data-label="رقم الجوال" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx" disabled=""><p class="ar-err" role="alert"></p></div>
+            <div class="ar-f ar-full" data-req="email"><label for="p-email">البريد الإلكتروني <em>مطلوب</em></label><input id="p-email" name="p_email" data-label="البريد الإلكتروني" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com" disabled=""><p class="ar-err" role="alert"></p></div>
           </div>
         </div>
-        <div class="ar-send"><button type="submit" class="ar-go"><span>إرسال طلب المشورة</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div>
+        <div class="ar-send"><button type="submit" class="ar-go"><span>إرسال طلب المشورة</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></i></button></div>
       </form>
 
       <!-- Investor -->
-      <form class="ar-form rq-form" id="rq-investor" data-role="مستثمر" data-subject="طلب مشورة بشأن قرار استثماري" novalidate hidden>
-        <div class="rq-head"><span class="rq-who">مستثمر</span></div>
+      <form class="ar-form rq-form" id="rq-investor" data-role="مستثمر" data-subject="طلب مشورة بشأن قرار استثماري" novalidate="">
+        <div class="rq-head"><span class="rq-who">مستثمــر</span></div>
         <h2 class="ar-q">طلب مشـــورة بشأن قرار استثمـاري</h2>
         <div class="ar-grid">
-          <div class="ar-f ar-full" data-req="chip" data-name="i_topic" data-label="موضوع المشورة"><span class="ar-l">ما القرار الاستثماري الذي تحتاج إلى مشورة بشأنه؟ <em>مطلوب · يمكنك اختيار أكثر من إجابة</em></span>
+          <div class="ar-f ar-full" data-req="chip" data-name="i_topic" data-label="موضوع المشورة"><span class="ar-l">ما القرار الاستثماري الذي تحتاج إلى مشورة بشأنه؟ <em>مطلوب <span class="rq-many">· يمكنك اختيار أكثر من إجابة</span></em></span>
             <div class="ar-seg rq-multi"><label><input type="checkbox" name="i_topic" value="تقييم فرصة استثمارية محددة"><span>تقييم فرصة استثمارية محددة</span></label><label><input type="checkbox" name="i_topic" value="المفاضلة بين فرص أو بدائل استثمارية"><span>المفاضلة بين فرص أو بدائل استثمارية</span></label><label><input type="checkbox" name="i_topic" value="دراسة جدوى مشروع جديد"><span>دراسة جدوى مشروع جديد</span></label><label><input type="checkbox" name="i_topic" value="تحديد مجالات الاستثمار الملائمة لأهدافي وميزانيتي"><span>تحديد مجالات الاستثمار الملائمة لأهدافي وميزانيتي</span></label><label><input type="checkbox" name="i_topic" value="موضوع آخر"><span>موضوع آخر</span></label></div>
             <p class="ar-err" role="alert"></p></div>
-          <div class="ar-f ar-full rq-tother" data-req="text" hidden><label for="i-tother">ما الموضوع الذي ترغب في مناقشته؟ <em>مطلوب</em></label><input id="i-tother" name="i_tother" data-label="الموضوع الآخر"><p class="ar-err" role="alert"></p></div>
-          <div class="ar-f ar-full" data-req="chip" data-name="i_sectors" data-label="القطاعات"><span class="ar-l">في أي قطاعات ترغب في الاستثمار؟ <em>مطلوب · يمكنك اختيار أكثر من قطاع</em></span>
-            <div class="rq-dd"><button type="button" class="rq-dd-btn" aria-expanded="false"><span class="rq-dd-t">اختر القطاعات</span></button><div class="rq-dd-p" hidden><div class="ar-seg rq-multi rq-sectors" data-name="i_sectors" data-none="لم أحدّد القطاع بعد"></div></div></div><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full rq-tother" data-req="text" hidden=""><label for="i-tother">ما الموضوع الذي ترغب في مناقشته؟ <em>مطلوب</em></label><input id="i-tother" name="i_tother" data-label="الموضوع الآخر" disabled=""><p class="ar-err" role="alert"></p></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="i_sectors" data-label="القطاعات"><span class="ar-l">في أي قطاعات ترغب في الاستثمار؟ <em>مطلوب <span class="rq-many">· يمكنك اختيار أكثر من قطاع</span></em></span>
+            <div class="rq-dd"><button type="button" class="rq-dd-btn is-empty" aria-expanded="false"><span class="rq-dd-t">اختر القطاعات</span></button><div class="rq-dd-p" hidden=""><div class="ar-seg rq-multi rq-sectors" data-name="i_sectors" data-none="لم أحدّد القطاع بعد"><label><input type="checkbox" name="i_sectors" value="الفنادق والضيافة"><span>الفنادق والضيافة</span></label><label><input type="checkbox" name="i_sectors" value="خدمات الحج والعمرة"><span>خدمات الحج والعمرة</span></label><label><input type="checkbox" name="i_sectors" value="السياحة والترفيه"><span>السياحة والترفيه</span></label><label><input type="checkbox" name="i_sectors" value="التطوير العقاري والمقاولات"><span>التطوير العقاري والمقاولات</span></label><label><input type="checkbox" name="i_sectors" value="السكن الجماعي للأفراد"><span>السكن الجماعي للأفراد</span></label><label><input type="checkbox" name="i_sectors" value="التجارة والتجزئة"><span>التجارة والتجزئة</span></label><label><input type="checkbox" name="i_sectors" value="الخدمات اللوجستية"><span>الخدمات اللوجستية</span></label><label><input type="checkbox" name="i_sectors" value="الصناعة"><span>الصناعة</span></label><label><input type="checkbox" name="i_sectors" value="التعدين"><span>التعدين</span></label><label><input type="checkbox" name="i_sectors" value="الزراعة"><span>الزراعة</span></label><label><input type="checkbox" name="i_sectors" value="الرعاية الصحية"><span>الرعاية الصحية</span></label><label><input type="checkbox" name="i_sectors" value="التدريب والتأهيل المهني"><span>التدريب والتأهيل المهني</span></label><label><input type="checkbox" name="i_sectors" value="لم أحدّد القطاع بعد"><span>لم أحدّد القطاع بعد</span></label></div></div></div><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="text"><label for="i-geo">ما النطاق الجغرافي المستهدف؟ <em>مطلوب</em></label>
             <input id="i-geo" name="i_geo" data-label="النطاق الجغرافي" placeholder="المدينة أو المنطقة"><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="chip" data-name="i_size" data-label="حجم الاستثمار التقريبي"><span class="ar-l">ما حجم الاستثمار التقريبي؟ <em>مطلوب</em></span>
@@ -366,14 +367,14 @@ body{background:#1a1d3a}
             <div class="ar-f ar-full" data-req="email"><label for="i-email">البريد الإلكتروني <em>مطلوب</em></label><input id="i-email" name="i_email" data-label="البريد الإلكتروني" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@example.com"><p class="ar-err" role="alert"></p></div>
           </div>
         </div>
-        <div class="ar-send"><button type="submit" class="ar-go"><span>إرسال طلب المشورة</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></i></button></div>
+        <div class="ar-send"><button type="submit" class="ar-go"><span>إرسال طلب المشورة</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></i></button></div>
       </form>
 
-      <div class="ar-fail" id="ar-fail" role="alert" hidden><p>تعذّر إرسال طلبك الآن. إجاباتك محفوظة، ويمكنك المحاولة مجددًا</p><button type="button" class="ar-retry" id="ar-retry">حاول مجددًا</button></div>
-      <div class="ar-done" id="ar-done" role="status" tabindex="-1" hidden>
-        <span class="ar-done-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div class="ar-fail" id="ar-fail" role="alert" hidden=""><p>تعذّر إرسال طلبك الآن. إجاباتك محفوظة، ويمكنك المحاولة مجددًا</p><button type="button" class="ar-retry" id="ar-retry">حاول مجددًا</button></div>
+      <div class="ar-done" id="ar-done" role="status" tabindex="-1" hidden="">
+        <span class="ar-done-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
         <p>شكرًا لك. استلمنا طلبك، وسيتواصل معك فريق يونيكورن على رقم جوالك لمناقشة التفاصيل.</p>
-        <small class="ar-mailnote" id="ar-mailnote" hidden>إذا لم يُفتح البريد تلقائيًا، <a id="ar-mail" href="mailto:PR@unicorn.com.sa">اضغط هنا لإرسال طلبك</a> أو راسلنا على PR@unicorn.com.sa</small>
+        <small class="ar-mailnote" id="ar-mailnote" hidden="">إذا لم يُفتح البريد تلقائيًا، <a id="ar-mail" href="mailto:PR@unicorn.com.sa">اضغط هنا لإرسال طلبك</a> أو راسلنا على PR@unicorn.com.sa</small>
       </div>
     </div>
   </section>
