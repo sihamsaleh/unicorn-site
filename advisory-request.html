@@ -150,6 +150,7 @@
 
 /* whole page navy, like the newsletter page */
 main#top{background:
+  linear-gradient(180deg,transparent calc(100% - 320px),#1a1d3a),
   radial-gradient(60% 30% at 85% 2%,rgba(44,47,107,.95),transparent 70%),
   radial-gradient(50% 25% at 10% 18%,rgba(95,63,94,.45),transparent 70%),
   radial-gradient(55% 25% at 90% 62%,rgba(44,47,107,.7),transparent 70%),
@@ -219,6 +220,7 @@ main#top{background:
 .rq-head{margin-bottom:0}
 .rq-who{font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:0;color:#e3c993;background:rgba(227,201,147,.1);border:1px solid rgba(227,201,147,.32);border-radius:999px;padding:6px 14px 6px 16px;gap:8px;line-height:1.4}
 .rq-who::before{width:6px;height:6px}
+body{background:#1a1d3a}
 .rq-form .ar-q{font-size:clamp(28px,3.2vw,36px);line-height:1.4;margin:calc(-1 * clamp(30px,3.6vw,44px) + 16px) 0 calc(-1 * clamp(30px,3.6vw,44px) + 26px)}
 @media(max-width:760px){.ar-body{padding-bottom:28px}.rq-form .ar-q{font-size:28px}}
 </style>
@@ -262,7 +264,7 @@ main#top{background:
 
       <!-- Owner -->
       <form class="ar-form rq-form" id="rq-owner" data-role="مالك" data-subject="طلب مشورة بشأن أصل أو مشروع" novalidate hidden>
-        <div class="rq-head"><span class="rq-who">مالك</span><button type="button" class="rq-change">تغيير الصفة</button></div>
+        <div class="rq-head"><span class="rq-who">مالك</span></div>
         <h2 class="ar-q">طلب مشورة بشأن أصل أو مشروع</h2>
         <div class="ar-grid">
           <div class="ar-f ar-full" data-req="chip" data-name="o_topic" data-label="موضوع المشورة"><span class="ar-l">ما الذي ترغب في دراسته بشأن الأصل أو المشروع؟ <em>مطلوب · يمكنك اختيار أكثر من إجابة</em></span>
@@ -303,7 +305,7 @@ main#top{background:
 
       <!-- Operator -->
       <form class="ar-form rq-form" id="rq-operator" data-role="مشغّل" data-subject="طلب مشورة بشأن تشغيل مشروع" novalidate hidden>
-        <div class="rq-head"><span class="rq-who">مشغّل</span><button type="button" class="rq-change">تغيير الصفة</button></div>
+        <div class="rq-head"><span class="rq-who">مشغّل</span></div>
         <h2 class="ar-q">طلب مشورة بشأن تشغيل مشروع</h2>
         <div class="ar-grid">
           <div class="ar-f ar-full" data-req="chip" data-name="p_topic" data-label="موضوع المشورة"><span class="ar-l">ما الذي ترغب في تقييمه قبل اتخاذ قرار التشغيل؟ <em>مطلوب · يمكنك اختيار أكثر من إجابة</em></span>
@@ -336,7 +338,7 @@ main#top{background:
 
       <!-- Investor -->
       <form class="ar-form rq-form" id="rq-investor" data-role="مستثمر" data-subject="طلب مشورة بشأن قرار استثماري" novalidate hidden>
-        <div class="rq-head"><span class="rq-who">مستثمر</span><button type="button" class="rq-change">تغيير الصفة</button></div>
+        <div class="rq-head"><span class="rq-who">مستثمر</span></div>
         <h2 class="ar-q">طلب مشورة بشأن قرار استثماري</h2>
         <div class="ar-grid">
           <div class="ar-f ar-full" data-req="chip" data-name="i_topic" data-label="موضوع المشورة"><span class="ar-l">ما القرار الاستثماري الذي تحتاج إلى مشورة بشأنه؟ <em>مطلوب · يمكنك اختيار أكثر من إجابة</em></span>
