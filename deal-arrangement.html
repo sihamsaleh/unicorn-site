@@ -26,13 +26,15 @@
 .deal-intro .da-h{text-align:center;font-family:var(--display);font-weight:900;font-size:clamp(26px,3.4vw,42px);line-height:1.6;color:#b38a4a;margin:0 0 26px;text-wrap:balance}
 .deal-intro .wrap{max-width:980px}
 .deal-intro p{font-family:var(--body);font-size:clamp(16px,1.5vw,18px);line-height:2;color:var(--ink-soft)}
+.deal-intro .da-op{display:table;margin:20px auto 0;font-size:15px;color:var(--brand);text-decoration:underline;text-underline-offset:6px}
+.deal-intro .da-op:hover{color:var(--ink)}
 .da-ibtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
 .da-ibtns .da-b1{background:var(--brand);color:#fff;border-color:var(--brand)}
 .da-ibtns .da-b1:hover{background:transparent;color:var(--brand)}
 .da-ibtns .btn.da-b2{background:transparent;color:var(--brand);border-color:var(--brand)}
 .da-ibtns .btn.da-b2:hover{background:var(--brand);color:#fff}
 @media(max-width:760px){.da-ibtns .btn{width:100%;justify-content:center}}
-.da-how{padding-block:clamp(48px,6vw,88px)!important}
+main>.block.deal-intro,main>.block.da-how,main>.block.da-last{padding-block:clamp(44px,5vw,68px)!important}
 .da-how-h{margin-bottom:clamp(22px,3vw,44px)}
 .da-hw{gap:clamp(18px,2.4vw,32px)}
 .da-hw .step{border-top:1px solid rgba(255,255,255,.16);padding-top:clamp(18px,2vw,26px)}
@@ -53,6 +55,22 @@
 .da-study .lyp-tx p{max-width:62ch;line-height:2}
 @media(max-width:900px){.da-hw{grid-template-columns:1fr}}
 @media(max-width:760px){.da-ex{grid-template-columns:1fr}.da-ex-b{border-inline-start:1px solid var(--line);border-top:0;border-radius:0 0 28px 28px}}
+.da-tl{position:relative;max-width:900px;margin-inline:auto}
+.da-tl .track{position:absolute;inset-inline-start:44px;top:10px;bottom:10px;width:2px;background:rgba(255,255,255,.1);border-radius:2px}
+.da-tl .fill{position:absolute;inset-inline:0;top:0;height:100%;background:linear-gradient(var(--glow),#b38a4a);border-radius:2px;box-shadow:0 0 12px rgba(240,196,138,.5)}
+.da-tl .st{position:relative;display:grid;grid-template-columns:90px 1fr;gap:26px;padding-bottom:clamp(34px,4vw,48px);transition:opacity .5s}
+.da-tl .st:last-child{padding-bottom:0}
+.da-tl .nd{position:absolute;inset-inline-start:38px;top:66px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--glow);box-shadow:0 0 0 6px rgba(240,196,138,.15);transition:.4s;z-index:2}
+.da-tl b{font-family:"Report Num",var(--latin);font-weight:400;line-height:1;font-size:54px;color:var(--glow);text-align:center;background:var(--ink);position:relative;z-index:1;padding-bottom:30px;align-self:start}
+.da-tl h3{color:#fff;font-size:clamp(20px,1.8vw,24px);margin:6px 0 8px}
+.da-tl p{color:rgba(255,255,255,.75);line-height:1.95;margin:0}
+.da-tl .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.da-tl .chips span{font-size:13px;padding:5px 12px;border-radius:99px;border:1px solid rgba(240,196,138,.35);color:var(--glow);background:rgba(240,196,138,.06)}
+.da-tl.js .fill{height:0}
+.da-tl.js .st{opacity:.35}.da-tl.js .st.on{opacity:1}
+.da-tl.js .nd{border-color:rgba(255,255,255,.25);box-shadow:none}.da-tl.js .st.on .nd{border-color:var(--glow);box-shadow:0 0 0 6px rgba(240,196,138,.15)}
+@media(max-width:900px){.da-tl .st{grid-template-columns:62px 1fr;gap:16px}.da-tl b{font-size:40px}.da-tl .track{inset-inline-start:30px}.da-tl .nd{inset-inline-start:24px;top:52px}}
+@media(prefers-reduced-motion:reduce){.da-tl .st,.da-tl .nd{transition:none}}
 </style>
 </head>
 <body>
@@ -61,7 +79,7 @@
   <div class="wrap">
     <a href="index.html" class="logo" aria-label="مجموعة يونيكورن — الرئيسية"></a>
     <nav class="nav" aria-label="القائمة الرئيسية">
-      <a class="navlink" href="about.html">من نحن</a><a class="navlink" href="services.html">خدماتنا</a><a class="navlink" href="deal-arrangement.html" aria-current="page">ترتيب الصفقات</a><a class="navlink" href="reports.html">الدراسات والتقارير</a><div class="dd nav-more"><button class="navlink" type="button" aria-expanded="false" aria-haspopup="true" aria-label="المزيد"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 2h18M2 8h18M2 14h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><ul><li><a href="medina.html">عن المدينة المنورة</a></li><li><a href="opportunities.html">الفرص الاستثمارية</a></li><li><a href="find-opportunity.html">ابحث عن فرصة</a></li></ul></div>
+      <a class="navlink" href="about.html">من نحن</a><a class="navlink" href="services.html">خدماتنا</a><a class="navlink" href="deal-arrangement.html" aria-current="page">ترتيب الصفقات</a><a class="navlink" href="reports.html">الدراسات والتقارير</a><div class="dd nav-more"><button class="navlink" type="button" aria-expanded="false" aria-haspopup="true" aria-label="المزيد"><svg viewBox="0 0 22 16" aria-hidden="true"><path d="M2 2h18M2 8h18M2 14h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg></button><ul><li><a href="medina.html">عن المدينة المنورة</a></li><li><a href="opportunities.html">الفرص الاستثمارية</a></li><li><a href="find-opportunity.html">ابحث عن فرصة</a></li></ul></div>
       <a href="contact.html" class="btn btn-light">تواصل معنا</a>
       <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span></button>
     </nav>
@@ -85,55 +103,50 @@
     <div class="wrap">
       <h2 class="da-h rv">هل تملك أصـــلًا ترغب في استثماره&nbsp;؟<br>أو تبحث عن فرصــة في المدينة المنــورة&nbsp;؟</h2>
       <p class="rv">في مجموعة يونيكــــورن نعمــل مع أصحـــاب الأصول والمستثمـــرين على صنـــاعة الفرص وترتيــب الصفقــات. <br>نبـــدأ بفهـــم أهدافك، ثم نحــدّد ما تحتاج إليه الفرصـة من استثمــار أو تطــوير أو تشغــيل، ونجمـــع الأطـراف المعنية<br>للتفـــاوض على أدوارها وشــروط الاتفـــاق</p>
-      <div class="da-ibtns rv"><a href="contact.html" class="btn da-b1">اعرض فرصتك الاستثمارية</a><a href="contact.html" class="btn btn-line da-b2">سجّل اهتمامك بفرص التشغيل</a></div>
+      <div class="da-ibtns rv"><a href="find-opportunity.html" class="btn da-b1">ابحث عن فرصة استثمارية</a><a href="contact.html?topic=operate#cform" class="btn btn-line da-b2">سجّل اهتمامك بفرص التشغيل</a></div>
     </div>
   </section>
 
   <section class="block dark da-how">
     <div class="wrap">
-      <div class="rv da-how-h"><span class="kicker">HOW WE WORK</span><h2 class="h2">كيف نصنع الفرصة؟</h2></div>
-      <div class="steps da-hw">
-        <div class="step rv"><b>01</b><h3 style="color:#fff">نفهم نقطة البداية</h3><p style="color:rgba(255,255,255,.75)">نبدأ بما لديك وما تسعى إليه. إذا كنت مالكًا، نتعرّف إلى الأصل وحالته وما ترغب في تحقيقه من استثماره. وإذا كنت مستثمرًا أو مشغّلًا، نحدّد معك مواصفات الفرصة التي تبحث عنها، من الموقع والحجم إلى متطلبات التجهيز والتشغيل</p></div>
-        <div class="step rv d1"><b>02</b><h3 style="color:#fff">نصوغ تصور الصفقة</h3><p style="color:rgba(255,255,255,.75)">نضع تصورًا يوضّح كيف يمكن استثمار الأصل، وما يحتاج إليه المشروع، وما يتولاه كل طرف. قد يأخذ الاتفاق صورة إيجار طويل الأجل، أو شراكة في التطوير، أو اتفاق مع جهة تتولى التشغيل، بحسب طبيعة الفرصة وأهداف أصحابها</p></div>
-        <div class="step rv d2"><b>03</b><h3 style="color:#fff">نرتّب التفاوض بين الأطراف</h3><p style="color:rgba(255,255,255,.75)">نعرض ملامح الفرصة على الأطراف التي تتوافق متطلباتها معها. وعند وجود اهتمام متبادل، ننسّق الاجتماعات ونساعد الأطراف على مناقشة البنود المؤثرة في قرارهم، مثل المقابل المالي، ومدة الاتفاق، ومسؤوليات التجهيز والتشغيل</p></div>
-      </div>
+      <div class="rv da-how-h"><span class="kicker">HOW WE WORK</span><h2 class="h2">كيف نصنــع الفرصـــة ؟</h2></div>
+      <div class="da-tl"><span class="track"><span class="fill"></span></span><div class="st"><span class="nd"></span><b>01</b><div><h3>نفهم نقطة البداية</h3><p>نبدأ بما لديك وما تسعى إليه. إذا كنت مالكًا، نتعرّف إلى الأصل وحالته وما ترغب في تحقيقه من استثماره. وإذا كنت مستثمرًا أو مشغّلًا، نحدّد معك مواصفات الفرصة التي تبحث عنها، من الموقع والحجم إلى متطلبات التجهيز والتشغيل</p><div class="chips"><span>مالك</span><span>مستثمر</span><span>مشغّل</span></div></div></div><div class="st"><span class="nd"></span><b>02</b><div><h3>نصوغ تصور الصفقة</h3><p>نضع تصورًا يوضّح كيف يمكن استثمار الأصل، وما يحتاج إليه المشروع، وما يتولاه كل طرف. قد يأخذ الاتفاق صورة إيجار طويل الأجل، أو شراكة في التطوير، أو اتفاق مع جهة تتولى التشغيل، بحسب طبيعة الفرصة وأهداف أصحابها</p><div class="chips"><span>إيجار طويل الأجل</span><span>شراكة في التطوير</span><span>اتفاق تشغيل</span></div></div></div><div class="st"><span class="nd"></span><b>03</b><div><h3>نرتّب التفاوض بين الأطراف</h3><p>نعرض ملامح الفرصة على الأطراف التي تتوافق متطلباتها معها. وعند وجود اهتمام متبادل، ننسّق الاجتماعات ونساعد الأطراف على مناقشة البنود المؤثرة في قرارهم، مثل المقابل المالي، ومدة الاتفاق، ومسؤوليات التجهيز والتشغيل</p><div class="chips"><span>المقابل المالي</span><span>مدة الاتفاق</span><span>مسؤوليات التجهيز والتشغيل</span></div></div></div></div>
     </div>
   </section>
 
-  <section class="block" style="padding-top:clamp(64px,9vw,120px)">
+  <section class="block da-last">
     <div class="wrap">
       <div class="da-ex rv">
         <div class="da-ex-a"><span class="lyp-k">IN PRACTICE</span><h2>كيف يبدو ترتيب الصفقة عمليًا؟</h2></div>
         <div class="da-ex-b">
           <p>لنفترض أن مالك مبنى في المدينة المنورة يرغب في تأجيره كاملًا، وأن مستثمرًا يبحث عن مبنى يجهّزه ليصبح فندقًا. تبدأ مجموعة يونيكورن بتحديد مدى توافق المبنى مع طلب المستثمر من حيث الموقع وعدد الغرف وحالة التجهيز. وإذا توافقت المتطلبات، نرتّب مناقشة مدة الإيجار، والفترة اللازمة للتجهيز، والأعمال التي يتحملها كل طرف</p>
-          <p>وإذا احتاج المستثمر إلى مشغّل فندقي، ننسّق معه مناقشة نطاق التشغيل وشروطه، وهكذا</p>
+          <p>وإذا احتاج المستثمر إلى مشغّل فندقي، ننسّق لقاءً بينهما لمناقشة مسؤوليات التشغيل وشروط الاتفاق</p>
         </div>
       </div>
 
       <div class="lyp da-study rv">
-        <div class="lyp-tx"><span class="lyp-k">Advisory</span><h3>هل تحتاج إلى دراسة متخصصة؟</h3>
-          <p>إذا كان سؤالك عن حجم الطلب، أو جدوى المشروع، أو أفضل استخدام للأصل، فتعرّف إلى خدمة المشورة، التي تشمل إعداد الدراسات المتخصصة التي يستند إليها قرارك الاستثماري</p>
-          <a href="services.html" class="lyp-b">تعرّف إلى خدمة المشورة<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
+        <div class="lyp-tx"><span class="lyp-k">Advisory</span><h3>المشــورة والدراسات المتخصصة</h3>
+          <p>نساعــدك على تقييــم خياراتك الاستثمارية من خلال دراســات السـوق والجدوى ودراسات أعلى وأفضل استخدام للأصــــول العقارية</p>
+          <a href="services.html#feasibility" class="lyp-b">اطّلع على تفاصيل الخدمة<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></a>
         </div>
         <svg class="lyp-pl" viewBox="0 0 360 260" aria-hidden="true">
-          <path d="M0 70h360M0 190h360M90 0v260M270 0v260"></path>
-          <path d="M0 20h90M0 130h90M270 130h90M270 230h90M150 0v70M210 190v70M150 190v70"></path>
-          <rect x="20" y="85" width="55" height="35"></rect><rect x="20" y="145" width="55" height="35"></rect>
-          <rect x="285" y="85" width="60" height="35"></rect><rect x="285" y="205" width="60" height="40"></rect>
-          <rect x="105" y="15" width="35" height="45"></rect><rect x="165" y="205" width="35" height="40"></rect>
-          <path class="lyp-fill" d="M105 85h150v90H105z"></path>
-          <path class="lyp-hot" d="M105 85h150v90H105z"></path>
+          <rect x="70" y="20" width="190" height="225" rx="10"></rect>
+          <path d="M95 52h110M95 72h80M95 210h140M95 226h100"></path>
+          <path d="M95 190h140"></path>
+          <rect x="105" y="150" width="18" height="40"></rect><rect x="135" y="125" width="18" height="65"></rect><rect x="195" y="135" width="18" height="55"></rect>
+          <path class="lyp-fill" d="M165 100h18v90h-18z"></path>
+          <path class="lyp-hot" d="M165 100h18v90h-18z"></path>
+          <path d="M95 150l40-22 35 14 36-10 34-30"></path>
+          <circle cx="262" cy="112" r="40"></circle><path d="M290 140l34 34"></path>
           <circle class="lyp-ring" cx="206" cy="132" r="10"></circle>
-          <path class="lyp-pin" d="M206 150s-13-11-13-21a13 13 0 0126 0c0 10-13 21-13 21zm0-16a5 5 0 100-10 5 5 0 000 10z"></path>
+          <circle class="lyp-pin" cx="206" cy="132" r="5"></circle>
         </svg>
       </div>
     </div>
   </section>
-
-  <section class="strip"><div class="wrap"><h2>هل لديك فرصـــة في المدينة المنـــورة؟</h2><a href="contact.html" class="btn btn-light">لنقــرأها معاً</a></div></section>
 </main>
 <footer class="bwf bwf-l6" data-in="false">
-  <div class="mft"><span class="mft-stars" aria-hidden="true"><i style="top:6%;left:4%;animation-delay:0s"></i><i style="top:10%;left:18%;animation-delay:1.4s"></i><i style="top:47%;left:71%;animation-delay:2.1s"></i><i style="top:14%;left:32%;animation-delay:2.8s"></i><i style="top:51%;left:85%;animation-delay:3.5s"></i><i style="top:55%;left:7%;animation-delay:0.9s"></i><i style="top:59%;left:21%;animation-delay:2.3s"></i><i style="top:26%;left:74%;animation-delay:3s"></i><i style="top:63%;left:35%;animation-delay:3.7s"></i><i style="top:30%;left:88%;animation-delay:0.4s"></i></span><div class="mft-head"><span class="mft-logo" role="img" aria-label="مجموعة يونيكورن"></span><p class="mft-tg">وجهتك الأولى للاستثمار بالمدينة المنورة</p></div><nav class="mft-nav" aria-label="روابط مختصرة"><a href="about.html">من نحن</a><span class="mft-dot" aria-hidden="true"></span><a href="services.html">خدماتنا</a><a href="opportunities.html">الفرص الاستثمارية</a><span class="mft-dot" aria-hidden="true"></span><a href="deal-arrangement.html" aria-current="page">ترتيب الصفقات</a></nav><div class="mft-soc"><a href="https://www.linkedin.com/company/unicorn-ksa" target="_blank" rel="noopener" aria-label="لينكدإن"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5V16M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.4V16"/><circle cx="8" cy="7.7" r=".55" fill="currentColor"/></svg></a><a href="https://x.com/unicorn_1sa" target="_blank" rel="noopener" aria-label="إكس"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.1"><path d="M17.6 3.5h2.9l-6.3 7.2 7.4 9.8h-5.8l-4.5-5.9-5.2 5.9H3.2l6.7-7.7L2.8 3.5h5.9l4.1 5.4 4.8-5.4Zm-1 15.3h1.6L7.9 5.1H6.2l10.4 13.7Z"/></svg></a><a href="mailto:PR@unicorn.com.sa" aria-label="البريد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a></div><svg class="mft-draw" viewBox="0 0 375 172" aria-hidden="true"><path pathLength="1000" d="M0 168 L61 168 L61 111.2 L58 111.2 L58 106.2 L62.4 106.2 L62.4 82.8 L59.4 82.8 L59.4 81.1 L63.9 77.8 L63.9 62.2 L61.5 62.2 L61.5 60.6 L65.1 58 L65.1 52.3 C63.9 47.3 66.6 39.5 70 35.9 L70 31 A3.2 3.2 0 1 0 70 24.6 A3.2 3.2 0 1 0 70 31 L70 35.9 C73.4 39.5 76.1 47.3 74.9 52.3 L74.9 58 L78.5 60.6 L78.5 62.2 L76.1 62.2 L76.1 77.8 L80.6 81.1 L80.6 82.8 L77.6 82.8 L77.6 106.2 L82 106.2 L82 111.2 L79 111.2 L79 168 L135 168 L135 154.6 L140 154.6 L140 152.6 C140 100.4 161.6 94.6 188 91.2 L188 86.2 A1.8 1.8 0 1 0 188 82.6 A1.8 1.8 0 1 0 188 86.2 L188 82.6 L188 76.2 L188 91.2 C214.4 94.6 236 100.4 236 152.6 L236 154.6 L241 154.6 L241 168 L297 168 L297 111.2 L294 111.2 L294 106.2 L298.4 106.2 L298.4 82.8 L295.4 82.8 L295.4 81.1 L299.9 77.8 L299.9 62.2 L297.5 62.2 L297.5 60.6 L301.1 58 L301.1 52.3 C299.9 47.3 302.6 39.5 306 35.9 L306 31 A3.2 3.2 0 1 0 306 24.6 A3.2 3.2 0 1 0 306 31 L306 35.9 C309.4 39.5 312.1 47.3 310.9 52.3 L310.9 58 L314.5 60.6 L314.5 62.2 L312.1 62.2 L312.1 77.8 L316.6 81.1 L316.6 82.8 L313.6 82.8 L313.6 106.2 L318 106.2 L318 111.2 L315 111.2 L315 168 L375 168"/></svg></div>
+  <div class="mft"><span class="mft-stars" aria-hidden="true"><i style="top:6%;left:4%;animation-delay:0s"></i><i style="top:10%;left:18%;animation-delay:1.4s"></i><i style="top:47%;left:71%;animation-delay:2.1s"></i><i style="top:14%;left:32%;animation-delay:2.8s"></i><i style="top:51%;left:85%;animation-delay:3.5s"></i><i style="top:55%;left:7%;animation-delay:0.9s"></i><i style="top:59%;left:21%;animation-delay:2.3s"></i><i style="top:26%;left:74%;animation-delay:3s"></i><i style="top:63%;left:35%;animation-delay:3.7s"></i><i style="top:30%;left:88%;animation-delay:0.4s"></i></span><div class="mft-head"><span class="mft-logo" role="img" aria-label="مجموعة يونيكورن"></span><p class="mft-tg">وجهتك الأولى للاستثمار بالمدينة المنورة</p></div><nav class="mft-nav" aria-label="روابط مختصرة"><a href="about.html">من نحن</a><span class="mft-dot" aria-hidden="true"></span><a href="services.html">خدماتنا</a><a href="opportunities.html">الفرص الاستثمارية</a><span class="mft-dot" aria-hidden="true"></span><a href="deal-arrangement.html" aria-current="page">ترتيب الصفقات</a></nav><div class="mft-soc"><a href="https://www.linkedin.com/company/unicorn-ksa" target="_blank" rel="noopener" aria-label="لينكدإن"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"></rect><path d="M8 10.5V16M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.4V16"></path><circle cx="8" cy="7.7" r=".55" fill="currentColor"></circle></svg></a><a href="https://x.com/unicorn_1sa" target="_blank" rel="noopener" aria-label="إكس"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.1"><path d="M17.6 3.5h2.9l-6.3 7.2 7.4 9.8h-5.8l-4.5-5.9-5.2 5.9H3.2l6.7-7.7L2.8 3.5h5.9l4.1 5.4 4.8-5.4Zm-1 15.3h1.6L7.9 5.1H6.2l10.4 13.7Z"></path></svg></a><a href="mailto:PR@unicorn.com.sa" aria-label="البريد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg></a></div><svg class="mft-draw" viewBox="0 0 375 172" aria-hidden="true"><path pathLength="1000" d="M0 168 L61 168 L61 111.2 L58 111.2 L58 106.2 L62.4 106.2 L62.4 82.8 L59.4 82.8 L59.4 81.1 L63.9 77.8 L63.9 62.2 L61.5 62.2 L61.5 60.6 L65.1 58 L65.1 52.3 C63.9 47.3 66.6 39.5 70 35.9 L70 31 A3.2 3.2 0 1 0 70 24.6 A3.2 3.2 0 1 0 70 31 L70 35.9 C73.4 39.5 76.1 47.3 74.9 52.3 L74.9 58 L78.5 60.6 L78.5 62.2 L76.1 62.2 L76.1 77.8 L80.6 81.1 L80.6 82.8 L77.6 82.8 L77.6 106.2 L82 106.2 L82 111.2 L79 111.2 L79 168 L135 168 L135 154.6 L140 154.6 L140 152.6 C140 100.4 161.6 94.6 188 91.2 L188 86.2 A1.8 1.8 0 1 0 188 82.6 A1.8 1.8 0 1 0 188 86.2 L188 82.6 L188 76.2 L188 91.2 C214.4 94.6 236 100.4 236 152.6 L236 154.6 L241 154.6 L241 168 L297 168 L297 111.2 L294 111.2 L294 106.2 L298.4 106.2 L298.4 82.8 L295.4 82.8 L295.4 81.1 L299.9 77.8 L299.9 62.2 L297.5 62.2 L297.5 60.6 L301.1 58 L301.1 52.3 C299.9 47.3 302.6 39.5 306 35.9 L306 31 A3.2 3.2 0 1 0 306 24.6 A3.2 3.2 0 1 0 306 31 L306 35.9 C309.4 39.5 312.1 47.3 310.9 52.3 L310.9 58 L314.5 60.6 L314.5 62.2 L312.1 62.2 L312.1 77.8 L316.6 81.1 L316.6 82.8 L313.6 82.8 L313.6 106.2 L318 106.2 L318 111.2 L315 111.2 L315 168 L375 168"></path></svg></div>
   <div class="bwf-rule" aria-hidden="true"></div>
   <div class="bwf-sky" aria-hidden="true"><div class="bwf-wash"></div><div class="bwf-bands"></div><div class="bwf-beam"></div><div class="bwf-glow"></div><div class="bwf-grain"></div></div>
   <div class="bwf-inner">
@@ -154,4 +167,10 @@
 </footer>
 
 <script src="assets/js/site.js?v=20261124202733"></script>
+<script>
+/* Timeline: gold line fills as the visitor scrolls */
+(function(){var t=document.querySelector('.da-tl');if(!t)return;var f=t.querySelector('.fill'),st=t.querySelectorAll('.st');t.classList.add('js');
+function u(){var r=t.getBoundingClientRect(),m=innerHeight*.6,p=Math.max(0,Math.min(1,(m-r.top)/r.height));f.style.height=(p*100)+'%';st.forEach(function(e){e.classList.toggle('on',e.getBoundingClientRect().top<m)})}
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
+</script>
 </body></html>

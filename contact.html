@@ -21,6 +21,7 @@
 <link rel="alternate" type="text/markdown" title="llms.txt" href="https://sihamsaleh.github.io/unicorn-site/llms.txt">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://sihamsaleh.github.io/unicorn-site/#org", "name": "مجموعة يونيكورن للاستشارات والاستثمارات", "alternateName": ["Unicorn Group", "يونيكورن"], "url": "https://sihamsaleh.github.io/unicorn-site/", "logo": "https://sihamsaleh.github.io/unicorn-site/assets/img/logo-white.png", "image": "https://sihamsaleh.github.io/unicorn-site/assets/img/hero-1.jpg", "description": "جهة سعودية مقرّها المدينة المنورة متخصصة في سوق المدينة العقاري: تقارير أسبوعية وشهرية، واستشارات مالية واستراتيجية، واستشارات التطوير العقاري، والتقييم الصناعي", "email": "PR@unicorn.com.sa", "address": {"@type": "PostalAddress", "streetAddress": "8991 هانئ بن سعيد النخعي، المذينب", "addressLocality": "المدينة المنورة", "postalCode": "42381", "addressCountry": "SA"}, "areaServed": {"@type": "City", "name": "المدينة المنورة", "alternateName": "Medina"}, "knowsAbout": ["سوق المدينة المنورة العقاري", "الاستشارات المالية", "دراسات الجدوى", "التطوير العقاري", "التقييم الصناعي", "Medina real estate market", "Investment in Medina"], "contactPoint": [{"@type": "ContactPoint", "contactType": "العلاقات العامة", "email": "PR@unicorn.com.sa"}], "sameAs": ["https://www.linkedin.com/company/unicorn-ksa", "https://x.com/unicorn_1sa"]}, {"@type": "WebPage", "@id": "https://sihamsaleh.github.io/unicorn-site/contact.html", "url": "https://sihamsaleh.github.io/unicorn-site/contact.html", "name": "تواصل معنا | مجموعة يونيكورن", "description": "تواصل مع مجموعة يونيكورن في المدينة المنورة", "inLanguage": "ar", "isPartOf": {"@id": "https://sihamsaleh.github.io/unicorn-site/#site"}, "about": {"@id": "https://sihamsaleh.github.io/unicorn-site/#org"}}]}</script>
 <link rel="stylesheet" href="assets/css/site.css?v=20261201025154">
+<style>.topics label[hidden]{display:none}</style>
 </head>
 <body>
 <a class="skip" href="#top">انتقل إلى المحتوى</a>
@@ -63,6 +64,8 @@
             <label><input type="radio" name="topic" id="t2" value="مناقشة فرصة استثمارية" data-ph="شاركنا وصفًا مختصرًا للفرصة، والقطاع، ومرحلتها الحالية، ونوع التعاون المطلوب."><span>مناقشة فرصة استثمارية</span></label>
             <label><input type="radio" name="topic" id="t3" value="عرض موقع استثماري" data-ph="اذكر نوع العقار، وما ترغب في مناقشته بشأنه."><span>عرض موقع استثماري</span></label>
             <label><input type="radio" name="topic" id="t4" value="طلب دراسة أو تقرير" data-ph="حدّد موضوع الدراسة أو التقرير، والغرض منه، وأي تفاصيل تساعدنا على فهم طلبك."><span>طلب دراسة أو تقرير</span></label>
+            <label class="t-deal" hidden><input type="radio" name="topic" id="t5" value="عرض فرصة استثمارية" data-ph="صف الأصل أو المشروع الذي تعرضه، وموقعه، وحالته الحالية، ونوع التعاون الذي تبحث عنه."><span>عرض فرصة استثمارية</span></label>
+            <label class="t-deal" hidden><input type="radio" name="topic" id="t6" value="مهتم بفرص التشغيل" data-ph="عرّفنا بجهتك وخبرتها في التشغيل، وعدد المنشآت التي تديرها، ونوع الفرص التي تهتم بها."><span>مهتم بفرص التشغيل</span></label>
           </div>
         </div>
         <label>الاسم<input id="fname" name="fname" autocomplete="name" required=""></label>
@@ -102,4 +105,12 @@
 </footer>
 
 <script src="assets/js/site.js?v=20261124202733"></script>
+<script>
+/* Topic preselect, only for links that carry ?topic= (from the deal arrangement page) */
+(function(){var k=new URLSearchParams(location.search).get('topic');if(!k)return;
+var id={offer:'t5',operate:'t6',discuss:'t2'}[k];var r=id&&document.getElementById(id);if(!r)return;
+var l=r.closest('label');if(l)l.hidden=false;r.checked=true;
+var m=document.getElementById('fmsg');if(m&&r.dataset.ph)m.placeholder=r.dataset.ph;
+var f=document.getElementById('cform');if(!f)return;f.style.scrollMarginTop='96px';var go=function(){f.scrollIntoView({block:'start',behavior:'instant'})};go();addEventListener('load',function(){setTimeout(go,60)})})();
+</script>
 </body></html>
