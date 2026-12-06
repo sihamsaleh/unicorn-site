@@ -33,10 +33,9 @@
 html.pA .hero .hero-vid,html.pB .hero .hero-vid{display:none!important}
 html.pA .hero picture img,html.pB .hero picture img{object-position:var(--pos,58% 50%)!important}
 html.pB .hero{--pos:61% 50%}
-html:not(.pA) .hx{display:none}
+.hx{display:none!important}
 html.pA .hero{--pos:58% 50%}
-html.pA .hero-mobile-title,html.pA .hero-cap{display:none!important}
-html.pA .hero::after{background:linear-gradient(to bottom,rgba(14,18,51,.42),transparent 26%,transparent 44%,rgba(14,18,51,.86) 82%)}
+html.pA .hero::after{background:linear-gradient(to bottom,rgba(14,18,51,.42),transparent 26%,transparent 50%,rgba(14,18,51,.66) 86%)}
 .hx{position:absolute;inset:0;z-index:3;color:#fff;opacity:calc(1 - var(--hp,0)*1.4);display:flex;flex-direction:column;align-items:flex-start;text-align:start;padding:0 34px;box-sizing:border-box}
 .hx-logo{display:block;flex:none;margin-top:112px;width:124px;height:86px;background:#fff;-webkit-mask:url("assets/img/logo-white.png") right center/contain no-repeat;mask:url("assets/img/logo-white.png") right center/contain no-repeat;animation:heroRise 1.3s .2s cubic-bezier(.22,1,.36,1) both}
 .hx-line{display:block;width:46px;height:1px;background:#d9bd8a;margin-top:auto;margin-bottom:16px;animation:hxLine 1.2s .7s cubic-bezier(.65,0,.35,1) both;transform-origin:100% 50%}
@@ -281,7 +280,7 @@ html.pA .hero::after{background:linear-gradient(to bottom,rgba(14,18,51,.42),tra
     if(src[k]){pic.querySelectorAll('source').forEach(function(s){s.remove()});
     img=pic.querySelector('img');img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=src[k];}
     p.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p==k)});
-    if(replay){var els=h.querySelectorAll(k=='A'?'.hx-logo,.hx-line,.hx-t i':'.hero-mobile-title .logo,.hero-cap .shiny .w');els.forEach(function(e){e.style.animation='none'});void h.offsetWidth;els.forEach(function(e){e.style.animation=''})}
+    if(replay){var els=h.querySelectorAll('.hero-mobile-title .logo,.hero-cap .shiny .w');els.forEach(function(e){e.style.animation='none'});void h.offsetWidth;els.forEach(function(e){e.style.animation=''})}
     try{history.replaceState(null,'',location.pathname+'?p='+({A:1,B:2,C:3})[k])}catch(e){}
     cur=k;
   }
