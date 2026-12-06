@@ -47,6 +47,14 @@ html.pA .hero::after{background:linear-gradient(to bottom,rgba(14,18,51,.42),tra
 .hx-t b+b i{animation-delay:1.2s}
 }
 @media (min-width:761px){.hx{display:none}}
+@media (max-width:760px){
+.edge-t{display:none;position:fixed;left:0;right:0;top:0;height:3px;z-index:49;pointer-events:none}
+body.t-edge:not(.menu) .edge-t{display:block}
+html.pA .edge-t{background:#7a6f75}html.pB .edge-t{background:#525da9}html.pC .edge-t{background:#4f5ca5}
+html.pA body.at-edge .edge-b[data-c="#827188"]{background:#282336!important}
+html.pB body.at-edge .edge-b[data-c="#827188"]{background:#645677!important}
+html.pC body.at-edge .edge-b[data-c="#827188"]{background:#6d5675!important}
+}
 </style>
 </head>
 <body class="home">
@@ -284,10 +292,15 @@ html.pA .hero::after{background:linear-gradient(to bottom,rgba(14,18,51,.42),tra
     p.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p==k)});
     if(replay){var els=h.querySelectorAll('.hero-mobile-title .logo,.hero-cap .shiny .w');els.forEach(function(e){e.style.animation='none'});void h.offsetWidth;els.forEach(function(e){e.style.animation=''})}
     if(replay)try{history.replaceState(null,'',location.pathname+'?p='+({A:1,B:2,C:3})[k])}catch(e){}
-    cur=k;
+    cur=k;if(replay)resample();
   }
   var m=/[?&]p=([123])/.exec(location.search),cur=m?'ABC'[m[1]-1]:'A';
   p.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.p!=cur)set(b.dataset.p,true)});
-  set(cur);mq.addEventListener('change',function(){set(cur)});
+  var et=document.createElement('div');et.className='edge-t';et.setAttribute('aria-hidden','true');document.body.appendChild(et);
+  var hd=document.querySelector('.hdr');
+  var te=function(){document.body.classList.toggle('t-edge',mq.matches&&scrollY<innerHeight*.5&&!(hd&&hd.classList.contains('solid')))};
+  addEventListener('scroll',te,{passive:true});addEventListener('resize',te);
+  var resample=function(){[et,document.querySelector('.edge-b')].forEach(function(n){if(!n)return;n.style.display='none';void n.offsetHeight;n.style.display=''})};
+  set(cur);te();mq.addEventListener('change',function(){set(cur)});
 })();
 </script></body></html>
