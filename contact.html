@@ -78,7 +78,7 @@
         <label class="full">تفاصيل طلبك<textarea id="fmsg" name="fmsg" required="" placeholder="ما الموضوع الذي تودّ مناقشته؟ أخبرنا عن أهدافك وأبرز أسئلتك."></textarea></label>
         <p class="err full" id="cerr" role="alert"></p>
         <button type="submit" class="btn">أرسل الرسالة</button>
-        <div class="done" id="cdone" hidden="">شكرًا لتواصلك مع مجموعة يونيكورن. استلمنا طلبك، وسيتواصل معك الفريق لمتابعة التفاصيل.<span id="cextra"> يُحدَّد موعد الجلسة بالتنسيق معك.</span><small class="cfall">إذا ما انفتح تطبيق البريد، <a id="cmail" href="mailto:PR@unicorn.com.sa">اضغط هنا</a> لإرسال طلبك</small></div>
+        <div class="done" id="cdone" hidden="">شكرًا لتواصلك مع مجموعة يونيكورن. استلمنا طلبك، وسنتواصل معك لمتابعة التفاصيل.<span id="cextra"> يُحدَّد موعد الجلسة بالتنسيق معك.</span><small class="cfall">إذا ما انفتح تطبيق البريد، <a id="cmail" href="mailto:PR@unicorn.com.sa">اضغط هنا</a> لإرسال طلبك</small></div>
       </form>
     </div>
   </section>
@@ -108,9 +108,10 @@
 <script>
 /* Topic preselect, only for links that carry ?topic= (from the deal arrangement page) */
 (function(){var k=new URLSearchParams(location.search).get('topic');if(!k)return;
-var id={offer:'t5',operate:'t6',discuss:'t2',study:'t4'}[k];var r=id&&document.getElementById(id);if(!r)return;
+var id={offer:'t5',operate:'t6',discuss:'t2',study:'t4',report:'t4'}[k];var r=id&&document.getElementById(id);if(!r)return;
 var l=r.closest('label');if(l)l.hidden=false;r.checked=true;
 var m=document.getElementById('fmsg');if(m&&r.dataset.ph)m.placeholder=r.dataset.ph;
+var is=/^(\d{4})-w(\d{1,2})$/.exec(new URLSearchParams(location.search).get('issue')||'');if(m&&is&&!m.value)m.value='أرغب في طلب إصدار سابق من التقارير الأسبوعية\nالفترة المطلوبة: الأسبوع '+is[2]+' من عام '+is[1];
 var f=document.getElementById('cform');if(!f)return;f.style.scrollMarginTop='96px';var go=function(){f.scrollIntoView({block:'start',behavior:'instant'})};go();addEventListener('load',function(){setTimeout(go,60)})})();
 </script>
 </body></html>

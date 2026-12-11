@@ -2428,3 +2428,19 @@ main[tabindex="-1"]:focus{outline:none}
 .sr-dl{font-family:var(--head);font-size:14.5px;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:3px}
 .sr-dl:hover{border-color:var(--ink)}
 @media (max-width:900px){.sr-card{grid-template-columns:1fr}.sr-cover{max-width:300px}.sr-m{grid-template-columns:1fr 1fr}}
+
+/* reports: issues older than the latest five are listed but available on request */
+.rp-lk{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rp-tp .rp-lk{display:inline-block;vertical-align:-2px;margin-inline-start:7px;color:#a07a3c}
+.rp-req{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#a07a3c}
+.rp-req .rp-lk{width:13px;height:13px}
+.rp-lockbox{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px 18px;margin:0 clamp(22px,2.8vw,34px) 10px;padding:clamp(20px,2.2vw,26px);border-radius:18px;background:linear-gradient(160deg,#2a3a8a,#12142c);color:#fff}
+.rp-lki{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.22)}
+.rp-lki .rp-lk{width:20px;height:20px}
+.rp-lockbox h4{font-family:var(--display);font-weight:900;font-size:17px;line-height:1.5}
+.rp-lockbox p{font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.74);max-width:440px}
+.rp-ord{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--ink);border-radius:999px;padding:11px 22px;font-size:14.5px;white-space:nowrap;transition:background .25s}
+.rp-ord:hover{background:#e8ebf8}
+.rp-ord:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.rp-ord svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:760px){.rp-lockbox{grid-template-columns:auto 1fr}.rp-ord{grid-column:1/-1;justify-content:center}}
