@@ -81,9 +81,12 @@
 .mp-nav{position:sticky;top:81px;z-index:20;background:var(--paper);border-block:1px solid var(--line)}
 .mp-nav .wrap{display:flex;gap:clamp(22px,3vw,44px);overflow-x:auto;scrollbar-width:none}
 .mp-nav .wrap::-webkit-scrollbar{display:none}
-.mp-nav a{flex:none;padding:15px 0 13px;font-size:15px;line-height:1.6;color:var(--ink-soft);border-bottom:2px solid transparent}
-.mp-nav a:hover{color:var(--ink)}
-.mp-nav a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--gold)}
+.mp-nav a{flex:none;padding:15px 0 13px;font-size:15px;line-height:1.6;color:var(--ink-soft);position:relative;border-bottom:2px solid transparent}
+.mp-nav a::after{content:"";position:absolute;inset-inline:0;bottom:-2px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .3s ease}
+.mp-nav a[aria-current]{color:var(--ink);font-weight:700}
+.mp-nav a[aria-current]::after{transform:scaleX(1)}
+@media (hover:hover){.mp-nav a:hover{color:var(--ink)}.mp-nav a:hover::after{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.mp-nav a::after{transition:none}}
 .mp-nav a:focus-visible{outline-offset:-3px}
 .mp-pr{padding:clamp(34px,3.8vw,54px) 0 clamp(16px,1.6vw,24px);scroll-margin-top:136px}
 .mp-pr.flip{background:#fff}
