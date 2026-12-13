@@ -335,6 +335,39 @@
 @media(hover:hover){.mp-nav a:hover::after{transform:scaleX(1)}}
 .mp-nav a:focus-visible::after{transform:scaleX(1)}
 @media(prefers-reduced-motion:reduce){.mp-nav a::after{transition:none}}
+
+/* map zoom */
+.mp-mb{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.mp-mb.on{touch-action:pan-y;cursor:zoom-in}
+.mp-mb.on.z{touch-action:none;cursor:grab}
+.mp-mb.drag,.mp-mb.drag *{cursor:grabbing!important}
+.mp-mb:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.mp-stage{position:relative;width:100%;transform-origin:0 0}
+.mp-stage>img{position:relative;display:block;width:100%;height:auto;pointer-events:none}
+.mp-stage>img.dt{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.mp-mb.z .mp-stage>img.dt{opacity:1}
+.mp-lm.x{visibility:hidden;opacity:0;transition:opacity .25s}
+.mp-lm.x.show{visibility:visible;opacity:1}
+.mp-lm.x::before{border-color:#9b7a3e}
+.mp-zm{position:absolute;z-index:5;right:12px;bottom:12px;display:grid;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(18,20,44,.12)}
+.mp-zm[hidden],.mp-mh[hidden]{display:none}
+.mp-zm button{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--navy);font:400 24px/1 system-ui,sans-serif;cursor:pointer}
+.mp-zm button+button{border-top:1px solid var(--line)}
+.mp-zm button:disabled{opacity:.3;cursor:default}
+.mp-zm button:focus-visible{outline:2px solid var(--brand);outline-offset:-3px}
+.mp-zm svg{width:19px;height:19px}
+@media(hover:hover){.mp-zm button:not(:disabled):hover{background:rgba(217,189,138,.28)}}
+.mp-mh{position:absolute;z-index:4;left:12px;top:12px;margin:0;padding:4px 12px;border-radius:99px;background:rgba(18,20,44,.82);color:#fff;font-size:12.5px;line-height:1.7;pointer-events:none;transition:opacity .3s}
+.mp-mb.z .mp-mh{opacity:0}
+@media(max-width:560px){
+.mp-zm{grid-auto-flow:column;right:8px;bottom:8px}
+.mp-zm button+button{border-top:0;border-right:1px solid var(--line)}
+.mp-mb.z .mp-lm.hm{display:block}
+.mp-mb.z .mp-lm.a{display:block}
+.mp-mb.z .mp-lm.b i{transform:translateX(-50%)}
+.mp-mb.z .mp-lm{font-size:11.5px}
+.mp-mh{font-size:11.5px;padding:2px 10px;left:8px;top:8px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html", "name": "المشاريع الكبرى في المدينة المنورة | مجموعة يونيكورن", "description": "استكشف 10 من أبرز المشاريع الكبرى في المدينة المنورة، وتعرّف على حجم الاستثمارات المعلنة، ومشاريع الضيافة والإسكان والنقل والترفيه ومستهدفاتها التنموية.", "inLanguage": "ar", "isPartOf": {"@id": "https://sihamsaleh.github.io/unicorn-site/#site"}, "about": {"@id": "https://sihamsaleh.github.io/unicorn-site/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://sihamsaleh.github.io/unicorn-site/"}, {"@type": "ListItem", "position": 2, "name": "مشاريع المدينة المنورة", "item": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html"}]}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "@id": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#projects-list", "name": "المشاريع الكبرى في المدينة المنورة", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "مشروع رؤى المدينة", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#rua"}, {"@type": "ListItem", "position": 2, "name": "مدينة المعرفة الاقتصادية", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#kec"}, {"@type": "ListItem", "position": 3, "name": "توسعة مطار الأمير محمد بن عبدالعزيز الدولي", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#airport"}, {"@type": "ListItem", "position": 4, "name": "مشروع الملك سلمان لتوسعة مسجد قباء وتطوير المنطقة المحيطة به", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#quba"}, {"@type": "ListItem", "position": 5, "name": "وجهة غرب المقر", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#almaqar-west"}, {"@type": "ListItem", "position": 6, "name": "وجهة سڤن الترفيهية", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#seven"}, {"@type": "ListItem", "position": 7, "name": "مشروع دار الهجرة", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#dar-alhijrah"}, {"@type": "ListItem", "position": 8, "name": "وجهة الغروب", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#ghoroub"}, {"@type": "ListItem", "position": 9, "name": "وجهة المكيمن", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#mukaymin"}, {"@type": "ListItem", "position": 10, "name": "مشروع الحافلات السريعة (BRT)", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#brt"}]}</script>
@@ -385,7 +418,7 @@
     <div class="wrap">
       <div class="mp-ih"><h2 id="map-h">المشاريع الكبرى على خريطة المدينة المنورة</h2></div>
       <div class="mp-mw">
-        <div class="mp-mb" dir="ltr"><img src="assets/img/projects/map-madinah.svg" width="1200" height="932" loading="lazy" alt="خريطة الطرق الرئيسية في المدينة المنورة"><span class="mp-lm l" style="left:55.78%;top:61.29%"><i>المسجد النبوي الشريف</i></span><span class="mp-lm b" style="left:87.36%;top:59.44%"><i>محطة قطار الحرمين السريع</i></span><span class="mp-lm b hm" style="left:55.25%;top:87.99%"><i>حديقة الملك فهد المركزية</i></span><span class="mp-lm b hm" style="left:57.95%;top:76.08%"><i>مسجد قباء</i></span><span class="mp-lm a" style="left:89.06%;top:16.15%"><i>مطار الأمير محمد بن عبدالعزيز الدولي</i></span><a class="mp-pin" href="#rua" data-p="rua" style="left:58.57%;top:60.08%"><b>01</b><span>رؤى المدينة</span></a><a class="mp-pin" href="#kec" data-p="kec" style="left:84.98%;top:60.70%"><b>02</b><span>مدينة المعرفة</span></a><a class="mp-pin" href="#airport" data-p="airport" style="left:89.06%;top:16.15%"><b>03</b><span>توسعة المطار</span></a><a class="mp-pin" href="#quba" data-p="quba" style="left:57.95%;top:76.08%"><b>04</b><span>توسعة قباء</span></a><a class="mp-pin" href="#dar-alhijrah" data-p="dar-alhijrah" style="left:46.06%;top:78.83%"><b>07</b><span>دار الهجرة</span></a><a class="mp-pin" href="#ghoroub" data-p="ghoroub" style="left:10.88%;top:67.93%"><b>08</b><span>الغروب</span></a><small class="mp-at" dir="rtl">بيانات الخريطة: © المساهمون في OpenStreetMap</small></div>
+        <div class="mp-mb" dir="ltr"><div class="mp-stage"><img src="assets/img/projects/map-madinah.svg?v=2" width="1200" height="932" loading="lazy" alt="خريطة الطرق الرئيسية في المدينة المنورة"><span class="mp-lm b x" data-z="1.7" style="left:59.84%;top:34.28%"><i>جبل أحد</i></span><span class="mp-lm b x" data-z="1.7" style="left:44.22%;top:53.45%"><i>مسجد القبلتين</i></span><span class="mp-lm b x" data-z="1.7" style="left:31.43%;top:89.07%"><i>مسجد الميقات</i></span><span class="mp-lm b x" data-z="1.7" style="left:37.43%;top:53.77%"><i>الجامعة الإسلامية</i></span><span class="mp-lm b x" data-z="1.7" style="left:31.64%;top:64.47%"><i>مدينة الأمير محمد بن عبدالعزيز الرياضية</i></span><span class="mp-lm b x" data-z="2.6" style="left:29.83%;top:52.68%"><i>جامعة طيبة</i></span><span class="mp-lm b x" data-z="2.6" style="left:56.12%;top:44.30%"><i>جبل الرماة</i></span><span class="mp-lm b x" data-z="2.6" style="left:83.10%;top:57.19%"><i>متحف دار المدينة</i></span><span class="mp-lm b x" data-z="2.6" style="left:52.15%;top:64.67%"><i>متحف سكة حديد الحجاز</i></span><span class="mp-lm b x" data-z="2.6" style="left:50.11%;top:47.45%"><i>النور مول</i></span><span class="mp-lm b x" data-z="2.6" style="left:69.44%;top:51.84%"><i>الراشد مول</i></span><span class="mp-lm b x" data-z="2.6" style="left:91.09%;top:55.73%"><i>جامعة الأمير مقرن</i></span><span class="mp-lm b x" data-z="2.6" style="left:51.38%;top:57.03%"><i>جبل سلع</i></span><span class="mp-lm b x" data-z="2.6" style="left:45.25%;top:70.69%"><i>قصور عروة</i></span><span class="mp-lm b x" data-z="4.4" style="left:54.27%;top:62.72%"><i>مسجد الغمامة</i></span><span class="mp-lm b x" data-z="4.4" style="left:55.71%;top:63.76%"><i>متحف وبستان الصافية</i></span><span class="mp-lm b x" data-z="4.4" style="left:53.02%;top:55.37%"><i>مسجد الراية</i></span><span class="mp-lm l" style="left:55.78%;top:61.29%"><i>المسجد النبوي الشريف</i></span><span class="mp-lm b" style="left:87.36%;top:59.44%"><i>محطة قطار الحرمين السريع</i></span><span class="mp-lm b hm" style="left:55.25%;top:87.99%"><i>حديقة الملك فهد المركزية</i></span><span class="mp-lm b hm" style="left:57.95%;top:76.08%"><i>مسجد قباء</i></span><span class="mp-lm a" style="left:89.06%;top:16.15%"><i>مطار الأمير محمد بن عبدالعزيز الدولي</i></span><a class="mp-pin" href="#rua" data-p="rua" style="left:58.57%;top:60.08%"><b>01</b><span>رؤى المدينة</span></a><a class="mp-pin" href="#kec" data-p="kec" style="left:84.98%;top:60.70%"><b>02</b><span>مدينة المعرفة</span></a><a class="mp-pin" href="#airport" data-p="airport" style="left:89.06%;top:16.15%"><b>03</b><span>توسعة المطار</span></a><a class="mp-pin" href="#quba" data-p="quba" style="left:57.95%;top:76.08%"><b>04</b><span>توسعة قباء</span></a><a class="mp-pin" href="#dar-alhijrah" data-p="dar-alhijrah" style="left:46.06%;top:78.83%"><b>07</b><span>دار الهجرة</span></a><a class="mp-pin" href="#ghoroub" data-p="ghoroub" style="left:10.88%;top:67.93%"><b>08</b><span>الغروب</span></a></div><small class="mp-at" dir="rtl">© المساهمون في OpenStreetMap</small><div class="mp-zm" hidden><button type="button" data-k="in" aria-label="تكبير الخريطة">+</button><button type="button" data-k="out" aria-label="تصغير الخريطة">−</button><button type="button" data-k="all" aria-label="عرض الخريطة كاملة"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div><p class="mp-mh" dir="rtl" hidden>كبّر الخريطة لعرض مزيد من المعالم</p></div>
         <div class="mp-ms"><div class="mp-mc" id="map-card" aria-live="polite"><img src="assets/img/projects/rua-sm.webp" width="900" height="506" loading="lazy" alt="تصوّر معماري رسمي لمشروع رؤى المدينة"><div><h3>مشروع رؤى المدينة</h3><ul><li><b>140 مليــار ريال</b><span>الإضافة المستهدفة إلى الناتج المحلي</span></li><li><b>65 ألف غرفة</b><span>الغرف الفندقية المستهدفة</span></li></ul><a class="btn" href="#rua">استعرض المشروع</a></div></div><ul class="mp-mr"><li><a href="#almaqar-west" data-p="almaqar-west"><b>05</b><span>غرب المقر<small>وجهة متعددة الاستخدامات</small></span></a></li><li><a href="#seven" data-p="seven"><b>06</b><span>سڤن<small>بجوار حديقة الملك فهد المركزية</small></span></a></li><li><a href="#mukaymin" data-p="mukaymin"><b>09</b><span>المكيمن<small>داخل حد الحرم</small></span></a></li><li><a href="#brt" data-p="brt"><b>10</b><span>الحافلات السريعة<small>مساران مخططان</small></span></a></li></ul></div>
       </div>
     </div>
@@ -690,6 +723,71 @@
     links.forEach(function(a,i){if(i===k)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
   }
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+/* Map zoom and pan: own code, no outside service. The map grows as a vector, the markers keep their size. */
+(function(){
+  var box=document.querySelector('.mp-mb'),st=box&&box.querySelector('.mp-stage');
+  if(!st||document.querySelector('meta[name="ed-mtime"]'))return;
+  var MAX=8,z=1,x=0,y=0,raf=0,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var bar=box.querySelector('.mp-zm'),bt={},marks=[].slice.call(st.querySelectorAll('[data-z]'));
+  [].forEach.call(bar.querySelectorAll('button'),function(b){bt[b.dataset.k]=b});
+  bar.hidden=false;box.querySelector('.mp-mh').hidden=false;box.classList.add('on');
+  box.tabIndex=0;box.setAttribute('role','group');box.setAttribute('aria-label','خريطة المشاريع، استخدم + و− للتكبير والتصغير والأسهم للتحريك');
+  function size(){return [box.clientWidth,box.clientWidth*932/1200]}
+  function draw(){
+    var s=size();z=Math.min(MAX,Math.max(1,z));
+    x=Math.min(0,Math.max(s[0]*(1-z),x));y=Math.min(0,Math.max(s[1]*(1-z),y));
+    box.style.height=z>1?s[1]+box.offsetHeight-box.clientHeight+'px':'';
+    st.style.width=z*100+'%';st.style.transform=z>1?'translate('+x+'px,'+y+'px)':'';
+    box.classList.toggle('z',z>1.05);
+    if(z>1.05&&!st.querySelector('.dt')){var d=new Image();d.className='dt';d.alt='';d.src='assets/img/projects/map-madinah-detail.svg';st.insertBefore(d,st.firstChild)}
+    marks.forEach(function(m){m.classList.toggle('show',z>=m.dataset.z*(s[0]<560?1.35:1))});
+    bt.in.disabled=z>=MAX;bt.out.disabled=bt.all.disabled=z<=1;
+  }
+  function at(nz,cx,cy){nz=Math.min(MAX,Math.max(1,nz));x=cx-(cx-x)*nz/z;y=cy-(cy-y)*nz/z;z=nz;draw()}
+  function glide(nz,cx,cy){
+    cancelAnimationFrame(raf);nz=Math.min(MAX,Math.max(1,nz));if(still)return at(nz,cx,cy);
+    var from=z,t0=null;raf=requestAnimationFrame(function f(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/260);
+      at(from*Math.pow(nz/from,1-Math.pow(1-p,3)),cx,cy);if(p<1)raf=requestAnimationFrame(f)});
+  }
+  /* from the full view, zoom into the centre of the city rather than the middle of the picture */
+  function mid(k){var s=size();if(z===1&&k>1)glide(k,s[0]*.62,s[1]*.68);else glide(z*k,s[0]/2,s[1]/2)}
+  bar.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b===bt.in)mid(1.8);else if(b===bt.out)mid(1/1.8);else glide(1,0,0)});
+  function pt(e){var r=box.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+  box.addEventListener('dblclick',function(e){if(e.target.closest('.mp-zm,.mp-pin'))return;var p=pt(e);glide(z*1.8,p[0],p[1])});
+  /* pinch on a trackpad, or Ctrl/Cmd with the wheel. A plain wheel keeps scrolling the page. */
+  box.addEventListener('wheel',function(e){if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();cancelAnimationFrame(raf);
+    var p=pt(e);at(z*Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.01),p[0],p[1])},{passive:false});
+  var ps={},moved=false,last=null;
+  function ids(){return Object.keys(ps)}
+  box.addEventListener('pointerdown',function(e){if(e.button||e.target.closest('.mp-zm'))return;if(!ids().length)moved=false;ps[e.pointerId]=pt(e);last=null;cancelAnimationFrame(raf)});
+  addEventListener('pointermove',function(e){
+    var o=ps[e.pointerId];if(!o)return;var p=pt(e),k=ids();
+    if(k.length===1){
+      if(z<=1)return;
+      if(!moved&&Math.hypot(p[0]-o[0],p[1]-o[1])<5)return;
+      moved=true;box.classList.add('drag');x+=p[0]-o[0];y+=p[1]-o[1];ps[e.pointerId]=p;draw();
+    }else{
+      ps[e.pointerId]=p;var a=ps[k[0]],b=ps[k[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+      if(last){x+=c[0]-last[1][0];y+=c[1]-last[1][1];at(z*d/last[0],c[0],c[1])}
+      last=[d,c];moved=true;
+    }
+  });
+  function up(e){delete ps[e.pointerId];last=null;if(!ids().length)box.classList.remove('drag')}
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  box.addEventListener('touchmove',function(e){if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+  box.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false}},true); // a drag is not a click
+  box.addEventListener('dragstart',function(e){e.preventDefault()});
+  box.addEventListener('keydown',function(e){
+    var k=e.key,d={ArrowLeft:[60,0],ArrowRight:[-60,0],ArrowUp:[0,60],ArrowDown:[0,-60]}[k];
+    if(k==='+'||k==='=')mid(1.8);else if(k==='-')mid(1/1.8);else if(k==='0')glide(1,0,0);
+    else if(d&&z>1){x+=d[0];y+=d[1];draw()}else return;e.preventDefault();
+  });
+  function centre(el){var s=size(),l=parseFloat(el.style.left)/100,t=parseFloat(el.style.top)/100;x=s[0]/2-l*s[0]*z;y=s[1]/2-t*s[1]*z;draw()}
+  box.addEventListener('focusin',function(e){box.scrollLeft=box.scrollTop=0;var p=e.target.closest('.mp-pin');if(p&&z>1&&p.matches(':focus-visible'))centre(p)});
+  box.addEventListener('scroll',function(){box.scrollLeft=box.scrollTop=0});
+  addEventListener('resize',draw);draw();
 })();
 /* Map: a marker opens the project card, filled from the project's own section */
 (function(){
