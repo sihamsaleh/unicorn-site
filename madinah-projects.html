@@ -48,6 +48,10 @@
 .mp-figs{display:grid;gap:clamp(26px,3vw,40px) clamp(20px,3vw,48px)}
 .mp-figs.c4{grid-template-columns:repeat(4,1fr)}
 .mp-figs.c3{grid-template-columns:repeat(3,1fr)}
+.mp-figs.c2{grid-template-columns:repeat(2,1fr)}
+.mp-figs.k5{grid-template-columns:repeat(6,1fr)}
+.k5>li{grid-column:span 2}
+.k5>li:nth-child(-n+2){grid-column:span 3}
 .mp-figs>li{border-top:2px solid var(--gold);padding-top:18px}
 .mp-figs>li>span{display:block;margin-top:8px;font-size:14.5px;line-height:1.75;color:var(--ink-soft);max-width:25em}
 .mp-figs .wide{grid-column:1/-1}
@@ -57,7 +61,7 @@
 .on-dark .mp-n bdi{font-size:clamp(56px,5.8vw,84px)}
 .on-dark small{color:var(--gold)}
 
-/* 89 thousand rooms, shared between two official project photos */
+/* 107 thousand rooms, shared between two official project photos */
 .mp-big{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 40px}
 .mp-big b,.mp-ph b{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;font-weight:400;line-height:1}
 .mp-big bdi,.mp-ph bdi{font-family:"Report Num",serif;font-variant-numeric:tabular-nums}
@@ -124,8 +128,8 @@
 .mp-inv{padding:clamp(40px,4.4vw,64px) 0;background:#e9ebf5}
 .mp-ih{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(14px,4vw,70px);align-items:start;margin-bottom:clamp(22px,2.4vw,34px)}
 .mp-ih p{font-size:16.5px;line-height:2;color:var(--ink-soft)}
-.mp-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.mp-cards li{background:#fff;border-radius:16px;padding:clamp(22px,2.4vw,34px)}
+.mp-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mp-cards li{background:#fff;border-radius:16px;padding:clamp(22px,2vw,28px)}
 .mp-cards h3{font-size:clamp(20px,1.8vw,24px);line-height:1.5}
 .mp-cards p{margin-top:6px;font-size:15px;line-height:1.9;color:var(--ink-soft)}
 
@@ -137,20 +141,21 @@
 .mp-note{background:#12142c;color:rgba(255,255,255,.66);padding:22px 0}
 .mp-note p{font-size:13px;line-height:1.95;max-width:88em}
 
+@media(max-width:1100px){.mp-cards{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){
 .mp-top,.mp-pr:not(.flip) .mp-top,.mp-eff,.mp-split,.mp-ih{grid-template-columns:1fr}
 .mp-pr:not(.flip) .mp-img{order:0}
 .mp-img{margin-inline:calc(var(--gutter)*-1);border-radius:0}
 .mp-img img{aspect-ratio:4/3}
-.mp-figs.c4,.mp-figs.c3{grid-template-columns:1fr 1fr}
-.mp-cards{grid-template-columns:1fr 1fr}
+.mp-figs.c4,.mp-figs.c3,.mp-figs.k5{grid-template-columns:1fr 1fr}
+.k5>li,.k5>li:nth-child(-n+2){grid-column:auto}
+.k5>li:last-child{grid-column:1/-1}
 .mp-split .c1{grid-template-columns:1fr 1fr}
 }
 @media(max-width:560px){
 .mp-ph{flex-direction:column}
 .mp-ph figure{flex:none!important;height:230px}
 .mp-hero{min-height:86svh}
-.mp-figs.c3.on-dark{grid-template-columns:1fr}
 .mp-figs>li>span{font-size:14px}
 .mp-cards{grid-template-columns:1fr;gap:10px}
 .mp-tx p,.mp-eff p,.mp-ih p,.mp-end p{font-size:15.5px}
@@ -189,7 +194,7 @@
   <section class="mp-kpi" aria-labelledby="kpi-h">
     <div class="wrap">
       <h2 id="kpi-h">ملامـح التحـــول التنمـــوي</h2>
-      <ul class="mp-figs c3 on-dark"><li><b class="mp-n"><bdi dir="ltr" data-count="27">27</bdi> <em>مليــار ريال</em></b><span>الاستثمارات المستهدفة في مدينة المعرفة الاقتصادية بحلول 2030</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="28">28</bdi> <em>مليــار ريال</em></b><span>مساهمة مدينة المعرفة الاقتصادية المتوقعة في الناتج المحلي بحلول 2030</span></li><li><b class="mp-n"><small>نحو</small> <bdi dir="ltr" data-count="12.4">12.4</bdi> <em>مليون م²</em></b><span>المساحة الإجمالية للمشاريع الأربعة</span></li></ul>
+      <ul class="mp-figs k5 on-dark"><li><b class="mp-n"><bdi dir="ltr" data-count="27">27</bdi> <em>مليــار ريال</em></b><span>الاستثمارات المستهدفة في مدينة المعرفة الاقتصادية بحلول 2030</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="1.3">1.3</bdi> <em>مليــار ريال</em></b><span>حجم الاستثمار المعلن في وجهة سڤن الترفيهية</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="18">18</bdi> <em>مليون مسافر</em></b><span>الطاقة الاستيعابية السنوية المستهدفة لمطار المدينة بنهاية 2027</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="14">14</bdi> <em>ألف وحدة سكنية</em></b><span>إجمالي الوحدات المستهدفة في وجهتي الغروب والمكيمن</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="52">52</bdi> <em>كم</em></b><span>إجمالي أطوال مسارات مشروع الحافلات السريعة المخططة</span></li></ul>
       <div class="mp-rooms">
         <div class="mp-big"><b><bdi dir="ltr" data-count="107">107</bdi><em>آلاف غرفــة</em></b><p>الغرف الفندقية المستهدفة في رؤى المدينة ومدينة المعرفة</p></div>
         <div class="mp-ph">
@@ -202,7 +207,7 @@
 
   <div class="mp-list" id="projects">
   <div class="wrap mp-lh"><h2>مشاريــع ترسم مستقبــل المدينة المنـــورة</h2></div>
-  <nav class="mp-nav" aria-label="التنقّل بين المشاريع"><div class="wrap"><a href="#rua">رؤى المدينــة</a><a href="#kec">مدينــة المعرفة الاقتصادية</a><a href="#almaqar-west">وجهــة غرب المقــر</a><a href="#dar-alhijrah">دار الهجــــرة</a></div></nav>
+  <nav class="mp-nav" aria-label="التنقّل بين المشاريع"><div class="wrap"><a href="#rua">رؤى المدينة</a><a href="#kec">مدينة المعرفة</a><a href="#airport">توسعة المطار</a><a href="#quba">توسعة قباء</a><a href="#almaqar-west">غرب المقر</a><a href="#seven">سڤن</a><a href="#dar-alhijrah">دار الهجرة</a><a href="#ghoroub">الغروب</a><a href="#mukaymin">المكيمن</a><a href="#brt">الحافلات السريعة</a></div></nav>
 
   <section class="mp-pr" id="rua" aria-labelledby="rua-h">
     <div class="wrap">
@@ -242,6 +247,44 @@
       <details class="mp-src"><summary>المصادر</summary><ul><li>هيئة المدن والمناطق الاقتصادية الخاصة، صفحة مدينة المعرفة الاقتصادية</li><li>الصورة: شركة مدينة المعرفة الاقتصادية</li></ul></details>
     </div>
   </section>
+  <section class="mp-pr" id="airport" aria-labelledby="airport-h">
+    <div class="wrap">
+      <div class="mp-top">
+        <figure class="mp-img"><img src="assets/img/projects/airport.webp" srcset="assets/img/projects/airport-sm.webp 900w, assets/img/projects/airport.webp 1800w" sizes="(max-width:900px) 100vw, 760px" width="1800" height="1012" loading="lazy" alt="تصوّر معماري رسمي لتوسعة مطار الأمير محمد بن عبدالعزيز الدولي" style="object-position:45% 60%"></figure>
+        <div class="mp-tx">
+          <img class="mp-logo" src="assets/img/projects/logo-tibah.svg" alt="شعار شركة طيبة للمطارات" width="56" height="64" loading="lazy">
+          <h3 id="airport-h">توسعة مطار الأمير محمد بن عبدالعزيز الدولي</h3>
+          <p class="mp-tag">بوابة المدينة المنورة نحو العالم</p>
+          <p>تستهدف المرحلة الثانية من مشروع تطوير وتوسعة مطار الأمير محمد بن عبدالعزيز الدولي رفع الطاقة الاستيعابية للمطار، وتطوير مرافقه وخدماته بما يواكب النمو المتوقع في حركة المسافرين، ويعزّز ارتباط المدينة المنورة بالوجهات المحلية والدولية.</p>
+        </div>
+      </div>
+      <ul class="mp-figs c3"><li><b class="mp-n"><small>أكثر من</small> <bdi dir="ltr" data-count="1.3">1.3</bdi> <em>مليــار ريال</em></b><span>تكلفة المرحلة الثانية</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="18">18</bdi> <em>مليون مسافر سنويًا</em></b><span>الطاقة الاستيعابية المستهدفة</span></li><li><b class="mp-n"><bdi dir="ltr">2027</bdi></b><span>العام المستهدف لاستكمال المرحلة الثانية</span></li></ul>
+      <div class="mp-eff">
+        <div><h4>الأثر الاقتصادي المحتمل</h4><p>قد تسهم زيادة الطاقة الاستيعابية للمطار في تعزيز حركة السياحة والأعمال، ورفع الطلب على مرافق الإيواء وخدمات النقل وتأجير السيارات، إلى جانب تنمية الأنشطة التجارية والخدمات اللوجستية المرتبطة بحركة المسافرين.</p></div>
+        <div><h4>القطاعات المستفيدة</h4><ul class="mp-tags"><li>الطيران</li><li>الضيافة</li><li>النقل</li><li>الخدمات اللوجستية</li><li>التجزئة</li><li>تأجير السيارات</li></ul></div>
+      </div>
+      <details class="mp-src"><summary>المصادر</summary><ul><li>وكالة الأنباء السعودية، مارس 2026: التكلفة والطاقة الاستيعابية</li><li>وكالة الأنباء السعودية – تدشين المرحلة الثانية لتطوير وتوسعة المطار: العام المستهدف</li><li>الصورة: سكوت براونريغ، المصمم المعماري للتوسعة</li></ul></details>
+    </div>
+  </section>
+  <section class="mp-pr flip" id="quba" aria-labelledby="quba-h">
+    <div class="wrap">
+      <div class="mp-top">
+        <figure class="mp-img"><img src="assets/img/projects/quba.webp" srcset="assets/img/projects/quba-sm.webp 900w, assets/img/projects/quba.webp 1800w" sizes="(max-width:900px) 100vw, 760px" width="1800" height="1117" loading="lazy" alt="صورة جوية لمسجد قباء والمنطقة المحيطة به" style="object-position:50% 55%"></figure>
+        <div class="mp-tx">
+          <img class="mp-logo" src="assets/img/projects/logo-mda.svg" alt="شعار هيئة تطوير منطقة المدينة المنورة" width="238" height="46" loading="lazy">
+          <h3 id="quba-h">مشروع الملك سلمان لتوسعة مسجد قباء وتطوير المنطقة المحيطة به</h3>
+          <p class="mp-tag">أكبر توسعة في تاريخ مسجد قباء</p>
+          <p>يستهدف المشروع توسعة مسجد قباء وتطوير المنطقة المحيطة به، ورفع طاقته الاستيعابية، وتحسين مرافقه وتهيئة ساحاته ومسارات الوصول إليه، مع العناية بالمواقع التاريخية المرتبطة بالسيرة النبوية، بما يحفظ الهوية العمرانية للمنطقة ويثري تجربة الزوار.</p>
+        </div>
+      </div>
+      <ul class="mp-figs c3"><li><b class="mp-n"><bdi dir="ltr" data-count="50">50</bdi> <em>ألف م²</em></b><span>المساحة الإجمالية المستهدفة للمسجد</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="66">66</bdi> <em>ألف مصلٍ</em></b><span>الطاقة الاستيعابية المستهدفة</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="10">10</bdi> <em>أضعاف</em></b><span>المساحة المستهدفة مقارنة بمساحة المسجد قبل التوسعة</span></li></ul>
+      <div class="mp-eff">
+        <div><h4>الأثر الاقتصادي المحتمل</h4><p>من المتوقع أن يعزّز تطوير المنطقة المحيطة بمسجد قباء جاذبيتها للاستثمار، ويفتح المجال أمام تطوير الأصول العقارية والأنشطة التجارية ومرافق الضيافة، إلى جانب تنمية الخدمات السياحية المرتبطة بالمواقع التاريخية.</p></div>
+        <div><h4>القطاعات المستفيدة</h4><ul class="mp-tags"><li>التطوير العقاري</li><li>الضيافة</li><li>التجزئة</li><li>الأغذية والمشروبات</li><li>السياحة الثقافية</li><li>النقل</li></ul></div>
+      </div>
+      <details class="mp-src"><summary>المصادر</summary><ul><li>وكالة الأنباء السعودية – إعلان إطلاق مشروع الملك سلمان لتوسعة مسجد قباء وتطوير المنطقة المحيطة به</li><li>وكالة الأنباء السعودية – تطوير منظومة الوصول إلى مسجد قباء</li><li>الصورة: رؤية السعودية 2030، المسجد قبل التوسعة</li></ul></details>
+    </div>
+  </section>
   <section class="mp-pr" id="almaqar-west" aria-labelledby="almaqar-west-h">
     <div class="wrap">
       <div class="mp-top">
@@ -261,7 +304,26 @@
       <details class="mp-src"><summary>المصادر</summary><ul><li>شركة المقر للتطوير والتنمية، تقرير سيتي سكيب 2024، قسم مشروع غرب المقر</li><li>الصورة: التقرير نفسه</li></ul></details>
     </div>
   </section>
-  <section class="mp-pr flip" id="dar-alhijrah" aria-labelledby="dar-alhijrah-h">
+  <section class="mp-pr flip" id="seven" aria-labelledby="seven-h">
+    <div class="wrap">
+      <div class="mp-top">
+        <figure class="mp-img"><img src="assets/img/projects/seven.webp" srcset="assets/img/projects/seven-sm.webp 900w, assets/img/projects/seven.webp 930w" sizes="(max-width:900px) 100vw, 760px" width="930" height="620" loading="lazy" alt="تصوّر رسمي لوجهة سڤن الترفيهية في المدينة المنورة" style="object-position:50% 50%"></figure>
+        <div class="mp-tx">
+          <img class="mp-logo" src="assets/img/projects/logo-seven.svg" alt="شعار شركة مشاريع الترفيه السعودية سڤن" width="136" height="56" loading="lazy">
+          <h3 id="seven-h">وجهة سڤن الترفيهية</h3>
+          <p class="mp-tag">وجهة ترفيهية تعزّز تنوّع التجارب في المدينة المنورة</p>
+          <p>تعمل شركة مشاريع الترفيه السعودية «سڤن» على تطوير وجهة ترفيهية متكاملة في المدينة المنورة، تضم مجموعة متنوعة من التجارب الترفيهية والأنشطة العائلية والمطاعم والمقاهي، بما يسهم في توسيع خيارات الترفيه وتحسين جودة الحياة للسكان وإثراء تجربة الزوار.</p>
+        </div>
+      </div>
+      <ul class="mp-figs c2"><li><b class="mp-n"><bdi dir="ltr" data-count="1.3">1.3</bdi> <em>مليــار ريال</em></b><span>حجم الاستثمار المعلن</span></li><li><b class="mp-n"><bdi dir="ltr">2023</bdi></b><span>عام الإعلان عن بدء الأعمال الإنشائية</span></li></ul>
+      <div class="mp-eff">
+        <div><h4>الأثر الاقتصادي المحتمل</h4><p>قد تسهم الوجهة في زيادة الإنفاق على الأنشطة الترفيهية داخل المدينة المنورة، واستقطاب العلامات التجارية والمشغّلين المتخصصين، وتوفير فرص استثمارية في المطاعم والمقاهي والتجزئة والخدمات المساندة للقطاع الترفيهي.</p></div>
+        <div><h4>القطاعات المستفيدة</h4><ul class="mp-tags"><li>الترفيه</li><li>التجزئة</li><li>الأغذية والمشروبات</li><li>السياحة</li><li>التشغيل وإدارة المرافق</li></ul></div>
+      </div>
+      <details class="mp-src"><summary>المصادر</summary><ul><li>صندوق الاستثمارات العامة – الإعلان عن وجهة سڤن الترفيهية في المدينة المنورة</li><li>الصورة: شركة مشاريع الترفيه السعودية «سڤن»</li></ul></details>
+    </div>
+  </section>
+  <section class="mp-pr" id="dar-alhijrah" aria-labelledby="dar-alhijrah-h">
     <div class="wrap">
       <div class="mp-top">
         <figure class="mp-img"><img src="assets/img/projects/dar-alhijrah.webp" srcset="assets/img/projects/dar-alhijrah-sm.webp 900w, assets/img/projects/dar-alhijrah.webp 1800w" sizes="(max-width:900px) 100vw, 760px" width="1800" height="1012" loading="lazy" alt="تصوّر معماري رسمي لمشروع دار الهجرة" style="object-position:50% 55%"></figure>
@@ -280,12 +342,69 @@
       <details class="mp-src"><summary>المصادر</summary><ul><li>شركة رؤى المدينة القابضة، بيان توقيع عقد المخطط العام لمشروع دار الهجرة، مايو 2025</li><li>شركة رؤى المدينة القابضة، صفحة مشروع دار الهجرة</li><li>الصورة: شركة رؤى المدينة القابضة</li></ul></details>
     </div>
   </section>
+  <section class="mp-pr flip" id="ghoroub" aria-labelledby="ghoroub-h">
+    <div class="wrap">
+      <div class="mp-top">
+        <figure class="mp-img"><img src="assets/img/projects/ghoroub.webp" srcset="assets/img/projects/ghoroub-sm.webp 900w, assets/img/projects/ghoroub.webp 1800w" sizes="(max-width:900px) 100vw, 760px" width="1800" height="942" loading="lazy" alt="تصوّر رسمي لوجهة الغروب في المدينة المنورة" style="object-position:50% 60%"></figure>
+        <div class="mp-tx">
+          <img class="mp-logo" src="assets/img/projects/logo-nhc.svg" alt="شعار الشركة الوطنية للإسكان NHC" width="116" height="58" loading="lazy">
+          <h3 id="ghoroub-h">وجهة الغروب</h3>
+          <p class="mp-tag">توسّع عمراني يستوعب آلاف الأسر</p>
+          <p>تطوّر الشركة الوطنية للإسكان «NHC» وجهة الغروب في المدينة المنورة ضمن مشاريعها الهادفة إلى زيادة المعروض السكني، وتوفير بيئة عمرانية متكاملة تجمع بين الوحدات السكنية والمرافق الخدمية والمساحات المفتوحة، بما يواكب النمو السكاني واحتياجات الأسر المستقبلية.</p>
+        </div>
+      </div>
+      <ul class="mp-figs c2"><li><b class="mp-n"><small>أكثر من</small> <bdi dir="ltr" data-count="3.8">3.8</bdi> <em>مليون م²</em></b><span>مساحة الوجهة</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="8">8</bdi> <em>آلاف وحدة سكنية</em></b><span>إجمالي الوحدات السكنية المستهدفة</span></li></ul>
+      <div class="mp-eff">
+        <div><h4>الأثر الاقتصادي المحتمل</h4><p>مع استقرار آلاف الأسر في الوجهة، يُتوقع أن ينمو الطلب على المراكز التجارية والمدارس والحضانات والمرافق الصحية والمطاعم، بما يهيئ فرصًا لتطوير الأصول التجارية والخدمية التي تلبي احتياجات السكان اليومية.</p></div>
+        <div><h4>القطاعات المستفيدة</h4><ul class="mp-tags"><li>التطوير العقاري</li><li>التعليم</li><li>الرعاية الصحية</li><li>التجزئة</li><li>الأغذية والمشروبات</li><li>الخدمات المجتمعية</li></ul></div>
+      </div>
+      <details class="mp-src"><summary>المصادر</summary><ul><li>الشركة الوطنية للإسكان – وجهة الغروب</li><li>الصورة: الشركة الوطنية للإسكان</li></ul></details>
+    </div>
+  </section>
+  <section class="mp-pr" id="mukaymin" aria-labelledby="mukaymin-h">
+    <div class="wrap">
+      <div class="mp-top">
+        <figure class="mp-img"><img src="assets/img/projects/mukaymin.webp" srcset="assets/img/projects/mukaymin-sm.webp 900w, assets/img/projects/mukaymin.webp 1512w" sizes="(max-width:900px) 100vw, 760px" width="1512" height="858" loading="lazy" alt="تصوّر رسمي لفلل وجهة المكيمن مساءً" style="object-position:50% 60%"></figure>
+        <div class="mp-tx">
+          <img class="mp-logo" src="assets/img/projects/logo-nhc.svg" alt="شعار الشركة الوطنية للإسكان NHC" width="116" height="58" loading="lazy">
+          <h3 id="mukaymin-h">وجهة المكيمن</h3>
+          <p class="mp-tag">مجتمع سكني متكامل داخل حدود الحرم</p>
+          <p>تمتد وجهة المكيمن على مساحة تتجاوز 3.5 مليون متر مربع داخل حدود الحرم بالمدينة المنورة، وتوفّر خيارات سكنية متنوعة تشمل الفلل والتاون هاوس والشقق، إلى جانب المسطحات الخضراء والمرافق المتكاملة والبنية التحتية التي تدعم جودة الحياة في المجتمع السكني.</p>
+        </div>
+      </div>
+      <ul class="mp-figs c3"><li><b class="mp-n"><small>أكثر من</small> <bdi dir="ltr" data-count="3.5">3.5</bdi> <em>مليون م²</em></b><span>مساحة الوجهة</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="6">6</bdi> <em>آلاف وحدة سكنية</em></b><span>إجمالي الوحدات السكنية المستهدفة</span></li><li><b class="mp-n"><small>أكثر من</small> <bdi dir="ltr" data-count="400">400</bdi> <em>ألف م²</em></b><span>مساحة المسطحات الخضراء</span></li></ul>
+      <div class="mp-eff">
+        <div><h4>الأثر الاقتصادي المحتمل</h4><p>يتيح تنوّع المنتجات السكنية واتساع المساحات الخضراء فرصًا لتطوير الأنشطة التجارية والترفيهية القريبة من السكان، ويرفع الطلب المحتمل على خدمات إدارة العقارات وصيانة المرافق وتنسيق الحدائق والخدمات المنزلية.</p></div>
+        <div><h4>القطاعات المستفيدة</h4><ul class="mp-tags"><li>الإسكان</li><li>التطوير العقاري</li><li>إدارة المرافق</li><li>التجزئة</li><li>الترفيه</li><li>الخدمات المنزلية</li></ul></div>
+      </div>
+      <details class="mp-src"><summary>المصادر</summary><ul><li>الشركة الوطنية للإسكان – بدء تسليم وحدات وجهة المكيمن</li><li>الصورة: الشركة الوطنية للإسكان</li></ul></details>
+    </div>
+  </section>
+  <section class="mp-pr flip" id="brt" aria-labelledby="brt-h">
+    <div class="wrap">
+      <div class="mp-top">
+        <figure class="mp-img"><img src="assets/img/projects/brt.webp" srcset="assets/img/projects/brt-sm.webp 900w, assets/img/projects/brt.webp 1312w" sizes="(max-width:900px) 100vw, 760px" width="1312" height="851" loading="lazy" alt="تصوّر رسمي لحافلة ومحطة ضمن مشروع الحافلات السريعة في المدينة المنورة" style="object-position:60% 50%"></figure>
+        <div class="mp-tx">
+          <img class="mp-logo" src="assets/img/projects/logo-mda.svg" alt="شعار هيئة تطوير منطقة المدينة المنورة" width="238" height="46" loading="lazy">
+          <h3 id="brt-h">مشروع الحافلات السريعة (BRT)</h3>
+          <p class="mp-tag">شبكة نقل تربط محاور النمو في المدينة المنورة</p>
+          <p>يستهدف مشروع الحافلات السريعة تطوير منظومة النقل العام في المدينة المنورة من خلال مسارين رئيسيين يربطان عددًا من أهم الوجهات والمرافق، من بينها المسجد النبوي الشريف ومطار الأمير محمد بن عبدالعزيز الدولي ومحطة قطار الحرمين السريع ومدينة المعرفة الاقتصادية ومشروع رؤى المدينة.</p>
+        </div>
+      </div>
+      <ul class="mp-figs c4"><li><b class="mp-n"><bdi dir="ltr" data-count="52">52</bdi> <em>كم</em></b><span>إجمالي أطوال المسارات المخططة</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="33">33</bdi> <em>محطة</em></b><span>عدد محطات الوقوف المخططة</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="36">36</bdi> <em>كم</em></b><span>طول المسار الأول</span></li><li><b class="mp-n"><bdi dir="ltr" data-count="16">16</bdi> <em>كم</em></b><span>طول المسار الثاني</span></li></ul>
+      <div class="mp-eff">
+        <div><h4>الأثر الاقتصادي المحتمل</h4><p>قد يسهم تحسين الربط بين الأحياء والوجهات الرئيسية في تعزيز جاذبية المواقع القريبة من محطات النقل العام، وتوسيع نطاق الوصول إلى الأنشطة التجارية، وتهيئة فرص لتطوير مشاريع متعددة الاستخدامات تستفيد من حركة السكان والزوار.</p></div>
+        <div><h4>القطاعات المستفيدة</h4><ul class="mp-tags"><li>النقل</li><li>التطوير العقاري</li><li>التجزئة</li><li>الضيافة</li><li>الخدمات اللوجستية</li><li>التشغيل والصيانة</li></ul></div>
+      </div>
+      <details class="mp-src"><summary>المصادر</summary><ul><li>وكالة الأنباء السعودية – مشروع الحافلات السريعة في المدينة المنورة</li><li>الصورة: هيئة تطوير منطقة المدينة المنورة</li></ul></details>
+    </div>
+  </section>
   </div>
 
   <section class="mp-inv" aria-labelledby="inv-h">
     <div class="wrap">
       <div class="mp-ih"><h2 id="inv-h">فــرص تتجاوز حـدود المشاريـع</h2><p>يمتد الأثر الاقتصادي للمشاريع الكبرى إلى قطاعات ترتبط باحتياجاتها خلال مراحل التطوير والتشغيل، وإلى الأنشطة التي تستفيد من النمو المتوقع في أعداد السكان والزوار وحركة الأعمال، لتتسع دائرة الفرص أمام المستثمرين والمطوّرين والمشغّلين.</p></div>
-      <ul class="mp-cards"><li><h3>الضيافــة</h3><p>تطوير وتشغيل الفنادق والشقق المخدومة ومرافق الإقامة بمختلف فئاتها</p></li><li><h3>الأغـذية والمشروبات</h3><p>المطاعم والمقاهي والمطابخ المركزية وخدمات الإعاشة والتوريد</p></li><li><h3>النقــل والخدمات اللوجستية</h3><p>خدمات التنقّل والتوصيل والتخزين وإدارة سلاسل الإمداد</p></li><li><h3>التطـــوير العقــاري</h3><p>تطوير الأصول السكنية والتجارية والإدارية والمشاريع متعددة الاستخدامات</p></li><li><h3>التشغيــل وإدارة المرافق</h3><p>خدمات الصيانة والنظافة والتجهيز والتشغيل وإدارة الأصول</p></li><li><h3>الترفيــه وسياحـة الأعمال</h3><p>تطوير الوجهات الترفيهية وتنظيم الفعاليات والمعارض والمؤتمرات</p></li></ul>
+      <ul class="mp-cards"><li><h3>الضيافــة</h3><p>تطوير وتشغيل الفنادق والشقق المخدومة ومرافق الإقامة بمختلف فئاتها</p></li><li><h3>الأغـذية والمشروبات</h3><p>المطاعم والمقاهي والمطابخ المركزية وخدمات الإعاشة والتوريد</p></li><li><h3>النقــل والخدمات اللوجستية</h3><p>خدمات التنقّل والتوصيل والتخزين وإدارة سلاسل الإمداد</p></li><li><h3>التطـــوير العقــاري</h3><p>تطوير الأصول السكنية والتجارية والإدارية والمشاريع متعددة الاستخدامات</p></li><li><h3>التشغيــل وإدارة المرافق</h3><p>خدمات الصيانة والنظافة والتجهيز والتشغيل وإدارة الأصول</p></li><li><h3>الترفيــه وسياحـة الأعمال</h3><p>تطوير الوجهات الترفيهية وتنظيم الفعاليات والمعارض والمؤتمرات</p></li><li><h3>التعليم والرعاية الصحية</h3><p>تطوير وتشغيل المدارس والحضانات والمراكز الطبية والعيادات التي تلبّي احتياجات المجتمعات السكنية المتنامية</p></li><li><h3>الطيران وخدمات المسافرين</h3><p>خدمات المطارات وتأجير السيارات والنقل السياحي والخدمات المساندة لحركة المسافرين</p></li></ul>
     </div>
   </section>
 
