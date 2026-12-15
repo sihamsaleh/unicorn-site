@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12142c">
 <title>المشاريع الكبرى في المدينة المنورة | مجموعة يونيكورن</title>
 <meta name="description" content="استكشف 10 من أبرز المشاريع الكبرى في المدينة المنورة، وتعرّف على حجم الاستثمارات، ومشاريع الضيافة والإسكان والنقل والترفيه ومستهدفاتها التنموية.">
 <link rel="canonical" href="https://sihamsaleh.github.io/unicorn-site/madinah-projects.html">
@@ -429,9 +430,11 @@
 /* phones only: no project index, the map is enough */
 @media(max-width:560px){.mp-nav{display:none}}
 /* phones only: the hero reaches behind the iPhone toolbar, and the status bar stays navy while the hero is in view */
-@media(max-width:560px){.mp-hero{min-height:calc(100vh + 45px);min-height:calc(100lvh + 45px)}.mp-hero .wrap{padding-bottom:45px;padding-bottom:calc(100lvh - 100svh + 45px)}main.mp{background:var(--paper)}html.mp-dk body{background:#12142c}}
+@media(max-width:560px){main.mp{background:var(--paper)}html.mp-dk body{background:#12142c}}
 /* phones only: every section heading is a large line with a balanced second line */
 @media(max-width:560px){.mp .mp-kpi h2,.mp .mp-map h2#map-h,.mp .mp-lh h2,.mp .mp-end h2{font-size:36px;line-height:1.4}.mp h2 .mp-h2s{display:block;margin-top:2px;font-size:.74em;line-height:1.6}.mp .mp-hero h1 .mp-hs{font-size:.64em;line-height:1.55}}
+/* phones only: like the home page, the hero stays put and the numbers section slides over it */
+@media(max-width:560px){.mp-hero{position:sticky;top:0;z-index:0}html.mp-past .mp-hero{visibility:hidden}.mp-kpi{position:relative;z-index:1;margin-top:-1px;padding-top:68px;border-radius:26px 26px 0 0;box-shadow:0 -1px 0 #12142c,0 -30px 60px -24px rgba(5,6,20,.7)}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html", "name": "المشاريع الكبرى في المدينة المنورة | مجموعة يونيكورن", "description": "استكشف 10 من أبرز المشاريع الكبرى في المدينة المنورة، وتعرّف على حجم الاستثمارات، ومشاريع الضيافة والإسكان والنقل والترفيه ومستهدفاتها التنموية.", "inLanguage": "ar", "isPartOf": {"@id": "https://sihamsaleh.github.io/unicorn-site/#site"}, "about": {"@id": "https://sihamsaleh.github.io/unicorn-site/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://sihamsaleh.github.io/unicorn-site/"}, {"@type": "ListItem", "position": 2, "name": "مشاريع المدينة المنورة", "item": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html"}]}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "@id": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#projects-list", "name": "المشاريع الكبرى في المدينة المنورة", "numberOfItems": 10, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "مشروع رؤى المدينة", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#rua"}, {"@type": "ListItem", "position": 2, "name": "مدينة المعرفة الاقتصادية", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#kec"}, {"@type": "ListItem", "position": 3, "name": "داون تاون المدينة", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#downtown"}, {"@type": "ListItem", "position": 4, "name": "توسعة مطار الأمير محمد بن عبدالعزيز الدولي", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#airport"}, {"@type": "ListItem", "position": 5, "name": "مشروع الملك سلمان لتوسعة مسجد قباء وتطوير المنطقة المحيطة به", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#quba"}, {"@type": "ListItem", "position": 6, "name": "وجهة غرب المقر", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#almaqar-west"}, {"@type": "ListItem", "position": 7, "name": "وجهة سڤن الترفيهية", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#seven"}, {"@type": "ListItem", "position": 8, "name": "مشروع دار الهجرة", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#dar-alhijrah"}, {"@type": "ListItem", "position": 9, "name": "ضاحية الغروب", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#ghoroub"}, {"@type": "ListItem", "position": 10, "name": "وجهة المكيمن", "url": "https://sihamsaleh.github.io/unicorn-site/madinah-projects.html#mukaymin"}]}</script>
@@ -451,10 +454,11 @@
 /* computers: like the home page, the hero fills the screen and stays put; the numbers slide up over it only when the visitor scrolls */
 @media(min-width:561px){
 .mp-hero{position:sticky;top:0;z-index:0;height:100vh;height:100svh;min-height:560px}
-.mp-hero img{transform:scale(calc(1 + var(--hp,0)*.06));filter:brightness(calc(1 - var(--hp,0)*.45));transform-origin:50% 40%}
 .mp-kpi{position:relative;z-index:1;margin-top:-1px;border-radius:28px 28px 0 0;box-shadow:0 -1px 0 #12142c,0 -30px 60px -24px rgba(5,6,20,.7)}
 }
-@media(min-width:561px) and (prefers-reduced-motion:reduce){.mp-hero img{transform:none;filter:none}}
+/* all screens: the hero dims and pushes back as the numbers cover it */
+.mp-hero img{transform:scale(calc(1 + var(--hp,0)*.06));filter:brightness(calc(1 - var(--hp,0)*.45));transform-origin:50% 40%}
+@media(prefers-reduced-motion:reduce){.mp-hero img{transform:none;filter:none}}
 </style>
 </head>
 <body>
@@ -488,7 +492,7 @@
   <section class="mp-kpi" aria-labelledby="kpi-h">
     <div class="wrap">
       <h2 id="kpi-h">التحوّل التنمـــوي <span class="mp-h2s">بالأرقـام</span></h2>
-      <ul class="mp-figs k5 on-dark"><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="15" cy="12" rx="9" ry="3.5"/><path d="M6 12v6c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-6M6 18v6c0 1.9 4 3.5 9 3.5 1.2 0 2.4-.1 3.4-.3M6 24v6c0 1.9 4 3.5 9 3.5 1.2 0 2.4-.1 3.4-.3"/><circle class="g" cx="27" cy="27" r="8"/><path class="g" d="M27 23v8M24.5 25.2h3.8a1.8 1.8 0 010 3.6h-2.6a1.8 1.8 0 000 3.6"/></svg><b class="mp-n"><em class="mp-ab">نحو</em> <bdi dir="ltr" data-count="200">200</bdi> <em>مليــار ريال</em></b><span>القيمــة الإجمـــالية لـ280 مشروعًا تنمويًا جاريًا في منطقة المدينة المنورة</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="13" r="5"/><path d="M5 33c1-8 5-11 9-11s8 3 9 11"/><circle class="g" cx="28" cy="15" r="4"/><path class="g" d="M25 23c6-1 9 3 10 9"/></svg><b class="mp-n"><bdi class="mp-pl" dir="ltr">‎<bdi data-count="288">288</bdi><i>+‎</i></bdi> <em>ألف وظيفة</em></b><span>إجمـــالي فرص العمل المستهدفة</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 34h30M9 34V16l11-9 11 9v18"/><path class="g" d="M17 34V24h6v10"/></svg><b class="mp-n"><bdi dir="ltr" data-count="59">59</bdi> <em>ألف وحدة سكنية</em></b><span>إجمـــالي الوحدات السكنية المستهدفة</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 27l28-9-3-5-9 3-10-9-4 1 6 11-7 2-3-3-2 1z"/><path class="g" d="M5 34h30"/></svg><b class="mp-n"><bdi dir="ltr" data-count="18">18</bdi> <em>مليون مسافر</em></b><span>الطاقــة الاستيعابية السنوية المستهدفة للمطار بحلول 2027</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 9l10 4 10-4 6 3v22l-6-3-10 4-10-4z"/><path class="g" d="M17 13v22M27 9v22"/></svg><b class="mp-n"><bdi class="mp-pl" dir="ltr">‎<bdi data-count="20.9">20.9</bdi><i>+‎</i></bdi> <em>مليون م²</em></b><span>إجمـــالي مساحات المشاريع</span></li></ul>
+      <ul class="mp-figs k5 on-dark"><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="15" cy="12" rx="9" ry="3.5"></ellipse><path d="M6 12v6c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-6M6 18v6c0 1.9 4 3.5 9 3.5 1.2 0 2.4-.1 3.4-.3M6 24v6c0 1.9 4 3.5 9 3.5 1.2 0 2.4-.1 3.4-.3"></path><circle class="g" cx="27" cy="27" r="8"></circle><path class="g" d="M27 23v8M24.5 25.2h3.8a1.8 1.8 0 010 3.6h-2.6a1.8 1.8 0 000 3.6"></path></svg><b class="mp-n"><em class="mp-ab">نحو</em> <bdi dir="ltr" data-count="200">200</bdi> <em>مليــار ريال</em></b><span>القيمــة الإجمـــالية لـ280 مشروعًا تنمويًا جاريًا في منطقة المدينة المنورة</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="13" r="5"></circle><path d="M5 33c1-8 5-11 9-11s8 3 9 11"></path><circle class="g" cx="28" cy="15" r="4"></circle><path class="g" d="M25 23c6-1 9 3 10 9"></path></svg><b class="mp-n"><bdi class="mp-pl" dir="ltr">‎<bdi data-count="288">288</bdi><i>+‎</i></bdi> <em>ألـف وظيفة</em></b><span>إجمـــالي فرص العمل المستهدفة</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 34h30M9 34V16l11-9 11 9v18"></path><path class="g" d="M17 34V24h6v10"></path></svg><b class="mp-n"><bdi dir="ltr" data-count="59">59</bdi> <em>ألـف وحدة سكنية</em></b><span>إجمـــالي الوحدات السكنية المستهدفة</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 27l28-9-3-5-9 3-10-9-4 1 6 11-7 2-3-3-2 1z"></path><path class="g" d="M5 34h30"></path></svg><b class="mp-n"><bdi dir="ltr" data-count="18">18</bdi> <em>مليـــون مسافر</em></b><span>الطاقــة الاستيعابية السنوية المستهدفة للمطار بحلول 2027</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 9l10 4 10-4 6 3v22l-6-3-10 4-10-4z"></path><path class="g" d="M17 13v22M27 9v22"></path></svg><b class="mp-n"><bdi class="mp-pl" dir="ltr">‎<bdi data-count="20.9">20.9</bdi><i>+‎</i></bdi> <em>مليـــون م²</em></b><span>إجمـــالي مساحات المشاريع</span></li></ul>
       <div class="mp-rooms">
         <div class="mp-big"><b><bdi dir="ltr" data-count="107">107</bdi><em>آلاف غرفــة</em></b><p>إجمـــالي الغرف الفندقية المستهـــدفة</p></div>
         <div class="mp-ph">
@@ -753,7 +757,9 @@
 <script>
 (function(){
   var h=document.querySelector('.mp-hero'),r=document.documentElement;if(!h||!window.matchMedia('(max-width:560px)').matches)return;
-  function f(){r.classList.toggle('mp-dk',window.scrollY<h.offsetHeight-120)}
+  function f(){r.classList.toggle('mp-dk',window.scrollY<h.offsetHeight-120);r.classList.toggle('mp-past',window.scrollY>h.offsetHeight+40)}
+  function fit(){h.style.top=Math.min(0,window.innerHeight-h.offsetHeight)+'px'}
+  addEventListener('resize',fit);addEventListener('load',fit);fit();
   addEventListener('scroll',f,{passive:true});f();
 })();
 </script>
@@ -912,7 +918,7 @@
 </script>
 <script>
 /* computers: dim the hero as the numbers cover it, then hide it once fully covered */
-(function(){var h=document.querySelector('.mp-hero');if(!h||!matchMedia('(min-width:561px)').matches||document.querySelector('meta[name="ed-mtime"]'))return;
+(function(){var h=document.querySelector('.mp-hero');if(!h||document.querySelector('meta[name="ed-mtime"]'))return;
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function u(){var y=window.scrollY;if(!still)h.style.setProperty('--hp',Math.max(0,Math.min(1,y/window.innerHeight)).toFixed(3));h.style.visibility=y>h.offsetHeight+2?'hidden':''}
 addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
