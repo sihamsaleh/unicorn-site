@@ -430,7 +430,7 @@
 /* phones only: no project index, the map is enough */
 @media(max-width:560px){.mp-nav{display:none}}
 /* phones only: the hero reaches behind the iPhone toolbar, and the status bar stays navy while the hero is in view */
-@media(max-width:560px){.mp-hero{min-height:calc(100vh + 60px);min-height:calc(100lvh + 60px)}.mp-hero .wrap{padding-bottom:92px;padding-bottom:calc(100lvh - 100svh + 92px)}main.mp{background:var(--paper)}html.mp-dk body{background:#12142c}}
+@media(max-width:560px){.mp-hero{min-height:calc(100vh + 60px);min-height:calc(100lvh + 60px)}.mp-hero .wrap{padding-bottom:92px;padding-bottom:calc(100lvh - 100svh + 92px)}main.mp{background:linear-gradient(#12142c,#12142c) 0 0/100% 220vh no-repeat,var(--paper)}html.mp-dk body{background:#12142c}}
 /* phones only: every section heading is a large line with a balanced second line */
 @media(max-width:560px){.mp .mp-kpi h2,.mp .mp-map h2#map-h,.mp .mp-lh h2,.mp .mp-end h2{font-size:36px;line-height:1.4}.mp h2 .mp-h2s{display:block;margin-top:2px;font-size:.74em;line-height:1.6}.mp .mp-hero h1 .mp-hs{font-size:.64em;line-height:1.55}}
 /* phones only: like the home page, the hero stays put and the numbers section slides over it */
@@ -476,7 +476,7 @@
   </div>
 </header>
 <div class="mnav" id="mnav">
-  <div><h5>MENU</h5><a href="index.html">الرئيسية</a><a href="about.html">من نحن</a><a href="services.html">خدماتنا</a><a href="deal-arrangement.html">ترتيب الصفقات</a><a href="reports.html">الدراسات والتقارير</a><a href="opportunities.html">الفرص الاستثمارية</a><a href="medina.html">عن المدينة المنورة</a><a href="madinah-projects.html" aria-current="page">مشاريع المدينة</a><a href="find-opportunity.html">ابحث عن فرصة استثمارية</a></div>
+  <div><h5>MENU</h5><a href="index.html">الرئيســية</a><a href="about.html">من نحــن</a><a href="services.html">خدمــاتنا</a><a href="deal-arrangement.html">ترتيب الصفقــات</a><a href="reports.html">الدراسات والتقارير</a><a href="opportunities.html">الفرص الاستثمارية</a><a href="medina.html">عن المدينة المنـورة</a><a href="madinah-projects.html" aria-current="page">مشاريــع المدينة المنـورة</a><a href="find-opportunity.html">ابحث عن فرصـة استثمارية</a></div>
   <div><a href="contact.html" class="btn btn-light" style="font-size:15px">تواصل معنا</a></div>
 </div>
 
@@ -929,7 +929,7 @@ addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})()
 /* phones: Safari tints its bottom bar from what touches the bottom edge, so keep a navy strip there while the navy hero and numbers fill the screen */
 (function(){if(!matchMedia('(max-width:560px)').matches)return;var k=document.querySelector('.mp-kpi');if(!k)return;
 var e=document.createElement('div');e.className='mp-edge';e.setAttribute('aria-hidden','true');e.style.cssText='position:fixed;left:0;right:0;bottom:0;height:10px;background:#12142c;z-index:45;pointer-events:none';document.body.appendChild(e);
-function u(){var on=k.getBoundingClientRect().bottom>window.innerHeight-4;e.style.display=on?'block':'none';document.documentElement.style.backgroundColor=on?'#12142c':''}
+function u(){var on=window.scrollY<window.innerHeight*.5;e.style.display=on?'block':'none';document.documentElement.style.backgroundColor=on?'#12142c':''}
 addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 </script>
 </body></html>
