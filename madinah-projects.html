@@ -446,7 +446,16 @@
 .mp .mp-cta .btn:last-child{background:transparent;border:1px solid rgba(255,255,255,.34);color:#fff}
 }
 @media (max-width:360px){.mp .mp-end .wrap{padding-inline:20px}.mp .mp-cta{gap:8px}.mp .mp-cta .btn{padding:0 15px;font-size:13.5px}}</style>
-<style id="k7">@media(min-width:901px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:span 3}.mp-kpi .k5>li:first-child>span{max-width:none}.mp-kpi .k5>li:nth-child(2) .mp-n bdi{font-size:clamp(56px,5.8vw,84px)}.mp-kpi .k5>li:nth-child(2) .mp-n em{font-size:16px}}@media(min-width:561px) and (max-width:900px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:auto}}</style>
+<style id="k7">@media(min-width:901px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:span 3}.mp-kpi .k5>li:first-child>span{max-width:none}.mp-kpi .mp-figs.k5>li:first-child{border-top:0;padding-top:0}.mp-kpi .k5>li:nth-child(2) .mp-n bdi{font-size:clamp(56px,5.8vw,84px)}.mp-kpi .k5>li:nth-child(2) .mp-n em{font-size:16px}}@media(min-width:561px) and (max-width:900px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:auto}}</style>
+<style id="d-curtain">
+/* computers: like the home page, the hero fills the screen and stays put; the numbers slide up over it only when the visitor scrolls */
+@media(min-width:561px){
+.mp-hero{position:sticky;top:0;z-index:0;height:100vh;height:100svh;min-height:560px}
+.mp-hero img{transform:scale(calc(1 + var(--hp,0)*.06));filter:brightness(calc(1 - var(--hp,0)*.45));transform-origin:50% 40%}
+.mp-kpi{position:relative;z-index:1;margin-top:-1px;border-radius:28px 28px 0 0;box-shadow:0 -1px 0 #12142c,0 -30px 60px -24px rgba(5,6,20,.7)}
+}
+@media(min-width:561px) and (prefers-reduced-motion:reduce){.mp-hero img{transform:none;filter:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#top">انتقل إلى المحتوى</a>
@@ -900,5 +909,12 @@
     var r=card.getBoundingClientRect();if(r.bottom>innerHeight||r.top<90)card.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})});
   show('rua');
 })();
+</script>
+<script>
+/* computers: dim the hero as the numbers cover it, then hide it once fully covered */
+(function(){var h=document.querySelector('.mp-hero');if(!h||!matchMedia('(min-width:561px)').matches||document.querySelector('meta[name="ed-mtime"]'))return;
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function u(){var y=window.scrollY;if(!still)h.style.setProperty('--hp',Math.max(0,Math.min(1,y/window.innerHeight)).toFixed(3));h.style.visibility=y>h.offsetHeight+2?'hidden':''}
+addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})();
 </script>
 </body></html>
