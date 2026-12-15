@@ -226,7 +226,7 @@ body{background:#1a1d3a}
 @media(max-width:760px){.ar-body{padding-bottom:28px}.rq-form .ar-q{font-size:28px}}
 </style>
 <style>
-/* Make your opportunity (mk-): an invitation card, with a wheel for the meeting time */
+/* Make your opportunity (mk-): an invitation card, with a month calendar for the meeting time */
 .mk{position:relative;color:#1a1d3a;padding:calc(clamp(112px,9vw,136px) + env(safe-area-inset-top,0px)) 0 clamp(56px,6vw,90px)}
 .mk-card{max-width:580px;margin:0 auto;background:#fbf9f6;padding:14px;border-radius:6px;box-shadow:0 50px 90px -40px rgba(0,0,0,.8)}
 .mk-frame{border:1px solid #c9ab70;border-radius:2px;padding:clamp(30px,4vw,50px) clamp(20px,3.8vw,48px)}
@@ -246,19 +246,32 @@ body{background:#1a1d3a}
 .mk .ar-f ::placeholder{color:rgba(26,29,58,.45)}
 .mk .ar-err{grid-column:1/-1;color:#b3261e;padding-bottom:8px}
 .mk .ar-err:empty{display:none}
-.mk .mk-when{grid-template-columns:1fr;justify-items:center;gap:12px;margin-top:8px}
-.mk-wheels{position:relative;display:grid;grid-template-columns:1.5fr 1fr;transition:grid-template-columns .4s cubic-bezier(.2,.7,.2,1);width:100%;height:150px}
-.mk-wheels::before{content:"";position:absolute;inset:50px 0 auto;height:50px;border-block:1px solid #c9ab70;pointer-events:none}
-.mk-wheel{position:relative;min-width:0;overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;padding-block:50px;outline:none;border-radius:4px;transition:opacity .3s;-webkit-mask:linear-gradient(transparent,#000 40%,#000 60%,transparent);mask:linear-gradient(transparent,#000 40%,#000 60%,transparent)}
-.mk-wheel::-webkit-scrollbar{display:none}
-.mk-wheel>div{height:50px;display:grid;place-items:center;scroll-snap-align:center;font-size:16px;color:#4a4e6d;cursor:pointer;white-space:nowrap;-webkit-user-select:none;user-select:none}
-.mk-wheel>[aria-selected=true]{font-family:var(--display);font-weight:900;font-size:19px;color:#1a1d3a}
-.mk-wheel:focus-visible>[aria-selected=true]{text-decoration:underline #c9ab70 2px;text-underline-offset:8px}
-.mk-wheel[aria-disabled=true]{opacity:0;pointer-events:none}
-.mk-wheels:has([aria-disabled=true]){grid-template-columns:1fr 0fr}
+.mk .mk-when{grid-template-columns:1fr;justify-items:stretch;gap:12px;margin-top:8px}
+.mk .mk-when>.ar-l{text-align:center}
+/* booking: a small month calendar, then the open hours of the chosen day */
+.mk-cal{width:100%;max-width:340px;margin:0 auto;padding:14px 12px 10px;background:#fff;border:1px solid rgba(201,171,112,.55);border-radius:6px}
+.mk-cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.mk-cal-h strong{font-family:var(--display);font-weight:900;font-size:17px;color:#1a1d3a}
+.mk-cal-h button{width:32px;height:32px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:#8a6b34;cursor:pointer;transition:background .2s}
+.mk-cal-h button:hover{background:rgba(201,171,112,.16)}
+.mk-cal-h button:disabled{opacity:.25;cursor:default;background:none}
+.mk-cal-h svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mk-cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.mk-cal-g>span{font-size:11.5px;color:#8a6b34;padding:4px 0 6px}
+.mk-cal-g button{aspect-ratio:1;max-height:40px;width:100%;margin:auto;display:grid;place-items:center;border:0;border-radius:50%;background:none;font:inherit;font-size:14px;color:#1a1d3a;cursor:pointer;transition:background .2s,color .2s}
+.mk-cal-g button:not(:disabled):hover{background:rgba(201,171,112,.18)}
+.mk-cal-g button:disabled{color:rgba(26,29,58,.25);cursor:default}
+.mk-cal-g button.is-today{box-shadow:inset 0 0 0 1px #c9ab70}
+.mk-cal-g button[aria-pressed=true]{background:#1a1d3a;color:#fff;font-weight:700}
+.mk-cal-g button:focus-visible,.mk-slots button:focus-visible,.mk-cal-h button:focus-visible{outline:2px solid #c9ab70;outline-offset:1px}
+.mk-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;max-width:340px;margin:0 auto}
+.mk-slots button{padding:9px 0;border:1px solid rgba(201,171,112,.7);border-radius:999px;background:#fff;font:inherit;font-size:14px;color:#1a1d3a;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mk-slots button:not(:disabled):hover{border-color:#8a6b34}
+.mk-slots button:disabled{color:rgba(26,29,58,.3);border-color:rgba(201,171,112,.3);cursor:default}
+.mk-slots button[aria-pressed=true]{background:#1a1d3a;border-color:#1a1d3a;color:#fff}
+.mk-pick{margin:0;text-align:center;font-size:13px;color:#4a4e6d;min-height:1.7em}
+.mk-pick b{color:#1a1d3a}
 .mk .ar-f input:-webkit-autofill{-webkit-text-fill-color:#1a1d3a;-webkit-box-shadow:0 0 0 40px #fbf9f6 inset;caret-color:#1a1d3a}
-/* with a mouse, scrolling the page over the wheel must not pick a date: it turns only once clicked */
-@media(hover:hover) and (pointer:fine){.mk-wheel:not(:focus){overflow:hidden}}
 .mk .ar-send{justify-items:center;margin-top:6px}
 .mk .ar-go{background:#1a1d3a;color:#fff}
 .mk .ar-go:hover{background:#2156b3}
@@ -299,12 +312,14 @@ body{background:#1a1d3a}
       </div>
       <div>
       <form class="ar-form" id="mk-form" novalidate="">
-        <div class="ar-f mk-wide" data-req="idea"><label for="mk-idea">حدّثنا عن فكرتك <em>*</em></label><textarea id="mk-idea" name="idea" rows="2" aria-required="true" placeholder="اكتب لنا نبذة مختصرة عمّا يدور في ذهنك…"></textarea><p class="ar-err" role="alert"></p></div>
+        <div class="ar-f mk-wide" data-req="idea"><label for="mk-idea">حدّثنا عن فكرتك <em>*</em></label><textarea id="mk-idea" name="idea" rows="2" aria-required="true" placeholder="أرغب في الاستثمار في مشروع سياحي بالمدينة المنورة.."></textarea><p class="ar-err" role="alert"></p></div>
         <div class="ar-f" data-req="name"><label for="mk-name">الاسم <em>*</em></label><input id="mk-name" name="name" aria-required="true" autocomplete="name"><p class="ar-err" role="alert"></p></div>
         <div class="ar-f" data-req="email"><label for="mk-email">البريد الإلكتروني <em>*</em></label><input id="mk-email" name="email" type="email" inputmode="email" aria-required="true" autocomplete="email" dir="ltr" placeholder="name@example.com"><p class="ar-err" role="alert"></p></div>
         <div class="ar-f" data-req="phone"><label for="mk-phone">رقم الجوال <i>(اختياري)</i></label><input id="mk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05xxxxxxxx"><p class="ar-err" role="alert"></p></div>
         <div class="ar-f mk-wide mk-when" data-req="when"><span class="ar-l" id="mk-when-l">تحديد موعد التواصل عبر Google Meet</span>
-          <div class="mk-wheels"><div class="mk-wheel" id="mk-days" role="listbox" tabindex="0" aria-label="اليوم"></div><div class="mk-wheel" id="mk-times" role="listbox" tabindex="-1" aria-disabled="true" aria-label="الوقت"></div></div>
+          <div class="mk-cal" role="group" aria-labelledby="mk-when-l"><div class="mk-cal-h"><button type="button" id="mk-prev" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><strong id="mk-month" aria-live="polite"></strong><button type="button" id="mk-next" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button></div><div class="mk-cal-g" id="mk-days"></div></div>
+          <div class="mk-slots" id="mk-times" role="group" aria-label="الساعات المتاحة"></div>
+          <p class="mk-pick" id="mk-pick" aria-live="polite">اختر اليوم ثم الساعة، والموعد اختياري</p>
           <input type="hidden" name="day"><input type="hidden" name="time"><p class="ar-err" role="alert"></p></div>
         <div class="ar-send mk-wide"><button type="submit" class="ar-go"><span>شاركنا فكرتك</span><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></i></button></div>
       </form>
@@ -342,36 +357,49 @@ body{background:#1a1d3a}
 <script src="assets/js/site.js?v=20261124202733"></script>
 <script data-ed-park>
 /* No receiving service yet: the idea is handed to the visitor's email app, like the advisory request page.
-   The chosen time is a preference that the team confirms, so no slot is shown as booked. */
+   The chosen time is a preference that the team confirms, so no slot is shown as booked.
+   Open hours: 10 am, 2 pm and 6 pm, every day but Friday. */
 (function(){
   var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-  var TIMES=['10:00 ص','11:00 ص','12:00 م','1:00 م','2:00 م','4:00 م','5:00 م','6:00 م'];
-  var $=function(s){return document.querySelector(s)},f=$('#mk-form'),days=$('#mk-days'),times=$('#mk-times'),NONE='بدون موعد',done=$('#mk-done');
-  var d=new Date(),out=[];d.setHours(12,0,0,0);
-  while(out.length<10){d.setDate(d.getDate()+1);if(d.getDay()<5)out.push(new Date(d))}
-  /* a wheel: scroll, tap or arrow keys; the line in the middle is the choice. It opens on "no appointment" */
-  function wheel(w,list,pick){
-    w.innerHTML=list.map(function(t,i){return '<div role="option" id="'+w.id+'-'+i+'">'+t+'</div>'}).join('');
-    var o=w.children,at=-1;
-    function set(){var i=Math.max(0,Math.min(list.length-1,Math.round(w.scrollTop/50)));if(i===at)return;at=i;
-      [].forEach.call(o,function(x,j){x.setAttribute('aria-selected',j===i)});w.setAttribute('aria-activedescendant',o[i].id);pick(i)}
-    function go(i){w.scrollTo({top:Math.max(0,Math.min(list.length-1,i))*50,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
-    w.addEventListener('scroll',set,{passive:true});
-    w.addEventListener('click',function(e){var i=[].indexOf.call(o,e.target);if(i>-1)go(i)});
-    w.addEventListener('keydown',function(e){var k={ArrowDown:at+1,ArrowUp:at-1,Home:0,End:list.length-1}[e.key];if(k!==undefined){e.preventDefault();go(k)}});
-    set()}
-  var dl=[NONE].concat(out.map(function(x){return DAYS[x.getDay()]+' '+x.getDate()+' '+MONTHS[x.getMonth()]}));
-  wheel(times,TIMES,function(i){f.elements.time.value=TIMES[i]});
-  wheel(days,dl,function(i){f.elements.day.value=i?dl[i]:'';times.setAttribute('aria-disabled',!i);times.tabIndex=i?0:-1});
+  var TIMES=['10:00 ص','2:00 م','6:00 م'],HRS=[10,14,18];
+  var $=function(s){return document.querySelector(s)},f=$('#mk-form'),days=$('#mk-days'),times=$('#mk-times'),pickNote=$('#mk-pick'),done=$('#mk-done');
+  /* a month calendar: every day but Friday is open, past days and hours are closed. Tapping the chosen day again clears it */
+  var now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),view=new Date(today.getFullYear(),today.getMonth(),1),MAXM=2,sel=null,slot=-1;
+  var WK=['سبت','أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة'];
+  function open(x,h){var t=new Date(x);t.setHours(h,0,0,0);return t>new Date()}
+  function dayOpen(x){return x>=today&&x.getDay()!==5&&HRS.some(function(h){return open(x,h)})}
+  function label(x){return DAYS[x.getDay()]+' '+x.getDate()+' '+MONTHS[x.getMonth()]}
+  function sync(){
+    f.elements.day.value=sel?label(sel):'';f.elements.time.value=sel&&slot>-1?TIMES[slot]:'';
+    pickNote.innerHTML=sel?(slot>-1?'موعدك: <b>'+label(sel)+'، '+TIMES[slot]+'</b> بتوقيت السعودية':'اختر الساعة ليوم <b>'+label(sel)+'</b>'):'اختر اليوم ثم الساعة، والموعد اختياري'}
+  function drawSlots(){
+    times.innerHTML=TIMES.map(function(t,i){var ok=sel&&open(sel,HRS[i]);return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===slot)+'"'+(ok?'':' disabled')+'>'+t+'</button>'}).join('')}
+  function draw(){
+    var y=view.getFullYear(),m=view.getMonth(),lead=(new Date(y,m,1).getDay()+1)%7,n=new Date(y,m+1,0).getDate(),h=WK.map(function(w){return '<span aria-hidden="true">'+w+'</span>'}).join('');
+    for(var i=0;i<lead;i++)h+='<i></i>';
+    for(var d=1;d<=n;d++){var x=new Date(y,m,d),ok=dayOpen(x),on=sel&&+sel===+x;
+      h+='<button type="button" data-d="'+d+'" aria-pressed="'+!!on+'" aria-label="'+label(x)+'"'+(+x===+today?' class="is-today"':'')+(ok?'':' disabled')+'>'+d+'</button>'}
+    days.innerHTML=h;$('#mk-month').textContent=MONTHS[m]+' '+y;
+    var k=(y-today.getFullYear())*12+m-today.getMonth();$('#mk-prev').disabled=k<=0;$('#mk-next').disabled=k>=MAXM;
+    drawSlots();sync()}
+  days.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;
+    var x=new Date(view.getFullYear(),view.getMonth(),+b.getAttribute('data-d'));
+    if(sel&&+sel===+x){sel=null;slot=-1}else{sel=x;if(slot>-1&&!open(sel,HRS[slot]))slot=-1}
+    err('when','');draw();var a=days.querySelector('[data-d="'+b.getAttribute('data-d')+'"]');if(a)a.focus({preventScroll:true})});
+  times.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var i=+b.getAttribute('data-i');slot=slot===i?-1:i;err('when','');drawSlots();sync()});
+  $('#mk-prev').addEventListener('click',function(){view.setMonth(view.getMonth()-1);draw()});
+  $('#mk-next').addEventListener('click',function(){view.setMonth(view.getMonth()+1);draw()});
+  draw();if(!days.querySelector('button:not(:disabled)')){view.setMonth(view.getMonth()+1);draw()}
   function val(n){var c=f.elements[n];return c?String(c.value||'').trim():''}
-  function err(k,m){var b=f.querySelector('[data-req='+k+']'),i=b.querySelector('input:not([type=radio]),textarea');b.querySelector('.ar-err').textContent=m;if(i){if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}return m?b:null}
+  function err(k,m){var b=f.querySelector('[data-req='+k+']'),i=b.querySelector('input:not([type=radio]):not([type=hidden]),textarea');b.querySelector('.ar-err').textContent=m;if(i){if(m)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}return m?b:null}
   function check(){
     var p=val('phone').replace(/[\s\-()]/g,'').replace(/[٠-٩]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'.indexOf(c)}),m=val('email');
     var bad=[err('idea',val('idea')?'':'اكتب فكرتك ولو بكلمتين'),err('name',val('name')?'':'اكتب اسمك'),
       err('email',!m?'اكتب بريدك الإلكتروني':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'اكتب بريدًا إلكترونيًا صحيحًا'),
-      err('phone',!p||/^\+?\d{9,15}$/.test(p)?'':'اكتب رقم جوال صحيحًا')].filter(Boolean)[0];
-    if(bad){bad.querySelector('textarea,input').focus({preventScroll:true});bad.scrollIntoView({behavior:'smooth',block:'center'})}
+      err('phone',!p||/^\+?\d{9,15}$/.test(p)?'':'اكتب رقم جوال صحيحًا'),
+      err('when',sel&&slot<0?'اختر الساعة المناسبة أو ألغِ اختيار اليوم':'')].filter(Boolean)[0];
+    if(bad){(bad.querySelector('textarea,input:not([type=hidden])')||bad.querySelector('button:not(:disabled)')).focus({preventScroll:true});bad.scrollIntoView({behavior:'smooth',block:'center'})}
     return !bad}
   function clear(e){var b=e.target.closest('[data-req]');if(b)err(b.getAttribute('data-req'),'')}
   f.addEventListener('input',clear);
