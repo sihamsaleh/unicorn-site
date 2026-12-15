@@ -430,7 +430,7 @@
 /* phones only: no project index, the map is enough */
 @media(max-width:560px){.mp-nav{display:none}}
 /* phones only: the hero reaches behind the iPhone toolbar, and the status bar stays navy while the hero is in view */
-@media(max-width:560px){main.mp{background:var(--paper)}html.mp-dk body{background:#12142c}}
+@media(max-width:560px){.mp-hero{min-height:calc(100vh + 60px);min-height:calc(100lvh + 60px)}.mp-hero .wrap{padding-bottom:92px;padding-bottom:calc(100lvh - 100svh + 92px)}main.mp{background:var(--paper)}html.mp-dk body{background:#12142c}}
 /* phones only: every section heading is a large line with a balanced second line */
 @media(max-width:560px){.mp .mp-kpi h2,.mp .mp-map h2#map-h,.mp .mp-lh h2,.mp .mp-end h2{font-size:36px;line-height:1.4}.mp h2 .mp-h2s{display:block;margin-top:2px;font-size:.74em;line-height:1.6}.mp .mp-hero h1 .mp-hs{font-size:.64em;line-height:1.55}}
 /* phones only: like the home page, the hero stays put and the numbers section slides over it */
@@ -450,6 +450,7 @@
 }
 @media (max-width:360px){.mp .mp-end .wrap{padding-inline:20px}.mp .mp-cta{gap:8px}.mp .mp-cta .btn{padding:0 15px;font-size:13.5px}}</style>
 <style id="k7">@media(min-width:901px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:span 3}.mp-kpi .k5>li:first-child>span{max-width:none}.mp-kpi .mp-figs.k5>li:first-child{border-top:0;padding-top:0}.mp-kpi .k5>li:nth-child(2) .mp-n bdi{font-size:clamp(56px,5.8vw,84px)}.mp-kpi .k5>li:nth-child(2) .mp-n em{font-size:16px}}@media(min-width:561px) and (max-width:900px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:auto}}</style>
+<style id="m-hsh">@media(max-width:560px){.mp-hero h1{text-shadow:0 0 28px rgba(8,10,30,.95),0 2px 10px rgba(8,10,30,.9),0 1px 2px rgba(8,10,30,.8)}.mp-hero p{text-shadow:0 0 18px rgba(8,10,30,.95),0 1px 4px rgba(8,10,30,.85)}}</style>
 <style id="d-curtain">
 /* computers: like the home page, the hero fills the screen and stays put; the numbers slide up over it only when the visitor scrolls */
 @media(min-width:561px){
