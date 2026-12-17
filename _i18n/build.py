@@ -12,7 +12,8 @@ if os.path.exists(_seo):
     _m=re.search(r'^BASE = "([^"]+)"',open(_seo,encoding='utf-8').read(),re.M)
     if _m: BASE=_m.group(1)
 # code: (label, dir, og_locale, pages translated)
-LANGS={'en':('English','ltr','en_US',['index.html'])}
+_PAGES=['index.html','about.html','services.html','deal-arrangement.html','reports.html','special-reports.html','opportunities.html','medina.html','madinah-projects.html','find-opportunity.html','advisory-request.html','create-your-opportunity.html','book-a-free-consultation.html','contact.html','subscribe.html']
+LANGS={'en':('English','ltr','en_US',_PAGES)}
 AR_LABEL='العربية'
 ar_re=re.compile(r'[\u0600-\u06FF]')
 
@@ -67,7 +68,8 @@ def translate(s,tr):
     keys=sorted(tr,key=len,reverse=True)
     for k in keys:
         v=tr[k]; ve=html.escape(v,quote=True)
-        s=s.replace('>'+k+'<','>'+ve+'<')
+        if '>'+k+'<' in s: s=s.replace('>'+k+'<','>'+ve+'<')
+        if k in s: s=re.sub(r'>(\s*)'+re.escape(k)+r'(\s*)<',lambda m:'>'+m.group(1)+ve+m.group(2)+'<',s)
         s=s.replace('="'+k+'"','="'+ve+'"')
         s=s.replace("'"+k+"'","'"+v.replace("'","\\'")+"'")
     return s
@@ -86,8 +88,8 @@ def build():
         for page in pages:
             s=strip_old(open(os.path.join(ROOT,page),encoding='utf-8').read())
             # page-specific whole-block overrides
-            ov=os.path.join(ROOT,'_i18n',c+'.'+page+'.blocks.json')
-            if os.path.exists(ov):
+            for ov in [os.path.join(ROOT,'_i18n',c+'.'+page+'.blocks.json'),os.path.join(ROOT,'_i18n',c+'._all.blocks.json')]:
+              if os.path.exists(ov):
                 for a,b in json.load(open(ov,encoding='utf-8')): s=s.replace(a,b)
             s=translate(s,tr)
             s=re.sub(r'<html lang="ar" dir="rtl"',lambda m:'<html lang="%s" dir="%s"'%(c,d),s,count=1)

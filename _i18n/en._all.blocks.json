@@ -1,0 +1,18 @@
+[
+[
+"`الخطوة ${AR[n-1]} من ٣`",
+"`Step ${AR[n-1]} of 3`"
+],
+[
+"`الموعد المختار: <b>",
+"`Selected time: <b>"
+],
+[
+"/^(الاسم|اسم المشغّل أو الجهة|الاسم أو اسم الجهة)$/",
+"/^(Name|Operator or organization name|Name or organization name)$/"
+],
+[
+"تشهد المدينة المنورة تحوّلًا تنمـــويًا واسعًا يشمل تطـــوير قطاع الضيافة، وتوسعة مرافق النقل،&nbsp;",
+"Medina is undergoing a broad development transformation, including the growth of its hospitality sector, the expansion of transport facilities,&nbsp;"
+]
+]
