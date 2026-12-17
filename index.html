@@ -286,9 +286,9 @@ html.pC body.at-edge .edge-b[data-c="#827188"]{background:#6d5675!important}
   h.appendChild(x);
   var p=document.createElement('div');p.className='hpick';p.setAttribute('role','group');p.setAttribute('aria-label','تبديل صورة الواجهة');
   p.innerHTML='<button type="button" data-p="A" aria-label="الصورة الأولى">1</button><button type="button" data-p="B" aria-label="الصورة الثانية">2</button><button type="button" data-p="C" aria-label="الواجهة الحالية">3</button>';
-  document.body.appendChild(p);
+  
   var sc=function(){p.classList.toggle('off',scrollY>60)};addEventListener('scroll',sc,{passive:true});sc();
-  new Image().src=src.A;new Image().src=src.B;
+  
   function set(k,replay){
     R.classList.remove('pA','pB','pC');pic.innerHTML=orig;
     if(!mq.matches)return;
@@ -300,7 +300,7 @@ html.pC body.at-edge .edge-b[data-c="#827188"]{background:#6d5675!important}
     if(replay)try{history.replaceState(null,'',location.pathname+'?p='+({A:1,B:2,C:3})[k])}catch(e){}
     cur=k;if(replay)resample();
   }
-  var m=/[?&]p=([123])/.exec(location.search),cur=m?'ABC'[m[1]-1]:'A';
+  var cur='C';
   p.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.p!=cur)set(b.dataset.p,true)});
   var et=document.createElement('div');et.className='edge-t';et.setAttribute('aria-hidden','true');document.body.appendChild(et);
   var hd=document.querySelector('.hdr');
