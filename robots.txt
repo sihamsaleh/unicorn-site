@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sihamsaleh.github.io/unicorn-site/sitemap.xml
+Sitemap: https://unicorn.com.sa/sitemap.xml
