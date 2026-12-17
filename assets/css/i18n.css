@@ -1,0 +1,10 @@
+/* Language menu */
+.lang-sw>button{width:auto!important;height:40px;padding:0 12px!important;border-radius:999px!important;gap:7px;font-family:var(--display);font-weight:900;font-size:14px}
+.lang-sw>button svg{width:17px!important;height:17px!important}
+.lang-sw ul{min-width:170px!important}
+.lang-sw li a[aria-current]{background:var(--paper);color:var(--brand)}
+.m-lang{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.m-lang a{padding:6px 14px!important;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-family:var(--display);font-size:14px!important;line-height:1.6}
+.m-lang a[aria-current]{background:#fff;color:var(--ink)}
+/* Latin pages: Latin text needs no stretched letters and a little more air */
+html[dir=ltr] body{letter-spacing:0}

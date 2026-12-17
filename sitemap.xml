@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://sihamsaleh.github.io/unicorn-site/</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://sihamsaleh.github.io/unicorn-site/about.html</loc><lastmod>2026-11-06</lastmod></url>
   <url><loc>https://sihamsaleh.github.io/unicorn-site/services.html</loc><lastmod>2026-11-06</lastmod></url>
@@ -12,4 +12,7 @@
   <url><loc>https://sihamsaleh.github.io/unicorn-site/advisory-request.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://sihamsaleh.github.io/unicorn-site/create-your-opportunity.html</loc><lastmod>2026-12-13</lastmod></url>
   <url><loc>https://sihamsaleh.github.io/unicorn-site/madinah-projects.html</loc><lastmod>2026-12-13</lastmod></url>
+<!--i18n-->
+  <url><loc>https://sihamsaleh.github.io/unicorn-site/en/</loc><xhtml:link rel="alternate" hreflang="ar" href="https://sihamsaleh.github.io/unicorn-site/"/><xhtml:link rel="alternate" hreflang="en" href="https://sihamsaleh.github.io/unicorn-site/en/"/></url>
+<!--/i18n-->
 </urlset>
