@@ -464,7 +464,7 @@
       var href='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent('['+topic+'] من '+name)+'&body='+encodeURIComponent(body);
       var show=function(viaSheet){var d=$('#cdone'); d.hidden=false;
         var ex=$('#cextra'); if(ex) ex.hidden=topic.indexOf('استشارة')<0;
-        var fb=d.querySelector('.cfall'); if(fb) fb.hidden=!!viaSheet;
+        var fb=d.querySelector(".cfall"); if(fb) fb.style.display=viaSheet?"none":"";
         $('#cmail').setAttribute('href',href);
         if(!viaSheet){try{window.location.href=href}catch(x){}}};
       var rows=[['الاسم',name],['الجوال',phone||'-'],['البريد الإلكتروني',email||'-'],['الموضوع',topic]];
@@ -493,7 +493,7 @@
 /* Form submissions: each request is saved to the Google Sheet and an alert email goes to PR@unicorn.com.sa
    (Google Apps Script web app). Leave FORMS_URL empty to fall back to opening the visitor's email app */
 (function(){
-  var FORMS_URL='';
+  var FORMS_URL='https://script.google.com/macros/s/AKfycbwuUZDkTytz2TzFWN03CqcxGbIEWmWAqH2CA4yKH7LelhVG_-dBChau4jGKibY9IHBT/exec';
   function labelOf(i){
     var l=i.getAttribute('data-label');if(l)return l;
     var f=i.closest('.ar-f,.q-f,.field,[data-label]');if(f&&f.getAttribute('data-label'))return f.getAttribute('data-label');
