@@ -418,10 +418,10 @@ document.querySelectorAll('[data-sum]').forEach(el=>{el.className='q-sum';el.inn
 /* calendar (visual only) */
 const DAYN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
-const SLOTS=['10:00 ص','11:00 ص','12:00 م','1:00 م','2:00 م','4:00 م','5:00 م','6:00 م'];
+const SLOTS=['10:00 ص','2:00 م','6:00 م'];
 const FIRST=(()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+1);return d})();
-const WD=(()=>{const out=[];const d=new Date(FIRST);d.setDate(d.getDate()-d.getDay());while(out.length<15){if(d.getDay()<5)out.push(new Date(d));d.setDate(d.getDate()+1)}return out})();
-const busy=(day,i)=>((day.getDate()*7+i*3)%5)===0;
+const WD=(()=>{const out=[];const d=new Date(FIRST);while(out.length<15){if(d.getDay()!==5)out.push(new Date(d));d.setDate(d.getDate()+1)}return out})();
+const busy=()=>false;
 const sumOf=el=>el.closest('.q-in').querySelector('.q-sum');
 document.querySelectorAll('[data-cal]').forEach(cal=>{
   let wk=0,sel=null,slot=null;
