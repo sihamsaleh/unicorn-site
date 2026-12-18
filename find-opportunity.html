@@ -430,7 +430,12 @@ document.querySelectorAll('[data-method]').forEach(m=>m.addEventListener('change
 function check(scope){let first=null;scope.querySelectorAll('.q-f.req').forEach(f=>{const i=f.querySelector('input');const bad=!i.value.trim();f.classList.toggle('bad',bad);if(bad&&!first)first=i});if(first)first.focus();return !first}
 document.addEventListener('input',e=>{const f=e.target.closest('.q-f.bad');if(f&&e.target.value.trim())f.classList.remove('bad')});
 const toast=document.getElementById('toast');let tt;
-function success(form){toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),5000);form.reset();form.querySelectorAll('[data-cal]').forEach(c=>c.reset());
+function success(form){
+  const rows=window.uniCollect?uniCollect(form):[];const nm=(rows.find(r=>/الاسم/.test(r[0]))||[])[1]||'';
+  const p=window.uniSend&&uniSend('ابحث عن فرصة','ابحث عن فرصة'+(nm?' — '+nm:''),rows);
+  const mail=()=>{const h='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent('ابحث عن فرصة'+(nm?' — '+nm:''))+'&body='+encodeURIComponent(rows.map(r=>r[0]+': '+r[1]).join('\n'));try{window.location.href=h}catch(x){}};
+  if(p)p.catch(mail);else mail();
+  toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),5000);form.reset();form.querySelectorAll('[data-cal]').forEach(c=>c.reset());
   const s=sumOf(form);if(s){const m=s.querySelector('[data-s-m]');m.querySelector('span').textContent='اجتماع مرئي عبر Google Meet';m.querySelector('span').classList.add('on');m.querySelector('svg').innerHTML=ICON.video}
   if(form.goto)form.goto(1)}
 document.querySelectorAll('[data-form]').forEach(form=>{
@@ -456,5 +461,5 @@ if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'start'})});
 </script>
 <script>(function(){var h=document.getElementById('hdr');function f(){document.documentElement.style.setProperty('--hdr-h',h.offsetHeight+'px')}f();addEventListener('resize',f)})()</script>
-<script src="assets/js/site.js?v=20261124202733"></script>
+<script src="assets/js/site.js?v=20261218"></script>
 </body></html>

@@ -354,7 +354,7 @@ body{background:#1a1d3a}
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261124202733"></script>
+<script src="assets/js/site.js?v=20261218"></script>
 <script data-ed-park>
 /* No receiving service yet: the idea is handed to the visitor's email app, like the advisory request page.
    The chosen time is a preference that the team confirms, so no slot is shown as booked.
@@ -408,8 +408,14 @@ body{background:#1a1d3a}
     if(val('phone'))rows.push(['رقم الجوال',val('phone')]);
     if(val('day'))rows.push(['الموعد المفضّل عبر Google Meet',val('day')+'، '+val('time')+' بتوقيت السعودية']);
     var h='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent('اصنع فرصتك — '+val('name'))+'&body='+encodeURIComponent(rows.map(function(r){return r[0]+': '+r[1]}).join('\n'));
-    $('#mk-mail').setAttribute('href',h);f.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({behavior:'smooth',block:'center'});
-    try{window.location.href=h}catch(x){}});
+    var show=function(viaSheet){$('#mk-mail').setAttribute('href',h);
+      if(viaSheet){done.querySelector('p').textContent='شكرًا لك. استلمنا فكرتك، وسيتواصل معك فريق يونيكورن لمناقشة التفاصيل';done.querySelector('.ar-mailnote').hidden=true}
+      f.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({behavior:'smooth',block:'center'});
+      if(!viaSheet){try{window.location.href=h}catch(x){}}};
+    var p=window.uniSend&&uniSend('اصنع فرصتك','اصنع فرصتك — '+val('name'),rows);
+    if(!p){show(false);return}
+    var go=f.querySelector('.ar-go'),lb=go.querySelector('span'),old=lb.textContent;go.disabled=true;lb.textContent='جارٍ الإرسال…';
+    p.then(function(){show(true)},function(){show(false)}).then(function(){go.disabled=false;lb.textContent=old})});
 })();
 </script>
 </body></html>

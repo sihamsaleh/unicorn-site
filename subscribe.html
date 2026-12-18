@@ -88,7 +88,7 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261124202658"></script>
+<script src="assets/js/site.js?v=20261218"></script>
 <script>
 (function(){
   var f=document.getElementById('nlform');if(!f)return;
@@ -100,8 +100,11 @@
     var lang=(f.querySelector('[name=nlang]:checked')||{}).value||'العربية',types=[].map.call(f.querySelectorAll('[name=ntype]:checked'),function(x){return x.value});
     if(!types.length){err.textContent='اختر نوعًا واحدًا على الأقل من التقارير';f.querySelector('[name=ntype]').focus();return}
     var href='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent('اشتراك في النشرة الاستثمارية')+'&body='+encodeURIComponent('الاسم الكامل: '+n+'\nالبريد الإلكتروني: '+m+'\nلغة النشرة: '+lang+'\nالتقارير: '+types.join('، ')+'\n\nأرغب في الاشتراك في النشرة الاستثمارية');
-    var d=document.getElementById('ndone');d.textContent='شكرًا لاشتراكك. ستصلك الإصدارات الجديدة على بريدك الإلكتروني';d.hidden=false;
-    try{window.location.href=href}catch(x){}
+    var show=function(viaSheet){var d=document.getElementById('ndone');d.textContent='شكرًا لاشتراكك. ستصلك الإصدارات الجديدة على بريدك الإلكتروني';d.hidden=false;
+      if(viaSheet)f.reset();else{try{window.location.href=href}catch(x){}}};
+    var p=window.uniSend&&uniSend('الاشتراك في النشرة','اشتراك في النشرة الاستثمارية — '+n,[['الاسم الكامل',n],['البريد الإلكتروني',m],['لغة النشرة',lang],['التقارير',types.join('، ')]]);
+    if(!p){show(false);return}
+    p.then(function(){show(true)},function(){show(false)});
   });
 })();
 </script>

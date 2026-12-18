@@ -462,10 +462,18 @@
       }
       var body='الاسم: '+name+'\nالجوال: '+(phone||'-')+'\nالبريد: '+(email||'-')+'\nالموضوع: '+topic+site+'\n\n'+msg;
       var href='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent('['+topic+'] من '+name)+'&body='+encodeURIComponent(body);
-      var d=$('#cdone'); d.hidden=false;
-      var ex=$('#cextra'); if(ex) ex.hidden=topic.indexOf('استشارة')<0;
-      $('#cmail').setAttribute('href',href);
-      try{window.location.href=href}catch(x){}
+      var show=function(viaSheet){var d=$('#cdone'); d.hidden=false;
+        var ex=$('#cextra'); if(ex) ex.hidden=topic.indexOf('استشارة')<0;
+        var fb=d.querySelector('.cfall'); if(fb) fb.hidden=!!viaSheet;
+        $('#cmail').setAttribute('href',href);
+        if(!viaSheet){try{window.location.href=href}catch(x){}}};
+      var rows=[['الاسم',name],['الجوال',phone||'-'],['البريد الإلكتروني',email||'-'],['الموضوع',topic]];
+      if(site){rows.push(['رابط الموقع',el.fmap.value.trim()],['المساحة (م²)',el.farea.value.trim()])}
+      rows.push(['الرسالة',msg]);
+      var p=window.uniSend&&uniSend('تواصل معنا','['+topic+'] من '+name,rows);
+      if(!p){show(false);return}
+      var btn=form.querySelector('[type=submit]'); if(btn) btn.disabled=true;
+      p.then(function(){show(true);form.reset()},function(){show(false)}).then(function(){if(btn)btn.disabled=false});
     });
   }
 })();
@@ -480,4 +488,37 @@
       var f=(a.bottom-b.top)/(a.height*.35);f=f<0?0:f>1?1:f;cards[i].style.setProperty('--cv',f.toFixed(3))}}
   function req(){if(!raf)raf=requestAnimationFrame(upd)}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);req();
+})();
+
+/* Form submissions: each request is saved to the Google Sheet and an alert email goes to PR@unicorn.com.sa
+   (Google Apps Script web app). Leave FORMS_URL empty to fall back to opening the visitor's email app */
+(function(){
+  var FORMS_URL='';
+  function labelOf(i){
+    var l=i.getAttribute('data-label');if(l)return l;
+    var f=i.closest('.ar-f,.q-f,.field,[data-label]');if(f&&f.getAttribute('data-label'))return f.getAttribute('data-label');
+    if(i.id){var lb=document.querySelector('label[for="'+i.id+'"]');if(lb)return lb.textContent.replace(/\*|\(اختياري\)/g,'').trim()}
+    if(f){var t=f.querySelector('.q-lb,.ar-l,.q-q,legend');if(t)return t.textContent.replace(/\*|\(اختياري\)/g,'').trim()}
+    return i.name||i.id||'حقل';
+  }
+  /* every filled field of a form, in order, as [label, value] */
+  window.uniCollect=function(form){
+    var rows=[],seen={};
+    [].forEach.call(form.querySelectorAll('input,textarea,select'),function(i){
+      if(i.disabled||i.type==='submit'||i.type==='button')return;
+      if(i.type==='radio'||i.type==='checkbox'){
+        if(seen[i.name])return;seen[i.name]=1;
+        var v=[].filter.call(form.querySelectorAll('input[name="'+i.name+'"]'),function(x){return x.checked}).map(function(x){return x.value}).join('، ');
+        if(v)rows.push([labelOf(i),v]);return}
+      var v2=(i.value||'').trim();if(v2)rows.push([labelOf(i),v2]);
+    });
+    [].forEach.call(form.querySelectorAll('[data-cal] .q-cal-sum.on b'),function(b){rows.push(['الموعد المختار',b.textContent.trim()])});
+    return rows;
+  };
+  /* returns a promise when the sheet is connected, or null so the page keeps its email fallback */
+  window.uniSend=function(formName,subject,rows){
+    if(!FORMS_URL)return null;
+    return fetch(FORMS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({form:formName,subject:subject,rows:rows,page:location.pathname})});
+  };
 })();

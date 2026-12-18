@@ -402,7 +402,7 @@ body{background:#1a1d3a}
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261124202733"></script>
+<script src="assets/js/site.js?v=20261218"></script>
 <script data-ed-park>
 /* Request by role: owner / operator / investor. Each form sends only its own visible fields plus the role.
    No receiving service yet: with an empty data-endpoint the request is handed to the visitor's email app. */
@@ -521,6 +521,9 @@ body{background:#1a1d3a}
     var rows=collect(f),subject=f.getAttribute('data-subject')+' — '+f.getAttribute('data-role')+' — '+rows[rows.length-1][1];
     var nameRow=rows.filter(function(r){return /^(الاسم|اسم المشغّل أو الجهة|الاسم أو اسم الجهة)$/.test(r[0])})[0];if(nameRow)subject=f.getAttribute('data-subject')+' — '+nameRow[1];
     var url=ENDPOINT||f.getAttribute('data-endpoint');
+    var sp=!url&&window.uniSend&&uniSend('طلب مشورة',subject,rows);
+    if(sp){var go0=$('.ar-go',f),lb0=$('span',go0),old0=lb0.textContent;fail.hidden=true;go0.disabled=true;lb0.textContent='جارٍ الإرسال…';
+      sp.then(function(){go0.disabled=false;lb0.textContent=old0;finish()},function(){go0.disabled=false;lb0.textContent=old0;f.appendChild(fail);fail.hidden=false});return}
     if(!url){
       var h='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(rows.map(function(r){return r[0]+': '+r[1]}).join('\n'));
       $('#ar-mail').setAttribute('href',h);$('#ar-mailnote').hidden=false;finish();try{window.location.href=h}catch(x){}return;
