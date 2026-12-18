@@ -409,7 +409,7 @@ body{background:#1a1d3a}
     if(val('day'))rows.push(['الموعد المفضّل عبر Google Meet',val('day')+'، '+val('time')+' بتوقيت السعودية']);
     var h='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent('اصنع فرصتك — '+val('name'))+'&body='+encodeURIComponent(rows.map(function(r){return r[0]+': '+r[1]}).join('\n'));
     var show=function(viaSheet){$('#mk-mail').setAttribute('href',h);
-      if(viaSheet){done.querySelector('p').textContent='شكرًا لك. استلمنا فكرتك، وسيتواصل معك فريق يونيكورن لمناقشة التفاصيل';done.querySelector('.ar-mailnote').hidden=true}
+      if(viaSheet){done.querySelector('p').textContent='شكرًا لك. استلمنا فكرتك، وسيتواصل معك فريق مجموعة يونيكورن لمناقشة التفاصيل';done.querySelector('.ar-mailnote').hidden=true}
       f.hidden=true;done.hidden=false;done.focus({preventScroll:true});done.scrollIntoView({behavior:'smooth',block:'center'});
       if(!viaSheet){try{window.location.href=h}catch(x){}}};
     var p=window.uniSend&&uniSend('اصنع فرصتك','اصنع فرصتك — '+val('name'),rows);
