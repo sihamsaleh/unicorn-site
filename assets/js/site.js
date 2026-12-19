@@ -1,3 +1,27 @@
+/* Google Analytics 4: put the Measurement ID (G-XXXXXXXXXX) in GA_ID. Empty = no tracking.
+   Runs only on the live domain, so local previews and branch tests are not counted */
+(function(){
+  var GA_ID='';
+  var LIVE=/(^|\.)unicorn\.com\.sa$/.test(location.hostname);
+  window.uniTrack=function(){};
+  if(!GA_ID||!LIVE)return;
+  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
+  document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());
+  gtag('config',GA_ID,{site_language:document.documentElement.lang||'ar'});
+  window.uniTrack=function(name,params){try{gtag('event',name,params||{})}catch(e){}};
+  /* calls and WhatsApp/email taps (file downloads and outbound links are counted by GA4 itself) */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href')||'',m;
+    if(/^tel:/i.test(h))m='phone';else if(/^mailto:/i.test(h))m='email';
+    else if(/wa\.me|whatsapp\.com/i.test(h))m='whatsapp';
+    if(m)uniTrack('contact_click',{method:m,page_path:location.pathname});
+  },true);
+})();
+
 (function(){
   var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 
@@ -520,6 +544,9 @@
   /* returns a promise when the sheet is connected, or null so the page keeps its email fallback */
   window.uniSend=function(formName,subject,rows){
     if(!FORMS_URL)return null;
+    /* GA4 lead event, named by page so it is the same in every language */
+    window.uniTrack&&uniTrack('generate_lead',{form_name:location.pathname.split('/').pop().replace(/\.html$/,'')||'index',
+      site_language:document.documentElement.lang||'ar'});
     return fetch(FORMS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({form:formName,subject:subject,rows:rows,page:location.pathname})});
   };
