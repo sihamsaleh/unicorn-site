@@ -478,7 +478,9 @@
       var err=$('#cerr'); err.textContent='';
       var el=form.elements, name=el.fname.value.trim(), phone=el.fphone.value.trim(), email=el.femail.value.trim(), msg=el.fmsg.value.trim();
       var topic=(form.querySelector('input[name=topic]:checked')||{}).value||'استفسار عام';
-      if(!name||(!phone&&!email)||!msg){err.textContent='أكمل الاسم ووسيلة تواصل واحدة على الأقل (الجوال أو البريد) ونص الرسالة';return}
+      var ar=document.documentElement.lang==='ar';
+      if(!name||!email||!msg){err.textContent=ar?'أكمل الاسم والبريد الإلكتروني ونص الرسالة':'Please enter your name, email and message';return}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=ar?'تحقّق من البريد الإلكتروني':'Please check your email address';return}
       var site='';
       if(el.fmap&&topic==='عرض موقع استثماري'){
         var map=el.fmap.value.trim(), area=el.farea.value.trim();
