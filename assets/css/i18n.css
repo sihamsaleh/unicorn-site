@@ -107,3 +107,12 @@ html[lang=ru] .phero:has(img[src*="terrace"]) p{max-width:500px}
 /* keep header buttons on one line (long English service name) */
 html:not([lang=ar]) .hdr .btn{white-space:nowrap}
 @media (max-width:760px){html[lang=tr] .phero:has(img[src*="madinah-6"]) h1{font-size:28px;line-height:1.25}}
+
+/* lang-sw desktop: globe icon only; tap opens a compact list (her request 2026-12-19) */
+@media (min-width:1021px){
+  .lang-sw>button{width:40px!important;padding:0!important;justify-content:center}
+  .lang-sw>button>span,.lang-sw .lc{display:none!important}
+  .lang-sw>button svg{width:19px!important;height:19px!important}
+  .lang-sw ul{min-width:0!important;width:max-content;padding:6px!important}
+  .lang-sw li a{font-size:14.5px!important;line-height:1.3!important;padding:9px 16px!important;white-space:nowrap;font-family:var(--body)!important;font-weight:500!important}
+}
