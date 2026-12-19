@@ -1,7 +1,7 @@
 /* Google Analytics 4: put the Measurement ID (G-XXXXXXXXXX) in GA_ID. Empty = no tracking.
    Runs only on the live domain, so local previews and branch tests are not counted */
 (function(){
-  var GA_ID='';
+  var GA_ID='G-HKGG6V68Z3';
   var LIVE=/(^|\.)unicorn\.com\.sa$/.test(location.hostname);
   window.uniTrack=function(){};
   if(!GA_ID||!LIVE)return;
