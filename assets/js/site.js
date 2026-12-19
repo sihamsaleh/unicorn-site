@@ -1,17 +1,25 @@
-/* Google Analytics 4: put the Measurement ID (G-XXXXXXXXXX) in GA_ID. Empty = no tracking.
+/* Google Analytics 4 (GA_ID) and Google Tag Manager (GTM_ID). Empty = off.
+   GA4 stays here in code: do NOT add a GA4 tag inside GTM, or visits are counted twice.
+   GTM is for future platform pixels (Meta, TikTok, Snap, X): each site event is also pushed to
+   dataLayer as {event:'generate_lead'|'contact_click', ...} so GTM triggers can use it.
    Runs only on the live domain, so local previews and branch tests are not counted */
 (function(){
   var GA_ID='G-HKGG6V68Z3';
+  var GTM_ID='';
   var LIVE=/(^|\.)unicorn\.com\.sa$/.test(location.hostname);
   window.uniTrack=function(){};
-  if(!GA_ID||!LIVE)return;
-  var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;
-  document.head.appendChild(s);
+  if(!LIVE||(!GA_ID&&!GTM_ID))return;
   window.dataLayer=window.dataLayer||[];
-  window.gtag=function(){dataLayer.push(arguments)};
-  gtag('js',new Date());
-  gtag('config',GA_ID,{site_language:document.documentElement.lang||'ar'});
-  window.uniTrack=function(name,params){try{gtag('event',name,params||{})}catch(e){}};
+  function load(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)}
+  if(GTM_ID){dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    load('https://www.googletagmanager.com/gtm.js?id='+GTM_ID)}
+  if(GA_ID){load('https://www.googletagmanager.com/gtag/js?id='+GA_ID);
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    gtag('config',GA_ID,{site_language:document.documentElement.lang||'ar'})}
+  window.uniTrack=function(name,params){params=params||{};
+    try{if(GA_ID)gtag('event',name,params)}catch(e){}
+    if(GTM_ID){var o={event:name};for(var k in params)o[k]=params[k];dataLayer.push(o)}};
   /* calls and WhatsApp/email taps (file downloads and outbound links are counted by GA4 itself) */
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
