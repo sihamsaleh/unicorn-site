@@ -356,7 +356,7 @@ body{background:#1a1d3a}
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=20261219"></script>
+<script src="../assets/js/site.js?v=20261219b"></script>
 <script data-ed-park>
 /* No receiving service yet: the idea is handed to the visitor's email app, like the advisory request page.
    The chosen time is a preference that the team confirms, so no slot is shown as booked.
@@ -371,7 +371,8 @@ body{background:#1a1d3a}
   var WK=['Sab','Min','Sen','Sel','Rab','Kam','Jum'];
   function open(x,h){var t=new Date(x);t.setHours(h,0,0,0);return t>new Date()}
   function dayOpen(x){return x>=today&&x.getDay()!==5&&HRS.some(function(h){return open(x,h)})}
-  function label(x){return DAYS[x.getDay()]+' '+x.getDate()+' '+MONTHS[x.getMonth()]}
+  var ZH=document.documentElement.lang==='zh';
+  function label(x){return ZH?MONTHS[x.getMonth()]+x.getDate()+'日 '+DAYS[x.getDay()]:DAYS[x.getDay()]+' '+x.getDate()+' '+MONTHS[x.getMonth()]}
   function sync(){
     f.elements.day.value=sel?label(sel):'';f.elements.time.value=sel&&slot>-1?TIMES[slot]:'';
     pickNote.innerHTML=sel?(slot>-1?'Janji temu Anda: <b>'+label(sel)+', '+TIMES[slot]+'</b> waktu Arab Saudi':'Pilih waktu untuk <b>'+label(sel)+'</b>'):'Pilih hari, lalu waktu. Janji temu bersifat opsional'}
@@ -382,7 +383,7 @@ body{background:#1a1d3a}
     for(var i=0;i<lead;i++)h+='<i></i>';
     for(var d=1;d<=n;d++){var x=new Date(y,m,d),ok=dayOpen(x),on=sel&&+sel===+x;
       h+='<button type="button" data-d="'+d+'" aria-pressed="'+!!on+'" aria-label="'+label(x)+'"'+(+x===+today?' class="is-today"':'')+(ok?'':' disabled')+'>'+d+'</button>'}
-    days.innerHTML=h;$('#mk-month').textContent=MONTHS[m]+' '+y;
+    days.innerHTML=h;$('#mk-month').textContent=ZH?y+'年'+MONTHS[m]:MONTHS[m]+' '+y;
     var k=(y-today.getFullYear())*12+m-today.getMonth();$('#mk-prev').disabled=k<=0;$('#mk-next').disabled=k>=MAXM;
     drawSlots();sync()}
   days.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;

@@ -348,13 +348,13 @@
 <script data-ed-park>
 const OPT={
   role:['Individual','Company','Family office','Investment company'],
-  size:['Under SAR 1 million','SAR 1 to 10 million','SAR 10 to 100 million','Over SAR 100 million'],
+  size:['Under 1 million','1 to 10 million','10 to 100 million','Over 100 million'],
   when:['Within 3 months','3 to 6 months','6 to 12 months','Not decided yet'],
   how:['Joining an existing opportunity','Joining as a partner','Developing a new opportunity','Not decided yet'],
   need:['Feasibility study','Opportunity evaluation','Attracting partners','Investment structuring'],
   ready:['Ready to proceed','I need a study before deciding','Exploring options']
 };
-const LB={role:'Your role',size:'Expected investment size',when:'When do you plan to invest?',how:'How would you like to invest?',need:'What do you need first?',ready:'Your readiness'};
+const LB={role:'Your role',size:'Expected investment size (SAR)',when:'When do you plan to invest?',how:'How would you like to invest?',need:'What do you need first?',ready:'Your readiness'};
 const GRID={size:1,when:1,how:1,need:1};
 const ICON={
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
@@ -371,7 +371,7 @@ const SIT=[
   ['I have capital and am looking for an opportunity','<circle cx="12" cy="12" r="8.5"/><path d="M14.6 9.4c-.4-.9-1.4-1.4-2.6-1.4-1.4 0-2.6.8-2.6 2s1.2 1.6 2.6 2 2.6.8 2.6 2-1.2 2-2.6 2c-1.2 0-2.2-.6-2.6-1.4M12 6.5V8m0 8v1.5"/>'],
   ['I have an opportunity and need it evaluated','<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20M8 10.5h5M10.5 8v5"/>'],
   ['I have a project and need a partner','<circle cx="8" cy="9" r="3"/><circle cx="16.5" cy="9" r="3"/><path d="M2.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M13.5 14.7c.9-.2 2-.3 3-.2 2.4.2 4.2 1.7 5 4.5"/>'],
-  ['Exploring the market','<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>']
+  ['I am exploring the market','<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>']
 ];
 let uid=0;
 function pills(k){const n='g'+(++uid);return `<div class="q-f"><span class="q-lb">${LB[k]}</span><div class="q-pills${GRID[k]?' grid':''}" role="radiogroup">${OPT[k].map(o=>`<label><input type="radio" name="${n}" value="${o}"><span>${o}</span></label>`).join('')}</div></div>`}
@@ -462,5 +462,5 @@ if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'start'})});
 </script>
 <script>(function(){var h=document.getElementById('hdr');function f(){document.documentElement.style.setProperty('--hdr-h',h.offsetHeight+'px')}f();addEventListener('resize',f)})()</script>
-<script src="../assets/js/site.js?v=20261219"></script>
+<script src="../assets/js/site.js?v=20261219b"></script>
 </body></html>

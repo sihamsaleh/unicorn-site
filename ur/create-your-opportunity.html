@@ -328,7 +328,7 @@ body{background:#1a1d3a}
       <div class="ar-done" id="mk-done" role="status" tabindex="-1" hidden="">
         <span class="ar-done-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
         <p>ایک قدم باقی ہے: اپنی ای میل میں “بھیجیں” دبائیں</p>
-        <small class="ar-mailnote">اگر آپ کی ای میل خود بخود نہ کھلے، <a id="mk-mail" href="mailto:PR@unicorn.com.sa">یہاں کلک کریں</a> یا ہمیں PR@unicorn.com.sa پر ای میل کریں</small>
+        <small class="ar-mailnote">اگر ای میل ایپ خود بخود نہ کھلے، <a id="mk-mail" href="mailto:PR@unicorn.com.sa">یہاں کلک کریں</a> یا ہمیں PR@unicorn.com.sa پر ای میل کریں</small>
       </div>
       </div>
       </div></div>
@@ -356,7 +356,7 @@ body{background:#1a1d3a}
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=20261219"></script>
+<script src="../assets/js/site.js?v=20261219b"></script>
 <script data-ed-park>
 /* No receiving service yet: the idea is handed to the visitor's email app, like the advisory request page.
    The chosen time is a preference that the team confirms, so no slot is shown as booked.
@@ -371,10 +371,11 @@ body{background:#1a1d3a}
   var WK=['ہفتہ','اتوار','پیر','منگل','بدھ','جمعرات','جمعہ'];
   function open(x,h){var t=new Date(x);t.setHours(h,0,0,0);return t>new Date()}
   function dayOpen(x){return x>=today&&x.getDay()!==5&&HRS.some(function(h){return open(x,h)})}
-  function label(x){return DAYS[x.getDay()]+' '+x.getDate()+' '+MONTHS[x.getMonth()]}
+  var ZH=document.documentElement.lang==='zh';
+  function label(x){return ZH?MONTHS[x.getMonth()]+x.getDate()+'日 '+DAYS[x.getDay()]:DAYS[x.getDay()]+' '+x.getDate()+' '+MONTHS[x.getMonth()]}
   function sync(){
     f.elements.day.value=sel?label(sel):'';f.elements.time.value=sel&&slot>-1?TIMES[slot]:'';
-    pickNote.innerHTML=sel?(slot>-1?'آپ کی ملاقات: <b>'+label(sel)+'، '+TIMES[slot]+'</b> سعودی وقت':'وقت منتخب کریں برائے <b>'+label(sel)+'</b>'):'پہلے دن منتخب کریں، پھر وقت۔ ملاقات اختیاری ہے'}
+    pickNote.innerHTML=sel?(slot>-1?'آپ کی ملاقات: <b>'+label(sel)+'، '+TIMES[slot]+'</b> سعودی وقت کے مطابق':'اس دن کے لیے وقت منتخب کریں: <b>'+label(sel)+'</b>'):'پہلے دن منتخب کریں، پھر وقت۔ ملاقات اختیاری ہے'}
   function drawSlots(){
     times.innerHTML=TIMES.map(function(t,i){var ok=sel&&open(sel,HRS[i]);return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===slot)+'"'+(ok?'':' disabled')+'>'+t+'</button>'}).join('')}
   function draw(){
@@ -382,7 +383,7 @@ body{background:#1a1d3a}
     for(var i=0;i<lead;i++)h+='<i></i>';
     for(var d=1;d<=n;d++){var x=new Date(y,m,d),ok=dayOpen(x),on=sel&&+sel===+x;
       h+='<button type="button" data-d="'+d+'" aria-pressed="'+!!on+'" aria-label="'+label(x)+'"'+(+x===+today?' class="is-today"':'')+(ok?'':' disabled')+'>'+d+'</button>'}
-    days.innerHTML=h;$('#mk-month').textContent=MONTHS[m]+' '+y;
+    days.innerHTML=h;$('#mk-month').textContent=ZH?y+'年'+MONTHS[m]:MONTHS[m]+' '+y;
     var k=(y-today.getFullYear())*12+m-today.getMonth();$('#mk-prev').disabled=k<=0;$('#mk-next').disabled=k>=MAXM;
     drawSlots();sync()}
   days.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.disabled)return;
@@ -400,7 +401,7 @@ body{background:#1a1d3a}
     var bad=[err('idea',val('idea')?'':'اپنے آئیڈیا کی وضاحت کریں، چاہے چند الفاظ میں ہی'),err('name',val('name')?'':'اپنا نام درج کریں'),
       err('email',!m?'اپنی ای میل درج کریں':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)?'':'درست ای میل ایڈریس درج کریں'),
       err('phone',!p||/^\+?\d{9,15}$/.test(p)?'':'درست موبائل نمبر درج کریں'),
-      err('when',sel&&slot<0?'کوئی موزوں وقت منتخب کریں یا دن کی منتخبی ختم کر دیں':'')].filter(Boolean)[0];
+      err('when',sel&&slot<0?'کوئی موزوں وقت منتخب کریں یا دن کا انتخاب منسوخ کریں':'')].filter(Boolean)[0];
     if(bad){(bad.querySelector('textarea,input:not([type=hidden])')||bad.querySelector('button:not(:disabled)')).focus({preventScroll:true});bad.scrollIntoView({behavior:'smooth',block:'center'})}
     return !bad}
   function clear(e){var b=e.target.closest('[data-req]');if(b)err(b.getAttribute('data-req'),'')}
@@ -408,7 +409,7 @@ body{background:#1a1d3a}
   f.addEventListener('submit',function(e){e.preventDefault();if(!check())return;
     var rows=[['آئیڈیا',val('idea')],['نام',val('name')],['ای میل',val('email')]];
     if(val('phone'))rows.push(['موبائل نمبر',val('phone')]);
-    if(val('day'))rows.push(['گوگل میٹ پر پسندیدہ وقت',val('day')+'، '+val('time')+' سعودی وقت']);
+    if(val('day'))rows.push(['گوگل میٹ پر پسندیدہ وقت',val('day')+'، '+val('time')+' سعودی وقت کے مطابق']);
     var h='mailto:PR@unicorn.com.sa?subject='+encodeURIComponent('اپنا موقع تخلیق کریں —'+val('name'))+'&body='+encodeURIComponent(rows.map(function(r){return r[0]+': '+r[1]}).join('\n'));
     var show=function(viaSheet){$('#mk-mail').setAttribute('href',h);
       if(viaSheet){done.querySelector('p').textContent='شكرًا لك. استلمنا فكرتك، وسيتواصل معك فريق مجموعة يونيكورن لمناقشة التفاصيل';done.querySelector('.ar-mailnote').hidden=true}

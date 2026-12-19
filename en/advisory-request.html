@@ -353,8 +353,8 @@ body{background:#1a1d3a}
           <div class="ar-f ar-full" data-req="chip" data-name="i_sectors" data-label="Sectors"><span class="ar-l">Which sectors would you like to invest in? <em>Required <span class="rq-many">· You can choose more than one sector</span></em></span>
             <div class="rq-dd"><button type="button" class="rq-dd-btn" aria-expanded="false"><span class="rq-dd-t">Choose sectors</span></button><div class="rq-dd-p" hidden=""><div class="ar-seg rq-multi rq-sectors" data-name="i_sectors" data-other="1" data-none="I have not chosen a sector yet"></div></div></div><p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full rq-other" data-req="text" hidden=""><label for="i-other">Specify the sector <em>Required</em></label><input id="i-other" name="i_other" data-label="Other sector"><p class="ar-err" role="alert"></p></div>
-          <div class="ar-f ar-full" data-req="chip" data-name="i_size" data-label="Approximate investment size"><span class="ar-l">What is the approximate investment size? <em>Required</em></span>
-            <div class="ar-seg"><label><input type="radio" name="i_size" value="Under SAR 1 million"><span>Under SAR 1 million</span></label><label><input type="radio" name="i_size" value="SAR 1 to 10 million"><span>SAR 1 to 10 million</span></label><label><input type="radio" name="i_size" value="SAR 10 to 100 million"><span>SAR 10 to 100 million</span></label><label><input type="radio" name="i_size" value="Over SAR 100 million"><span>Over SAR 100 million</span></label><label><input type="radio" name="i_size" value="Not decided yet"><span>Not decided yet</span></label></div>
+          <div class="ar-f ar-full" data-req="chip" data-name="i_size" data-label="Approximate investment size"><span class="ar-l">What is the approximate investment size (SAR)? <em>Required</em></span>
+            <div class="ar-seg"><label><input type="radio" name="i_size" value="Under 1 million"><span>Under 1 million</span></label><label><input type="radio" name="i_size" value="1 to 10 million"><span>1 to 10 million</span></label><label><input type="radio" name="i_size" value="10 to 100 million"><span>10 to 100 million</span></label><label><input type="radio" name="i_size" value="Over 100 million"><span>Over 100 million</span></label><label><input type="radio" name="i_size" value="Not decided yet"><span>Not decided yet</span></label></div>
             <p class="ar-err" role="alert"></p></div>
           <div class="ar-f ar-full" data-req="chip" data-name="i_when" data-label="Investment timing"><span class="ar-l">When do you plan to invest? <em>Required</em></span>
             <div class="ar-seg"><label><input type="radio" name="i_when" value="Within 3 months"><span>Within 3 months</span></label><label><input type="radio" name="i_when" value="In 3 to 6 months"><span>In 3 to 6 months</span></label><label><input type="radio" name="i_when" value="In 6 to 12 months"><span>In 6 to 12 months</span></label><label><input type="radio" name="i_when" value="Exploring available opportunities"><span>Exploring available opportunities</span></label></div>
@@ -403,7 +403,7 @@ body{background:#1a1d3a}
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=20261219"></script>
+<script src="../assets/js/site.js?v=20261219b"></script>
 <script data-ed-park>
 /* Request by role: owner / operator / investor. Each form sends only its own visible fields plus the role.
    No receiving service yet: with an empty data-endpoint the request is handed to the visitor's email app. */

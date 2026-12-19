@@ -495,14 +495,14 @@
     <picture><source media="(max-width:700px)" srcset="../assets/img/aerial-m.webp"><img src="../assets/img/aerial.webp" alt="Panorama of Medina and its skyline at sunset" width="1672" height="1003" fetchpriority="high"></picture>
     <div class="wrap">
       <h1>Major projects <span class="mp-hs">opening new horizons for investment in Medina</span></h1>
-      <p>From the surroundings of the Prophet&#x27;s Holy Mosque to new economic, residential and entertainment destinations,<br>Medina is undergoing a broad development transformation, including the growth of its hospitality sector, the expansion of transport facilities,&nbsp;<br>the creation of integrated urban communities, and the development of historic sites and their facilities.</p>
+      <p>From the area surrounding the Prophet&#x27;s Mosque to new economic, residential and entertainment destinations,<br>Medina is undergoing a wide-ranging transformation, including the growth of its hospitality sector, the expansion of transport facilities,&nbsp;<br>the creation of integrated urban communities, and the development of historic sites and their facilities.</p>
       <a class="btn btn-light" href="#projects">Explore the projects</a>
     </div>
   </section>
 
   <section class="mp-kpi" aria-labelledby="kpi-h">
     <div class="wrap">
-      <h2 id="kpi-h">The development transformation <span class="mp-h2s">in numbers</span></h2>
+      <h2 id="kpi-h">Medina&#x27;s development transformation <span class="mp-h2s">in numbers</span></h2>
       <ul class="mp-figs k5 on-dark"><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="15" cy="12" rx="9" ry="3.5"></ellipse><path d="M6 12v6c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5v-6M6 18v6c0 1.9 4 3.5 9 3.5 1.2 0 2.4-.1 3.4-.3M6 24v6c0 1.9 4 3.5 9 3.5 1.2 0 2.4-.1 3.4-.3"></path><circle class="g" cx="27" cy="27" r="8"></circle><path class="g" d="M27 23v8M24.5 25.2h3.8a1.8 1.8 0 010 3.6h-2.6a1.8 1.8 0 000 3.6"></path></svg><b class="mp-n"><em class="mp-ab">About</em> <bdi dir="ltr" data-count="200">200</bdi> <em>billion riyals</em></b><span>Total value of 280 development projects under way in the Medina Region</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="13" r="5"></circle><path d="M5 33c1-8 5-11 9-11s8 3 9 11"></path><circle class="g" cx="28" cy="15" r="4"></circle><path class="g" d="M25 23c6-1 9 3 10 9"></path></svg><b class="mp-n"><bdi class="mp-pl" dir="ltr">‎<bdi data-count="288">288</bdi><i>+‎</i></bdi> <em>thousand jobs</em></b><span>Total targeted jobs</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 34h30M9 34V16l11-9 11 9v18"></path><path class="g" d="M17 34V24h6v10"></path></svg><b class="mp-n"><bdi dir="ltr" data-count="59">59</bdi> <em>thousand housing units</em></b><span>Total targeted housing units</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 27l28-9-3-5-9 3-10-9-4 1 6 11-7 2-3-3-2 1z"></path><path class="g" d="M5 34h30"></path></svg><b class="mp-n"><bdi dir="ltr" data-count="18">18</bdi> <em>million passengers</em></b><span>Targeted annual airport capacity by 2027</span></li><li><svg class="mp-art" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 9l10 4 10-4 6 3v22l-6-3-10 4-10-4z"></path><path class="g" d="M17 13v22M27 9v22"></path></svg><b class="mp-n"><bdi class="mp-pl" dir="ltr">‎<bdi data-count="20.9">20.9</bdi><i>+‎</i></bdi> <em>million m²</em></b><span>Total project area</span></li></ul>
       <div class="mp-rooms">
         <div class="mp-big"><b><bdi dir="ltr" data-count="107">107</bdi><em>thousand rooms</em></b><p>Total targeted hotel rooms</p></div>
@@ -732,7 +732,7 @@
   <section class="mp-end" aria-labelledby="end-h">
     <div class="wrap">
       <h2 id="end-h">Where does your opportunity lie <span class="mp-h2s">in the future of Medina?</span></h2>
-      <p>At Unicorn Group, we work with asset owners, investors and operators to identify investment opportunities and economic gaps that match their goals, study their feasibility, develop them and attract the right partners</p>
+      <p>At Unicorn Group, we work with asset owners, investors and operators to identify investment opportunities and market gaps that match their goals, study their feasibility, develop them and attract the right partners</p>
       <div class="mp-cta"><a class="btn" href="create-your-opportunity.html">Create your opportunity</a><a class="btn btn-light" href="advisory-request.html">Request advisory services</a></div>
     </div>
   </section>
@@ -825,7 +825,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=20261219"></script>
+<script src="../assets/js/site.js?v=20261219b"></script>
 <script>
 /* Figures: the final values live in the HTML. The count is decoration only and never shows zero. */
 (function(){
@@ -833,16 +833,18 @@
   var els=[].slice.call(document.querySelectorAll('.mp [data-count]')).filter(function(el){
     var v=el.textContent.trim();if(!/^\d+(\.\d+)?$/.test(v))return false;
     el.dataset.count=v;return true}); // count to the written figure
+  var UNF=function(s){s=String(s);return /^(id|tr|ru)$/.test(document.documentElement.lang)?s.replace(/(\d)\.(\d)/g,'$1,$2'):s};
+  els.forEach(function(el){el.textContent=UNF(el.dataset.count)});
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   function run(el){
     var t=el.dataset.count,to=+t,d=(t.split('.')[1]||'').length,ms=900,s=null,done=false;
     if(to<10&&!d)return;
     el.style.display='inline-block';el.style.minWidth=el.getBoundingClientRect().width+'px';
-    function end(){done=true;el.textContent=t;el.style.minWidth=el.style.display=''}
+    function end(){done=true;el.textContent=UNF(t);el.style.minWidth=el.style.display=''}
     setTimeout(end,ms+300); // the written figure always comes back, even if frames stop
     requestAnimationFrame(function f(n){
       if(done)return;if(s===null)s=n;
-      var p=Math.min(1,(n-s)/ms);el.textContent=(to*(.6+.4*(1-Math.pow(1-p,3)))).toFixed(d);
+      var p=Math.min(1,(n-s)/ms);el.textContent=UNF((to*(.6+.4*(1-Math.pow(1-p,3)))).toFixed(d));
       if(p<1)requestAnimationFrame(f);
     });
   }

@@ -348,13 +348,13 @@
 <script data-ed-park>
 const OPT={
   role:['个人','公司','家族办公室','投资公司'],
-  size:['100万沙特里亚尔以下','100万至1000万沙特里亚尔','1000万至1亿沙特里亚尔','1亿沙特里亚尔以上'],
+  size:['100万以下','100万至1000万','1000万至1亿','1亿以上'],
   when:['3个月内','3至6个月','6至12个月','尚未决定'],
   how:['加入现有机会','作为合作伙伴加入','开发新机会','尚未决定'],
   need:['可行性研究','机会评估','吸引合作伙伴','投资架构设计'],
   ready:['已准备就绪，可以推进','决策前我需要先做研究','探索选项']
 };
-const LB={role:'您的身份',size:'预期投资规模',when:'您计划何时投资？',how:'您希望如何投资？',need:'您首先需要什么？',ready:'您的准备程度'};
+const LB={role:'您的身份',size:'预期投资规模（沙特里亚尔）',when:'您计划何时投资？',how:'您希望如何投资？',need:'您首先需要什么？',ready:'您的准备程度'};
 const GRID={size:1,when:1,how:1,need:1};
 const ICON={
   user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
@@ -462,5 +462,5 @@ if(tb)tb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   document.getElementById('stage').scrollIntoView({behavior:'smooth',block:'start'})});
 </script>
 <script>(function(){var h=document.getElementById('hdr');function f(){document.documentElement.style.setProperty('--hdr-h',h.offsetHeight+'px')}f();addEventListener('resize',f)})()</script>
-<script src="../assets/js/site.js?v=20261219"></script>
+<script src="../assets/js/site.js?v=20261219b"></script>
 </body></html>

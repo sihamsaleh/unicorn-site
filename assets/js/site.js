@@ -58,9 +58,11 @@
 
   // Indicators: staggered entrance and numbers counting up
   var kp=$('#kpis');
+  var UNF=function(s){s=String(s);return /^(id|tr|ru)$/.test(document.documentElement.lang)?s.replace(/(\d)\.(\d)/g,'$1,$2'):s};
+  if(kp)$$('b .n',kp).forEach(function(n){n.dataset.raw=n.textContent;n.textContent=UNF(n.textContent)});
   if(kp && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && kp.getBoundingClientRect().top>window.innerHeight*.85){
     var nums=$$('b .n',kp);
-    nums.forEach(function(n){n.dataset.to=n.textContent;n.textContent=(0).toFixed((n.textContent.split('.')[1]||'').length)});
+    nums.forEach(function(n){n.dataset.to=n.dataset.raw||n.textContent;n.textContent=UNF((0).toFixed((n.dataset.to.split('.')[1]||'').length))});
     // keep each counting number at a fixed width (widest digit x digit count) so the row never wobbles
     var fixW=function(){nums.forEach(function(n){
       var to=n.dataset.to,t=document.createElement('span'),mx=0;t.style.cssText='position:absolute;visibility:hidden;white-space:pre';n.parentElement.appendChild(t);
@@ -77,7 +79,7 @@
         var to=parseFloat(n.dataset.to),dec=(n.dataset.to.split('.')[1]||'').length,dur=3200,t0=null;
         setTimeout(function(){requestAnimationFrame(function step(t){
           if(!t0)t0=t; var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
-          n.textContent=(to*e).toFixed(dec); if(p<1)requestAnimationFrame(step); else n.textContent=n.dataset.to;
+          n.textContent=UNF((to*e).toFixed(dec)); if(p<1)requestAnimationFrame(step); else n.textContent=UNF(n.dataset.to);
         })},1000+idx*240);
       });
     },{threshold:.25});

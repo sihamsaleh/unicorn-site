@@ -106,3 +106,4 @@ html[lang=ru] .phero:has(img[src*="terrace"]) p{max-width:500px}
 
 /* keep header buttons on one line (long English service name) */
 html:not([lang=ar]) .hdr .btn{white-space:nowrap}
+@media (max-width:760px){html[lang=tr] .phero:has(img[src*="madinah-6"]) h1{font-size:28px;line-height:1.25}}

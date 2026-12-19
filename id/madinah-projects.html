@@ -825,7 +825,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=20261219"></script>
+<script src="../assets/js/site.js?v=20261219b"></script>
 <script>
 /* Figures: the final values live in the HTML. The count is decoration only and never shows zero. */
 (function(){
@@ -833,16 +833,18 @@
   var els=[].slice.call(document.querySelectorAll('.mp [data-count]')).filter(function(el){
     var v=el.textContent.trim();if(!/^\d+(\.\d+)?$/.test(v))return false;
     el.dataset.count=v;return true}); // count to the written figure
+  var UNF=function(s){s=String(s);return /^(id|tr|ru)$/.test(document.documentElement.lang)?s.replace(/(\d)\.(\d)/g,'$1,$2'):s};
+  els.forEach(function(el){el.textContent=UNF(el.dataset.count)});
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   function run(el){
     var t=el.dataset.count,to=+t,d=(t.split('.')[1]||'').length,ms=900,s=null,done=false;
     if(to<10&&!d)return;
     el.style.display='inline-block';el.style.minWidth=el.getBoundingClientRect().width+'px';
-    function end(){done=true;el.textContent=t;el.style.minWidth=el.style.display=''}
+    function end(){done=true;el.textContent=UNF(t);el.style.minWidth=el.style.display=''}
     setTimeout(end,ms+300); // the written figure always comes back, even if frames stop
     requestAnimationFrame(function f(n){
       if(done)return;if(s===null)s=n;
-      var p=Math.min(1,(n-s)/ms);el.textContent=(to*(.6+.4*(1-Math.pow(1-p,3)))).toFixed(d);
+      var p=Math.min(1,(n-s)/ms);el.textContent=UNF((to*(.6+.4*(1-Math.pow(1-p,3)))).toFixed(d));
       if(p<1)requestAnimationFrame(f);
     });
   }
