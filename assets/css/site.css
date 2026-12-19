@@ -2444,3 +2444,12 @@ main[tabindex="-1"]:focus{outline:none}
 .rp-ord:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .rp-ord svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:760px){.rp-lockbox{grid-template-columns:auto 1fr}.rp-ord{grid-column:1/-1;justify-content:center}}
+
+/* Privacy policy page: one readable column */
+.pv-body{padding:8px 0 clamp(56px,8vw,110px)}
+.pv-wrap>*{max-width:820px}
+.pv-body h2{font-family:var(--display);font-size:clamp(19px,2vw,24px);margin:34px 0 10px;color:var(--ink)}
+.pv-body p,.pv-body li{font-size:15px;line-height:2;color:#3a3d55}
+.pv-body ul{margin:0;padding-inline-start:20px}
+.pv-body a{color:inherit;text-decoration:underline}
+.pv-date{margin-top:30px;font-size:13px!important;opacity:.7}
