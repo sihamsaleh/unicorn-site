@@ -561,3 +561,23 @@
       body:JSON.stringify({form:formName,subject:subject,rows:rows,page:location.pathname})});
   };
 })();
+
+/* Privacy line at the bottom of the footer (cookies), in the page language */
+(function(){
+  var T={ar:'تستخدم مجموعة يونيكورن ملفات تعريف الارتباط لفهم استخدام الموقع وتطوير خدماتها',
+    en:'Unicorn Group uses cookies to understand how the site is used and to improve its services',
+    ms:'Unicorn Group menggunakan kuki untuk memahami penggunaan laman web ini dan menambah baik perkhidmatannya',
+    id:'Unicorn Group menggunakan cookie untuk memahami penggunaan situs ini dan meningkatkan layanannya',
+    tr:'Unicorn Group, sitenin nasıl kullanıldığını anlamak ve hizmetlerini geliştirmek için çerezler kullanır',
+    ru:'Unicorn Group использует файлы cookie, чтобы понимать, как используется сайт, и развивать свои услуги',
+    ur:'یونیکورن گروپ ویب سائٹ کے استعمال کو سمجھنے اور اپنی خدمات بہتر بنانے کے لیے کوکیز استعمال کرتا ہے',
+    zh:'Unicorn Group 使用 Cookie 了解网站的使用情况并改进其服务'};
+  function add(){
+    var f=document.querySelector('footer.bwf');if(!f||f.querySelector('.uni-cookie'))return;
+    var l=(document.documentElement.lang||'ar').slice(0,2);
+    /* desktop footer and the phone footer (.mft) each get their own copy; CSS shows one */
+    [f,f.querySelector('.mft')].forEach(function(box){if(!box)return;
+      var p=document.createElement('p');p.className='uni-cookie';p.textContent=T[l]||T.ar;box.appendChild(p)});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+})();

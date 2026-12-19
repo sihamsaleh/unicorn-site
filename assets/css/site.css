@@ -2444,3 +2444,7 @@ main[tabindex="-1"]:focus{outline:none}
 .rp-ord:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .rp-ord svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:760px){.rp-lockbox{grid-template-columns:auto 1fr}.rp-ord{grid-column:1/-1;justify-content:center}}
+
+/* footer privacy line (cookies): small and quiet, under everything else */
+.uni-cookie{position:relative;z-index:3;margin:0;padding:14px 20px 22px;text-align:center;font-size:11px;line-height:1.7;color:rgba(255,255,255,.5)}
+.mft .uni-cookie{padding:6px 24px 20px;font-family:inherit;font-size:10.5px;color:rgba(255,255,255,.55)}
