@@ -561,3 +561,15 @@
       body:JSON.stringify({form:formName,subject:subject,rows:rows,page:location.pathname})});
   };
 })();
+
+/* Privacy policy link: a small quiet line at the end of the menu (☰), so the footer design is untouched */
+(function(){
+  var L={ar:'سياسة الخصوصية',en:'Privacy Policy',ms:'Dasar Privasi',id:'Kebijakan Privasi',tr:'Gizlilik Politikası',
+    ru:'Политика конфиденциальности',ur:'رازداری کی پالیسی',zh:'隐私政策'};
+  function add(){
+    var l=(document.documentElement.lang||'ar').slice(0,2),t=L[l]||L.ar,href='/privacy.html';
+    var m=document.querySelector('#mnav > div');
+    if(m&&!m.querySelector('a[href="'+href+'"]')){var b=document.createElement('a');b.href=href;b.className='mnav-pv';b.textContent=t;m.appendChild(b)}
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+})();

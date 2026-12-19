@@ -2453,3 +2453,4 @@ main[tabindex="-1"]:focus{outline:none}
 .pv-body ul{margin:0;padding-inline-start:20px}
 .pv-body a{color:inherit;text-decoration:underline}
 .pv-date{margin-top:30px;font-size:13px!important;opacity:.7}
+#mnav a.mnav-pv{font-size:13px!important;opacity:.6;margin-top:14px;padding:6px 0!important;font-family:var(--head)!important;border:0!important}
