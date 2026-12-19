@@ -103,3 +103,6 @@ html:not([lang=ar]) .home a.card:has(img[src*="home-arch-dome"]) .body{zoom:.85}
 @media (min-width:761px){.phero img[src*="madinah-1"]{object-position:50% 0%!important}}
 html[lang=ru] .phero:has(img[src*="terrace"]) p{max-width:500px}
 @media (min-width:761px){html[lang=ur] .home .hero-cap .shiny{max-width:44ch}}
+
+/* keep header buttons on one line (long English service name) */
+html:not([lang=ar]) .hdr .btn{white-space:nowrap}

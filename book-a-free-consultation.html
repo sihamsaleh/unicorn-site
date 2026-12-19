@@ -434,7 +434,7 @@ document.querySelectorAll('[data-cal]').forEach(cal=>{
       <button type="button" data-w="-1" aria-label="الأسبوع السابق" ${wk===0?'disabled':''}><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
       <button type="button" data-w="1" aria-label="الأسبوع التالي" ${wk===2?'disabled':''}><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></span></div>
       <div class="q-days">${ds.map(d=>`<button type="button" data-d="${+d}" aria-pressed="${!!sel&&+sel===+d}" ${d<FIRST?'disabled':''}><small>${DAYN[d.getDay()]}</small><b>${d.getDate()}</b><small>${MON[d.getMonth()]}</small></button>`).join('')}</div>
-      ${sel?`<div class="q-slots-wrap"><span>الأوقات المتاحة بتوقيت مكة المكرمة</span><div class="q-slots">${SLOTS.map((s,i)=>`<button type="button" data-s="${s}" aria-pressed="${slot===s}" ${busy(sel,i)?'disabled':''}>${s}</button>`).join('')}</div></div>`:''}
+      ${sel?`<div class="q-slots-wrap"><span>الأوقات المتاحة بتوقيت مكة المكرمة (UTC+3)</span><div class="q-slots">${SLOTS.map((s,i)=>`<button type="button" data-s="${s}" aria-pressed="${slot===s}" ${busy(sel,i)?'disabled':''}>${s}</button>`).join('')}</div></div>`:''}
       <div class="q-cal-sum${txt?' on':''}">${svg(ICON.cal)}<span>${txt?`الموعد المختار: <b>${txt}</b>`:(sel?'اختر الوقت المناسب':'اختر اليوم المناسب')}</span></div>`;
     const s=sumOf(cal)?.querySelector('[data-s-c] span');if(s){s.textContent=txt||'الموعد';s.classList.toggle('on',!!txt)}
   }
