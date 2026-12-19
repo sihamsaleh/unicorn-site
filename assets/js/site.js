@@ -555,8 +555,14 @@
   window.uniSend=function(formName,subject,rows){
     if(!FORMS_URL)return null;
     /* GA4 lead event, named by page so it is the same in every language */
-    window.uniTrack&&uniTrack('generate_lead',{form_name:location.pathname.split('/').pop().replace(/\.html$/,'')||'index',
-      site_language:document.documentElement.lang||'ar'});
+    if(window.uniTrack){
+      var fn=location.pathname.split('/').pop().replace(/\.html$/,'')||'index',lg=document.documentElement.lang||'ar';
+      /* one GA4 event per form (each can be its own key event), plus generate_lead for the total */
+      var EV={'contact':'lead_contact','book-a-free-consultation':'lead_consultation','find-opportunity':'lead_find_opportunity',
+        'create-your-opportunity':'lead_create_opportunity','advisory-request':'lead_advisory','subscribe':'lead_subscribe'};
+      uniTrack('generate_lead',{form_name:fn,site_language:lg});
+      uniTrack(EV[fn]||'lead_other',{form_name:fn,site_language:lg});
+    }
     return fetch(FORMS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({form:formName,subject:subject,rows:rows,page:location.pathname})});
   };
