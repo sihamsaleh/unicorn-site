@@ -90,7 +90,7 @@
 
   // Indicators: staggered entrance and numbers counting up
   var kp=$('#kpis');
-  var UNF=function(s){s=String(s);var lg=document.documentElement.lang;if(!/^(id|tr|ru)$/.test(lg))return s;return s.replace(/(\d),(\d{3})/g,'$1\u0001$2').replace(/(\d)\.(\d)/g,'$1,$2').replace(/\u0001/g,lg=='ru'?'\u00a0':'.')};
+  var UNF=function(s){s=String(s);return /^(id|tr|ru)$/.test(document.documentElement.lang)?s.replace(/(\d)\.(\d)/g,'$1,$2'):s};
   if(kp)$$('b .n',kp).forEach(function(n){n.dataset.raw=n.textContent;n.textContent=UNF(n.textContent)});
   if(kp && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && kp.getBoundingClientRect().top>window.innerHeight*.85){
     var nums=$$('b .n',kp);
@@ -108,10 +108,10 @@
       if(!es[0].isIntersecting)return; ko.disconnect();
       requestAnimationFrame(function(){kp.classList.add('k-go')});
       nums.forEach(function(n,idx){
-        var to=parseFloat(n.dataset.to.replace(/,/g,'')),grp=/,/.test(n.dataset.to),dec=(n.dataset.to.split('.')[1]||'').length,dur=3200,t0=null;
+        var to=parseFloat(n.dataset.to),dec=(n.dataset.to.split('.')[1]||'').length,dur=3200,t0=null;
         setTimeout(function(){requestAnimationFrame(function step(t){
           if(!t0)t0=t; var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
-          n.textContent=UNF(grp?Math.round(to*e).toLocaleString('en-US'):(to*e).toFixed(dec)); if(p<1)requestAnimationFrame(step); else n.textContent=UNF(n.dataset.to);
+          n.textContent=UNF((to*e).toFixed(dec)); if(p<1)requestAnimationFrame(step); else n.textContent=UNF(n.dataset.to);
         })},1000+idx*240);
       });
     },{threshold:.25});
