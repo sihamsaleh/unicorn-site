@@ -71,7 +71,7 @@
         </div>
         <label>姓名<input id="fname" name="fname" autocomplete="name" required=""></label>
         <label>手机号码<input id="fphone" name="fphone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="+966 5X XXX XXXX"></label>
-        <label class="full">电子邮件<input id="femail" name="femail" type="email" autocomplete="email" dir="ltr"></label>
+        <label class="full">电子邮件<input id="femail" name="femail" type="email" autocomplete="email" dir="ltr" required=""></label>
         <div class="full site-only" id="sitef">
           <label class="site-map">谷歌地图上的地块链接<input id="fmap" name="fmap" type="url" inputmode="url" dir="ltr" placeholder="https://maps.app.goo.gl/..."></label>
           <label class="site-area">地块面积（平方米）<input id="farea" name="farea" inputmode="decimal" dir="ltr" placeholder="例如 2500"></label>
@@ -105,7 +105,7 @@
   </div>
 </footer>
 
-<script src="../assets/js/site.js?v=20261219b"></script>
+<script src="../assets/js/site.js?v=20261219c"></script>
 <script>
 /* Topic preselect, only for links that carry ?topic= (from the deal arrangement page) */
 (function(){var k=new URLSearchParams(location.search).get('topic');if(!k)return;
