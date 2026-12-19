@@ -1,0 +1,105 @@
+/* Language menu */
+.lang-sw>button{width:auto!important;height:40px;padding:0 12px!important;border-radius:999px!important;gap:7px;font-family:var(--display);font-weight:900;font-size:14px}
+.lang-sw>button svg{width:17px!important;height:17px!important}
+.lang-sw ul{min-width:170px!important}
+.lang-sw li a[aria-current]{background:var(--paper);color:var(--brand)}
+.m-lang{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.m-lang a{padding:6px 14px!important;border:1px solid rgba(255,255,255,.28);border-radius:999px;font-family:var(--display);font-size:14px!important;line-height:1.6}
+.m-lang a[aria-current]{background:#fff;color:var(--ink)}
+/* Latin pages: Latin text needs no stretched letters and a little more air */
+html[dir=ltr] body{letter-spacing:0}
+/* LTR fixes for components built with physical RTL spacing */
+html[dir=ltr] .ar-card{padding:20px 56px 20px 20px}
+/* On English pages the small English label repeats the title */
+html[dir=ltr] .sv-en,html[dir=ltr] .flipc-en{display:none}
+
+/* English heading font (her pick, option 129): Gilda Display, one weight only, scaled to sit next to the body text */
+@font-face{font-family:"Gilda Display";src:url("../fonts/gilda-display-latin.woff2") format("woff2");font-weight:400;font-display:swap;size-adjust:97.3%}
+html[dir=ltr]{--display:"Gilda Display","Thmanyah Serif Display",serif;font-synthesis:none}
+/* English headings: balanced lines and Latin leading (independent of the chosen font) */
+html[dir=ltr] :is(h1,h2,h3,h4,.h2,.sec-title,.shiny,.hx-t,.vmx p,.bwf-tg,.mft-tg){text-wrap:balance}
+html[dir=ltr] .intro p{text-wrap:pretty}
+html[dir=ltr] :is(h1,.shiny){line-height:1.16!important}
+html[dir=ltr] :is(h2,.h2,.vmx p){line-height:1.22!important}
+html[dir=ltr] :is(h3,h4){line-height:1.3!important}
+html[dir=ltr] .bk-card h2,html[dir=ltr] #consult-strip h2{line-height:1.4!important}
+/* the intro sentence keeps its two halves on two lines */
+@media (min-width:761px){
+  html[dir=ltr] .intro h1{width:max-content;max-width:min(1080px,92vw);position:relative;left:50%;transform:translateX(-50%)}
+  html[dir=ltr] .hero-cap .shiny{max-width:22ch;margin-inline:auto}
+}
+html[dir=ltr] .opps h3 br{display:none}
+html[dir=ltr] .deal-intro .da-h{max-width:none;font-size:clamp(24px,2.7vw,34px);text-wrap:balance}
+@media (min-width:901px){html[dir=ltr] .nl-hero h1{font-size:clamp(34px,3.2vw,46px)}}
+@media (max-width:760px){html[dir=ltr] .intro h1 br{display:none}}
+/* watermark words are longer in English */
+html[dir=ltr] .vmx .wm{font-size:clamp(64px,7.2vw,104px);top:0}
+/* labels that only repeat the title under them */
+html[dir=ltr] .partners .sec-title small,html[dir=ltr] .phero .eyebrow,html[dir=ltr] .cg-head .eyebrow{display:none}
+/* forward arrows point right */
+html[dir=ltr] :is(.pill .pc,svg:has(>path[d^="M19 12H5"]),.opps .card .more::after,.flipc-go::after,.nav-more li a::after){scale:-1 1}
+/* Home hero: the logo stays on the right over the photo in every language, as on the Arabic page */
+html[dir=ltr] .hero-mobile-title{direction:rtl}
+html[dir=ltr] .hx-logo{align-self:flex-end}
+/* Medina block: text on the left, photo on the right (text used to fall on top of the photo) */
+@media (min-width:861px){html[dir=ltr] .madinah .split.mz .mz-text{grid-column:1}}
+
+/* === Other languages (languages thread) === */
+/* Turkish and other Latin letters with accents (ş ğ İ ı): same heading font, extended set */
+@font-face{font-family:"Gilda Display";src:url("../fonts/gilda-display-latin-ext.woff2") format("woff2");font-weight:400;font-display:swap;size-adjust:97.3%;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* Russian: Gilda has no Cyrillic, Prata is the closest high-contrast display face */
+@font-face{font-family:"Prata";src:url("../fonts/prata-cyrillic.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+html[lang=ru]{--display:"Gilda Display","Prata","Thmanyah Serif Display",serif}
+/* Chinese: system CJK fonts, no stretched Latin spacing */
+html[lang=zh]{--display:"Gilda Display","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+html[lang=zh] body{font-family:"Thmanyah Sans","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+/* Urdu reads right to left like Arabic: keep Arabic heading font and letter shapes */
+html[lang=ur]{--display:"Thmanyah Serif Display",serif}
+
+/* lang-sw mobile: language code shown under the menu icon (her request 2026-12-18) */
+.lang-sw .lc{display:none}
+@media (max-width:1020px){
+  .hdr .nav{position:relative}
+  .hdr .nav .lang-sw{display:flex;justify-content:center;position:absolute;inset-inline:-8px;top:calc(100% - 4px)}
+  .hdr .nav .lang-sw>button{display:inline-flex!important;align-items:center}
+  .lang-sw>button{height:24px;padding:0 4px!important;gap:4px;background:none!important;border:0!important;box-shadow:none!important;color:inherit}
+  .lang-sw>button>span{display:none}
+  .lang-sw>button svg{width:13px!important;height:13px!important}
+  .lang-sw .lc{display:inline;font-family:var(--latin,"Thmanyah Sans"),sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1}
+  .lang-sw ul{inset-inline-end:0;inset-inline-start:auto;top:calc(100% + 6px);min-width:0!important;width:max-content;padding:6px!important}
+  .lang-sw li a{font-size:14px!important;line-height:1.3!important;padding:8px 14px!important;white-space:nowrap;font-family:var(--body)!important}
+  .hdr:not(.solid) .lang-sw>button{color:#fff}
+  .hdr.solid .lang-sw>button{color:var(--ink)}
+  body.menu .hdr .lang-sw{display:none}
+}
+
+
+/* === Green Dome: keep words off the dome (her picks 2026-12-19). Images move the same in every language === */
+/* Home hero, computer (pick 2): lighter image move + words 15% smaller */
+@media (min-width:761px){
+  .home .hero picture img{scale:1.1;translate:0 -6%}
+  html:not([lang=ar]) .home .hero-cap .shiny{zoom:.85;max-width:30ch}
+}
+/* Home hero, phone (pick 3): words smaller, image unchanged */
+@media (max-width:760px){html:not([lang=ar]) .home .hero-cap .shiny{zoom:.85}}
+/* Home card "By your side" (pick 2, both): lighter image move + words smaller */
+.home a.card img[src*="home-arch-dome"]{object-position:50% 72%!important}
+html:not([lang=ar]) .home a.card:has(img[src*="home-arch-dome"]) .body{zoom:.85}
+/* Home photo/map, phone (pick 3): caption smaller */
+@media (max-width:760px){html:not([lang=ar]) .cmp-cap{zoom:.85}}
+/* Investment opportunities (pick 1): move/zoom image, words unchanged */
+.phero img[src*="terrace"]{object-position:90% 40%!important}
+@media (max-width:760px){.phero img[src*="terrace"]{object-position:100% 50%!important;scale:1.35;transform-origin:100% 60%}}
+/* Special reports + Studies & reports (pick 1) */
+@media (max-width:760px){.phero img[src*="madinah-1"]{object-position:100% 68%!important}}
+/* Deal arrangement (pick 1, computer) */
+@media (min-width:761px){.phero img[src*="madinah-6"]{object-position:50% 100%!important}}
+/* Major projects (pick 2, computer): lighter move + words 15% smaller */
+@media (min-width:761px){
+  .mp-hero img{translate:0 -15%;-webkit-mask-image:linear-gradient(#000 80%,transparent 100%);mask-image:linear-gradient(#000 80%,transparent 100%)}
+  @media (min-aspect-ratio:3/2){.mp-hero img{translate:0 -23%;-webkit-mask-image:linear-gradient(#000 78%,transparent 100%);mask-image:linear-gradient(#000 78%,transparent 100%)}}
+  html:not([lang=ar]) .mp-hero .wrap>:is(h1,p){zoom:.85}
+}
+@media (min-width:761px){.phero img[src*="madinah-1"]{object-position:50% 0%!important}}
+html[lang=ru] .phero:has(img[src*="terrace"]) p{max-width:500px}
+@media (min-width:761px){html[lang=ur] .home .hero-cap .shiny{max-width:44ch}}
