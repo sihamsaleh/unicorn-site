@@ -559,7 +559,7 @@
       var fn=location.pathname.split('/').pop().replace(/\.html$/,'')||'index',lg=document.documentElement.lang||'ar';
       /* one GA4 event per form (each can be its own key event), plus generate_lead for the total */
       var EV={'contact':'lead_contact','book-a-free-consultation':'lead_consultation','find-opportunity':'lead_find_opportunity',
-        'create-your-opportunity':'lead_create_opportunity','advisory-request':'lead_advisory','subscribe':'lead_subscribe'};
+        'create-your-opportunity':'lead_create_opportunity','advisory-request':'lead_advisory','subscribe':'lead_subscribe','madinah-guide':'lead_guide'};
       uniTrack('generate_lead',{form_name:fn,site_language:lg});
       uniTrack(EV[fn]||'lead_other',{form_name:fn,site_language:lg});
     }
