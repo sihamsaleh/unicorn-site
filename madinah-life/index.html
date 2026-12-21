@@ -305,9 +305,9 @@ ol.nsteps li::before{content:counter(n,arabic-indic);flex:none;display:grid;plac
 sup.sq{font-size:.55em;vertical-align:super;line-height:0}
 .cards.five .card b.big{font-size:clamp(24px,2.2vw,30px)}
 
-.herophoto{margin:0;position:relative;height:clamp(200px,34vw,440px);overflow:hidden}
+.herophoto{margin:0;position:relative;height:clamp(230px,38vw,500px);overflow:hidden}
 .herophoto img{width:100%;height:100%;object-fit:cover;object-position:center 62%;display:block}
-.herophoto::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(180deg,rgba(15,17,48,0),#0f1130)}
+.herophoto img{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.18) 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 52%,rgba(0,0,0,.6) 72%,rgba(0,0,0,.18) 88%,transparent 100%)}
 .herophoto+.hero{min-height:0;padding-top:clamp(8px,2vw,24px)}
 @media(max-width:760px){.herophoto img{object-position:66% 64%}}
 @media print{.herophoto{display:none}}
