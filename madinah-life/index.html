@@ -470,7 +470,7 @@ sup.sq{font-size:.55em;vertical-align:super;line-height:0}
 <p class="lead">اليـــوم، تفتح المدينة المنورة آفاقًا جديدة لمن يتطلّع إلى العيش فيها، في ظل تطوّر خدماتها ومرافقها، وتنوّع خياراتها السكنية، ومشروعاتها الكبرى التي ترتقي بجودة الحياة دون أن تفقد المدينة أصالتها وهويتها.</p>
 <div class="btns web-only">
 <details class="dl"><summary class="btn p">حمل الدليل <span class="car" aria-hidden="true"></span></summary>
-<div class="menu"><a href="madinah-guide-ar.pdf" download="دليل-المدينة-المنورة-يونيكورن.pdf">العربية</a><a href="madinah-guide-en.pdf" lang="en" download="Madinah-Guide-Unicorn-Group.pdf">English</a></div>
+<div class="menu"><a href="madinah-guide-ar.pdf" download="دليل-المدينة-المنورة-يونيكورن.pdf">العربية</a></div>
 </details>
 <a class="btn" href="https://unicorn.com.sa/book-a-free-consultation.html" target="_blank" rel="noopener">اطلب استشارة مجانية</a>
 </div>
@@ -536,8 +536,6 @@ sup.sq{font-size:.55em;vertical-align:super;line-height:0}
 
 <script>
 document.documentElement.classList.remove('show-en');
-document.addEventListener('click',e=>{for(const d of document.querySelectorAll('details.dl[open]'))if(!d.contains(e.target))d.open=false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('details.dl[open]'))d.open=false});
 addEventListener('beforeprint',()=>{for(const d of document.querySelectorAll('.qa details,.srcs'))d.open=true});
 </script>
 </body></html>
