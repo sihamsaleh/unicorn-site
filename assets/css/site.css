@@ -2469,3 +2469,6 @@ main[tabindex="-1"]:focus{outline:none}
 .pvx-contact a{font-family:var(--latin);font-size:15px;padding:12px 22px;border-radius:999px;border:1px solid rgba(217,189,138,.6);color:#d9bd8a}
 .pvx-date{margin-top:18px;font-size:13px;color:rgba(255,255,255,.55)}
 @media(max-width:760px){.pv1-grid{grid-template-columns:1fr}.phero.pvg{padding-top:120px}}
+
+/* «تواصل معنا» in the header and menu: plain glass, no running light (the light could fill the whole button) */
+.hdr .btn::before,.mnav .btn::before{display:none}
