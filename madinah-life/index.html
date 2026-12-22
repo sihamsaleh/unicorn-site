@@ -602,6 +602,34 @@ main:has(> .strip:last-child) + .bwf .bwf-rule{display:none}
 <style>/* desktop text vs mobile text */
 @media (max-width:760px){main.dv{display:none}}@media (min-width:761px){main.mv{display:none}}@media print{main.mv{display:none}main.dv{display:block}}</style>
 <style>@media (min-width:761px){.axis .bigp .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.axis .bigp .card{flex-direction:column;align-items:flex-start;text-align:start;gap:4px}}</style><style>@media (min-width:761px){.axis.safe{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 40px}.axis.safe .axh{flex-basis:100%}.axis.safe .hstat{flex:1 1 360px}.axis.safe .axnote{flex:1 1 320px;margin:0}}</style>
+<script>/* analytics: copy of the block at the top of assets/js/site.js. PDF downloads are counted by GA4 file_download */
+(function(){
+  var GA_ID='G-HKGG6V68Z3';
+  var GTM_ID='GTM-PLS96VQS';
+  var LIVE=/(^|\.)unicorn\.com\.sa$/.test(location.hostname);
+  window.uniTrack=function(){};
+  if(!LIVE||(!GA_ID&&!GTM_ID))return;
+  window.dataLayer=window.dataLayer||[];
+  function load(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)}
+  if(GTM_ID){dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+    load('https://www.googletagmanager.com/gtm.js?id='+GTM_ID)}
+  if(GA_ID){load('https://www.googletagmanager.com/gtag/js?id='+GA_ID);
+    window.gtag=function(){dataLayer.push(arguments)};
+    gtag('js',new Date());
+    gtag('config',GA_ID,{site_language:document.documentElement.lang||'ar'})}
+  window.uniTrack=function(name,params){params=params||{};
+    try{if(GA_ID)gtag('event',name,params)}catch(e){}
+    if(GTM_ID){var o={event:name};for(var k in params)o[k]=params[k];dataLayer.push(o)}};
+  /* calls and WhatsApp/email taps (file downloads and outbound links are counted by GA4 itself) */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=a.getAttribute('href')||'',m;
+    if(/^tel:/i.test(h))m='phone';else if(/^mailto:/i.test(h))m='email';
+    else if(/wa\.me|whatsapp\.com/i.test(h))m='whatsapp';
+    if(m)uniTrack('contact_click',{method:m,page_path:location.pathname});
+  },true);
+})();
+</script>
 </head>
 <body>
 <div class="bar"><div class="wrap">
