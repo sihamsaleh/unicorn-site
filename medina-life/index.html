@@ -627,6 +627,8 @@ main:has(> .strip:last-child) + .bwf .bwf-rule{display:none}
   var GTM_ID='GTM-PLS96VQS';
   var LIVE=/(^|\.)unicorn\.com\.sa$/.test(location.hostname);
   window.uniTrack=function(){};
+  /* team devices opt out once at /team.html: nothing is loaded or counted on them */
+  try{if(localStorage.getItem('uni_team')==='1')return}catch(e){}
   if(!LIVE||(!GA_ID&&!GTM_ID))return;
   window.dataLayer=window.dataLayer||[];
   function load(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)}
