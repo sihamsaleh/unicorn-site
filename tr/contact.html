@@ -112,7 +112,7 @@
 var id={offer:'t5',operate:'t6',discuss:'t2',study:'t4',report:'t4'}[k];var r=id&&document.getElementById(id);if(!r)return;
 var l=r.closest('label');if(l)l.hidden=false;r.checked=true;
 var m=document.getElementById('fmsg');if(m&&r.dataset.ph)m.placeholder=r.dataset.ph;
-var op={'jawharat-al-gharb':'Jawharat Al Gharb'}[new URLSearchParams(location.search).get('opp')];if(m&&op&&!m.value)m.value='Şu fırsat hakkında daha fazla bilgi almak istiyorum:'+' "'+op+'"';
+var op={'jawharat-al-gharb':'Jawharat Al Gharb','educational-complexes':'Eğitim Komplekslerinin Geliştirilmesi ve İşletilmesi'}[new URLSearchParams(location.search).get('opp')];if(m&&op&&!m.value)m.value='Şu fırsat hakkında daha fazla bilgi almak istiyorum:'+' "'+op+'"';
 var is=/^(\d{4})-w(\d{1,2})$/.exec(new URLSearchParams(location.search).get('issue')||'');if(m&&is&&!m.value)m.value='Haftalık raporların geçmiş bir sayısını talep etmek istiyorum\nTalep edilen dönem: hafta '+is[2]+' / '+is[1];
 var f=document.getElementById('cform');if(!f)return;f.style.scrollMarginTop='96px';var go=function(){f.scrollIntoView({block:'start',behavior:'instant'})};go();addEventListener('load',function(){setTimeout(go,60)})})();
 </script>

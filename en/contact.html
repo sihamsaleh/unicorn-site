@@ -112,7 +112,7 @@
 var id={offer:'t5',operate:'t6',discuss:'t2',study:'t4',report:'t4'}[k];var r=id&&document.getElementById(id);if(!r)return;
 var l=r.closest('label');if(l)l.hidden=false;r.checked=true;
 var m=document.getElementById('fmsg');if(m&&r.dataset.ph)m.placeholder=r.dataset.ph;
-var op={'jawharat-al-gharb':'Jawharat Al Gharb'}[new URLSearchParams(location.search).get('opp')];if(m&&op&&!m.value)m.value='I would like to learn more about the opportunity'+' "'+op+'"';
+var op={'jawharat-al-gharb':'Jawharat Al Gharb','educational-complexes':'Development and Operation of Educational Complexes'}[new URLSearchParams(location.search).get('opp')];if(m&&op&&!m.value)m.value='I would like to learn more about the opportunity'+' "'+op+'"';
 var is=/^(\d{4})-w(\d{1,2})$/.exec(new URLSearchParams(location.search).get('issue')||'');if(m&&is&&!m.value)m.value='I would like to request a past issue of the weekly reports\nRequested period: week '+is[2]+' of '+is[1];
 var f=document.getElementById('cform');if(!f)return;f.style.scrollMarginTop='96px';var go=function(){f.scrollIntoView({block:'start',behavior:'instant'})};go();addEventListener('load',function(){setTimeout(go,60)})})();
 </script>

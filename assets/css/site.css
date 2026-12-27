@@ -2491,3 +2491,8 @@ main[tabindex="-1"]:focus{outline:none}
 /* ended opportunity: stays on show, clear tag beside its name */
 .opp-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .opp .ended{flex:none;background:var(--ink);color:#fff;font-family:var(--head);font-weight:700;font-size:14px;line-height:1.5;padding:5px 18px;border-radius:999px}
+.opp+.opp{margin-top:clamp(24px,3vw,40px)}
+/* a fact written in words, not digits */
+.facts b.w{font-family:var(--display);font-weight:900;font-size:clamp(20px,1.9vw,25px);line-height:1.6}
+.facts bdi{white-space:nowrap}
+@media (max-width:520px){.opp-w .facts{grid-template-columns:1fr}}
