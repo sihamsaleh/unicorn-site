@@ -2488,7 +2488,6 @@ main[tabindex="-1"]:focus{outline:none}
 @media (max-width:760px){.opp-img{min-height:280px}.opp-body{padding:30px 24px 34px}}
 .opp+.lyp{margin-top:clamp(24px,3vw,40px)}
 @media (max-width:420px){.facts{column-gap:22px}.facts b{column-gap:6px}}
-/* ended opportunity: stays on show, calmer photo, clear tag beside its name */
+/* ended opportunity: stays on show, clear tag beside its name */
 .opp-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
 .opp .ended{flex:none;background:var(--ink);color:#fff;font-family:var(--head);font-weight:700;font-size:14px;line-height:1.5;padding:5px 18px;border-radius:999px}
-.opp-ended .opp-img img{filter:saturate(.45)}
