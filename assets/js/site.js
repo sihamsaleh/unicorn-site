@@ -1,7 +1,7 @@
 /* Google Analytics 4 (GA_ID) and Google Tag Manager (GTM_ID). Empty = off.
    GA4 stays here in code: do NOT add a GA4 tag inside GTM, or visits are counted twice.
    GTM is for future platform pixels (Meta, TikTok, Snap, X): each site event is also pushed to
-   dataLayer as {event:'generate_lead'|'contact_click', ...} so GTM triggers can use it.
+   dataLayer as {event:'generate_lead'|'contact_click'|'report_download'|'lead_form_start', ...} so GTM triggers can use it.
    Runs only on the live domain, so local previews and branch tests are not counted */
 (function(){
   var GA_ID='G-HKGG6V68Z3';
@@ -28,6 +28,26 @@
     else if(/wa\.me|whatsapp\.com/i.test(h))m='whatsapp';
     if(m)uniTrack('contact_click',{method:m,page_path:location.pathname});
   },true);
+  /* report and guide PDFs: which file was opened, and whether it is a report or the Medina guide */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var h=(a.getAttribute('href')||'').split('?')[0].split('#')[0];
+    if(!/\.pdf$/i.test(h))return;
+    var f=h.split('/').pop().replace(/\.pdf$/i,'');
+    uniTrack('report_download',{file_name:f,file_type:/guide/i.test(f)?'guide':'report',
+      site_language:document.documentElement.lang||'ar',page_path:location.pathname});
+  },true);
+  /* first touch of each form (a started form that is not sent shows as the gap to generate_lead);
+     named lead_form_start so it does not double-count GA4's own automatic form_start */
+  var started={};
+  function formStart(e){
+    var f=e.target.closest&&e.target.closest('form');if(!f)return;
+    var n=location.pathname.split('/').pop().replace(/\.html$/,'')||'index';
+    var k=n+'#'+(f.id||'form');if(started[k])return;started[k]=1;
+    uniTrack('lead_form_start',{form_name:n,site_language:document.documentElement.lang||'ar'});
+  }
+  document.addEventListener('focusin',formStart,true);
+  document.addEventListener('input',formStart,true);
 })();
 
 (function(){
