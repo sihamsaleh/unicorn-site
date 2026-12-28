@@ -21,9 +21,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@unicorn_1sa">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="https://unicorn.com.sa/llms.txt">
-<link rel="stylesheet" href="assets/css/site.css?v=20261228btn"><!--i18n-alt--><link rel="stylesheet" href="assets/css/i18n.css"><!--/i18n-alt-->
+<link rel="stylesheet" href="assets/css/site.css?v=20261228jost"><!--i18n-alt--><link rel="stylesheet" href="assets/css/i18n.css"><!--/i18n-alt-->
 <style>
-@font-face{font-family:"Report Num";src:url("assets/fonts/dm-serif-display-latin.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0030-0039,U+002B-002E,U+0025}
+@font-face{font-family:"Report Num";src:url("assets/fonts/jost-digits.woff2") format("woff2");font-display:swap;unicode-range:U+0030-0039,U+002B-002E,U+0025,U+2013,U+2212;font-weight:1 999;size-adjust:96%}
 .mp{--gold:#d9bd8a;--navy:#12142c}
 .mp ul{list-style:none}
 .mp h2,.mp h3,.mp h4{font-family:var(--display);font-weight:900;text-wrap:balance}
@@ -40,7 +40,7 @@
 
 /* figures */
 .mp-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 9px;font-weight:400;line-height:1.15}
-.mp-n bdi{font-family:"Report Num",serif;font-size:clamp(44px,4.8vw,68px);line-height:1;font-variant-numeric:tabular-nums}
+.mp-n bdi{font-family:"Report Num",serif;font-size:clamp(44px,4.8vw,68px);line-height:1;font-variant-numeric:proportional-nums}
 .mp-n em{font-style:normal;font-size:16px;font-weight:700}
 .mp-n small{font-size:15px}
 .mp-n.mp-w{min-height:clamp(44px,4.8vw,68px);align-content:flex-end}
@@ -59,13 +59,13 @@
 .on-dark>li{border-top:1px solid rgba(217,189,138,.45)}
 .on-dark>li>span{color:rgba(255,255,255,.74)}
 .mp-kpi .on-dark{margin-top:clamp(26px,3.2vw,46px)}
-.on-dark .mp-n bdi{font-size:clamp(56px,5.8vw,84px)}
+.on-dark .mp-n bdi{font-size:clamp(50px,4.5vw,62px)}
 .on-dark small{color:var(--gold)}
 
 /* 107 thousand rooms, shared between two official project photos */
 .mp-big{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:0 40px}
 .mp-big b,.mp-ph b{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 16px;font-weight:400;line-height:1}
-.mp-big bdi,.mp-ph bdi{font-family:"Report Num",serif;font-variant-numeric:tabular-nums}
+.mp-big bdi,.mp-ph bdi{font-family:"Report Num",serif;font-variant-numeric:proportional-nums}
 .mp-big bdi{font-size:clamp(120px,13vw,190px);line-height:.9;color:var(--gold)}
 .mp-big em{font-style:normal;font-family:var(--display);font-weight:900;font-size:clamp(26px,2.8vw,40px)}
 .mp-big p{max-width:22em;margin-top:18px;font-size:clamp(16px,1.4vw,19px);line-height:1.85;color:rgba(255,255,255,.86)}
@@ -107,7 +107,7 @@
 .mp-bars{display:grid;gap:17px;align-content:space-between}
 .mp-bars li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:5px 16px;font-size:15px;line-height:1.6}
 .mp-bars b{font-size:14.5px;font-weight:700;white-space:nowrap}
-.mp-bars bdi{font-family:"Report Num",serif;font-weight:400;font-size:27px;line-height:1;font-variant-numeric:tabular-nums}
+.mp-bars bdi{font-family:"Report Num",serif;font-weight:400;font-size:27px;line-height:1;font-variant-numeric:proportional-nums}
 .mp-bars i{grid-column:1/-1;height:8px;border-radius:8px;background:linear-gradient(to left,var(--ink) calc(var(--v)*100%),rgba(26,29,58,.08) 0)}
 .mp-bars li:first-child i{background:linear-gradient(to left,var(--gold) calc(var(--v)*100%),rgba(26,29,58,.08) 0)}
 .mp-eff{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(26px,4.6vw,76px);margin-top:clamp(30px,3.1vw,44px)}
@@ -458,7 +458,7 @@
 .mp .mp-cta .btn:last-child{background:transparent;border:1px solid rgba(255,255,255,.34);color:#fff}
 }
 @media (max-width:360px){.mp .mp-end .wrap{padding-inline:20px}.mp .mp-cta{gap:8px}.mp .mp-cta .btn{padding:0 15px;font-size:13.5px}}</style>
-<style id="k7">@media(min-width:901px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:span 3}.mp-kpi .k5>li:first-child>span{max-width:none}.mp-kpi .mp-figs.k5>li:first-child{border-top:0;padding-top:0}.mp-kpi .k5>li:nth-child(2) .mp-n bdi{font-size:clamp(56px,5.8vw,84px)}.mp-kpi .k5>li:nth-child(2) .mp-n em{font-size:16px}}@media(min-width:561px) and (max-width:900px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:auto}}</style>
+<style id="k7">@media(min-width:901px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:span 3}.mp-kpi .k5>li:first-child>span{max-width:none}.mp-kpi .mp-figs.k5>li:first-child{border-top:0;padding-top:0}.mp-kpi .k5>li:nth-child(2) .mp-n bdi{font-size:clamp(50px,4.5vw,62px)}.mp-kpi .k5>li:nth-child(2) .mp-n em{font-size:16px}}@media(min-width:561px) and (max-width:900px){.mp-kpi .k5>li:first-child{grid-column:1/-1}.mp-kpi .k5>li:nth-child(n+2){grid-column:auto}}</style>
 <style id="m-hsh">@media(max-width:560px){.mp-hero h1{text-shadow:0 0 28px rgba(8,10,30,.95),0 2px 10px rgba(8,10,30,.9),0 1px 2px rgba(8,10,30,.8)}.mp-hero p{text-shadow:0 0 18px rgba(8,10,30,.95),0 1px 4px rgba(8,10,30,.85)}}</style>
 <style id="m-btn">@media(max-width:760px){.mp-hero .btn{background:rgba(10,12,32,.42);border-color:rgba(255,255,255,.22)}}</style>
 <style id="d-curtain">

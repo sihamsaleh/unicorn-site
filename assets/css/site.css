@@ -2009,7 +2009,7 @@ main[tabindex="-1"]:focus{outline:none}
 @media (prefers-reduced-motion:reduce){.rp-body,.rp-card.is-hit{animation:none}.rp-tg svg{transition:none}}
 
 /* reports page numbers: DM Serif Display, all digits on one level */
-@font-face{font-family:"Report Num";src:url("../fonts/dm-serif-display-latin.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0030-0039,U+002B-002E,U+0025}
+@font-face{font-family:"Report Num";src:url("../fonts/jost-digits.woff2") format("woff2");font-display:swap;unicode-range:U+0030-0039,U+002B-002E,U+0025,U+2013,U+2212;font-weight:1 999;size-adjust:96%}
 .rp-kv,.rp-m dd,.rp-bv,.rp-bw,.rp-ks em,.rp-f button span,.rp-pts li::before{font-family:"Report Num",var(--latin);font-weight:400;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1}
 .rp-kv{letter-spacing:0}
 
@@ -2509,3 +2509,6 @@ main[tabindex="-1"]:focus{outline:none}
 
 /* «تواصل معنا» in the header and menu: plain glass, no running light (the light could fill the whole button) */
 .hdr .btn::before,.mnav .btn::before{display:none}
+/* highlighted figures: one digit face (Jost) on every page; words around them stay in Thmanyah */
+.facts b bdi,#kpis li>b .n,.pv-nums b,.pv-kpis b,.stat b,.sv1-num,.pvx-n,.step b,.pv-val b{font-family:"Report Num",var(--display)}
+.fdi-svg text,.isp-nav button{font-family:"Report Num",var(--latin)}
