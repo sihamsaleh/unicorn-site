@@ -108,41 +108,19 @@
     if(io && el.getBoundingClientRect().top>window.innerHeight){el.classList.add('pre');io.observe(el)}
   });
 
-  // Decimals of amounts and areas: smaller and quieter than the whole number. The text itself never changes.
-  // id/tr/ru write decimals with a comma and thousands with a dot; the other languages the opposite. Percentages stay as they are.
-  var DECRE=/^(id|tr|ru)$/.test(document.documentElement.lang)?/(^|[^\d.,])(\d[\d.]*)(,\d+|\.\d{1,2})(?![\d.,]*\d|\s*%)/:/(^|[^\d.,])(\d[\d,]*)(\.\d+)(?![\d.,]*\d|\s*%)/;
-  var decFrag=function(s,svg){
-    var m=DECRE.exec(s);if(!m||/%\s*$/.test(s.slice(0,m.index+m[1].length)))return null;
-    // <data> has no styles of its own and no page script or rule looks for it
-    var el=function(c,x){var e=svg?document.createElementNS('http://www.w3.org/2000/svg','tspan'):document.createElement('data');e.setAttribute('class',c);if(x)e.textContent=x;return e};
-    var f=document.createDocumentFragment(),w=el('dn'),a=m.index+m[1].length,z=m.index+m[0].length;
-    if(a)f.appendChild(document.createTextNode(s.slice(0,a)));
-    w.appendChild(document.createTextNode(m[2]));w.appendChild(el('dc',m[3]));f.appendChild(w);
-    if(z<s.length)f.appendChild(document.createTextNode(s.slice(z)));
-    return f};
-  // write a number into an element (used by the count-up animations)
-  window.uniDecSet=function(el,s){var f=decFrag(String(s));if(f){el.textContent='';el.appendChild(f)}else el.textContent=s};
-  // style the decimals already written inside an element
-  window.uniDecIn=function(root){
-    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),l=[],n;while(n=w.nextNode())l.push(n);
-    l.forEach(function(n){if(n.parentNode.closest('.dn'))return;var f=decFrag(n.nodeValue,n.parentNode.namespaceURI==='http://www.w3.org/2000/svg');if(f)n.parentNode.replaceChild(f,n)})};
-  if(!$('meta[name="ed-mtime"]')) // the text editor is open: leave the figures as written
-    $$('.rp-bv,.rp-tip>span,.rp-m dd,#kpis b .n,main b>bdi,.mp-n [data-count],.fdi-card text,main td,.inv-intro .n,.big,.pp>b,main li>b').forEach(function(el){uniDecIn(el)});
-
   // Indicators: staggered entrance and numbers counting up
   var kp=$('#kpis');
   var UNF=function(s){s=String(s);return /^(id|tr|ru)$/.test(document.documentElement.lang)?s.replace(/(\d)\.(\d)/g,'$1,$2'):s};
-  if(kp)$$('b .n',kp).forEach(function(n){n.dataset.raw=n.textContent;uniDecSet(n,UNF(n.textContent))});
+  if(kp)$$('b .n',kp).forEach(function(n){n.dataset.raw=n.textContent;n.textContent=UNF(n.textContent)});
   if(kp && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches && kp.getBoundingClientRect().top>window.innerHeight*.85){
     var nums=$$('b .n',kp);
-    nums.forEach(function(n){n.dataset.to=n.dataset.raw||n.textContent;uniDecSet(n,UNF((0).toFixed((n.dataset.to.split('.')[1]||'').length)))});
+    nums.forEach(function(n){n.dataset.to=n.dataset.raw||n.textContent;n.textContent=UNF((0).toFixed((n.dataset.to.split('.')[1]||'').length))});
     // keep each counting number at a fixed width (widest digit x digit count) so the row never wobbles
     var fixW=function(){nums.forEach(function(n){
       var to=n.dataset.to,t=document.createElement('span'),mx=0;t.style.cssText='position:absolute;visibility:hidden;white-space:pre';n.parentElement.appendChild(t);
       for(var d=0;d<10;d++){t.textContent=String(d);mx=Math.max(mx,t.getBoundingClientRect().width)}
-      var dl=(to.split('.')[1]||'').length,cs=n.querySelector('.dc'),k=cs?parseFloat(getComputedStyle(cs).fontSize)/parseFloat(getComputedStyle(n).fontSize):1;
-      t.textContent=to.replace(/[0-9]/g,'');var rest=t.getBoundingClientRect().width*k;t.remove();
-      n.style.width=Math.ceil(mx*(to.replace(/[^0-9]/g,'').length-dl+dl*k)+rest+1)+'px';n.style.textAlign='left';
+      t.textContent=to.replace(/[0-9]/g,'');var rest=t.getBoundingClientRect().width;t.remove();
+      n.style.width=Math.ceil(mx*to.replace(/[^0-9]/g,'').length+rest+1)+'px';n.style.textAlign='left';
     })};
     fixW();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fixW);
     kp.classList.add('k-pre');
@@ -153,7 +131,7 @@
         var to=parseFloat(n.dataset.to),dec=(n.dataset.to.split('.')[1]||'').length,dur=3200,t0=null;
         setTimeout(function(){requestAnimationFrame(function step(t){
           if(!t0)t0=t; var p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,4);
-          uniDecSet(n,UNF((to*e).toFixed(dec))); if(p<1)requestAnimationFrame(step); else uniDecSet(n,UNF(n.dataset.to));
+          n.textContent=UNF((to*e).toFixed(dec)); if(p<1)requestAnimationFrame(step); else n.textContent=UNF(n.dataset.to);
         })},1000+idx*240);
       });
     },{threshold:.25});
