@@ -897,4 +897,16 @@ document.addEventListener('click',e=>{for(const d of document.querySelectorAll('
 document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('details.dl[open]'))d.open=false});
 addEventListener('beforeprint',()=>{for(const d of document.querySelectorAll('.qa details,.srcs'))d.open=true});
 </script>
+<style>data.dc{font-size:.72em;opacity:.62}</style>
+<script>
+/* Decimals of amounts and areas: smaller and quieter than the whole number. The text itself never changes. */
+(function(){
+  if(document.querySelector('meta[name="ed-mtime"]'))return; // the text editor is open: leave the figures as written
+  document.querySelectorAll('main .big,main .pp>b,main li>b').forEach(function(el){
+    [].slice.call(el.childNodes).forEach(function(n){
+      var m=n.nodeType===3&&/\d(\.\d+)(?![\d.,]*\d|\s*%)/.exec(n.nodeValue);if(!m)return;
+      var d=document.createElement('data'),t=n.splitText(m.index+1);d.className='dc';d.textContent=m[1];
+      t.nodeValue=t.nodeValue.slice(m[1].length);el.insertBefore(d,t)})});
+})();
+</script>
 </body></html>

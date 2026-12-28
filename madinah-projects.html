@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@unicorn_1sa">
 <link rel="alternate" type="text/markdown" title="llms.txt" href="https://unicorn.com.sa/llms.txt">
-<link rel="stylesheet" href="assets/css/site.css?v=20261220pv"><!--i18n-alt--><link rel="stylesheet" href="assets/css/i18n.css"><!--/i18n-alt-->
+<link rel="stylesheet" href="assets/css/site.css?v=20261228dc"><!--i18n-alt--><link rel="stylesheet" href="assets/css/i18n.css"><!--/i18n-alt-->
 <style>
 @font-face{font-family:"Report Num";src:url("assets/fonts/dm-serif-display-latin.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0030-0039,U+002B-002E,U+0025}
 .mp{--gold:#d9bd8a;--navy:#12142c}
@@ -825,7 +825,7 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261223ev"></script>
+<script src="assets/js/site.js?v=20261228dc"></script>
 <script>
 /* Figures: the final values live in the HTML. The count is decoration only and never shows zero. */
 (function(){
@@ -834,17 +834,18 @@
     var v=el.textContent.trim();if(!/^\d+(\.\d+)?$/.test(v))return false;
     el.dataset.count=v;return true}); // count to the written figure
   var UNF=function(s){s=String(s);return /^(id|tr|ru)$/.test(document.documentElement.lang)?s.replace(/(\d)\.(\d)/g,'$1,$2'):s};
-  els.forEach(function(el){el.textContent=UNF(el.dataset.count)});
+  var setN=window.uniDecSet||function(el,s){el.textContent=s};
+  els.forEach(function(el){setN(el,UNF(el.dataset.count))});
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   function run(el){
     var t=el.dataset.count,to=+t,d=(t.split('.')[1]||'').length,ms=900,s=null,done=false;
     if(to<10&&!d)return;
     el.style.display='inline-block';el.style.minWidth=el.getBoundingClientRect().width+'px';
-    function end(){done=true;el.textContent=UNF(t);el.style.minWidth=el.style.display=''}
+    function end(){done=true;setN(el,UNF(t));el.style.minWidth=el.style.display=''}
     setTimeout(end,ms+300); // the written figure always comes back, even if frames stop
     requestAnimationFrame(function f(n){
       if(done)return;if(s===null)s=n;
-      var p=Math.min(1,(n-s)/ms);el.textContent=UNF((to*(.6+.4*(1-Math.pow(1-p,3)))).toFixed(d));
+      var p=Math.min(1,(n-s)/ms);setN(el,UNF((to*(.6+.4*(1-Math.pow(1-p,3)))).toFixed(d)));
       if(p<1)requestAnimationFrame(f);
     });
   }
@@ -949,7 +950,7 @@
     [].slice.call(s.querySelectorAll('.mp-figs>li'),0,3).forEach(function(li){
       var n=li.querySelector('.mp-n').cloneNode(true),c=n.querySelector('[data-count]'),o=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span');
       if(c)c.textContent=c.dataset.count;
-      b.textContent=txt(n);sp.textContent=txt(li.querySelector('span'));o.appendChild(b);o.appendChild(sp);ul.appendChild(o)});
+      b.textContent=txt(n);sp.textContent=txt(li.querySelector('span'));o.appendChild(b);o.appendChild(sp);ul.appendChild(o);if(window.uniDecIn)uniDecIn(b)});
     card.querySelector('a').setAttribute('href','#'+id);
     pins.forEach(function(p){if(p.dataset.p===id)p.setAttribute('aria-current','true');else p.removeAttribute('aria-current')});
   }

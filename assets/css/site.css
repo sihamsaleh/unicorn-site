@@ -2505,3 +2505,11 @@ main[tabindex="-1"]:focus{outline:none}
 .facts-i b.w{font-size:clamp(20px,1.7vw,23px);line-height:1.5}
 .facts-i span:not(.fi){align-self:start;margin-top:2px}
 @media (max-width:420px){.facts-i>div{grid-template-columns:54px minmax(0,1fr);column-gap:14px}.facts-i .fi{width:54px;height:54px}}
+
+/* Decimals of amounts and areas: smaller and quieter than the whole number (wrapped by site.js) */
+data.dc,tspan.dc{font-size:.72em}
+data.dc{opacity:.62}
+tspan.dc{fill-opacity:.68}
+#kpis .dc{font-size:.8em;opacity:.7}
+.rp-bv .dc,.rp-tip .dc,td .dc,.inv-intro .dc{font-size:.84em;opacity:.8}
+.fv .dc{font-size:.86em;fill-opacity:.8}
