@@ -2502,6 +2502,7 @@ main[tabindex="-1"]:focus{outline:none}
 .facts-i svg{width:31px;height:31px;fill:none;stroke:var(--ink);stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
 .facts-i svg .g{stroke:#d9a65f}
 .facts-i b,.facts-i>div:first-child b{align-self:end;font-size:clamp(27px,2.3vw,32px);line-height:1.15}
+.facts-i b:not(.w){font-weight:700}
 .facts-i b.w{font-size:clamp(20px,1.7vw,23px);line-height:1.5}
 .facts-i span:not(.fi){align-self:start;margin-top:2px}
 @media (max-width:420px){.facts-i>div{grid-template-columns:54px minmax(0,1fr);column-gap:14px}.facts-i .fi{width:54px;height:54px}}
