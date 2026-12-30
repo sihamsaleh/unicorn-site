@@ -58,6 +58,29 @@
 .art .sec-ln{width:46px;margin-top:-2px}
 }
 </style>
+<!--guide-sec-css--><style>
+.gds{background:var(--paper);padding-block:clamp(52px,6vw,88px)}
+.gds-in{max-width:1100px;margin-inline:auto;padding-inline:var(--gutter);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(36px,7vw,96px)}
+.gds-t{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:560px}
+.gds-k{font-size:14px;font-weight:700;line-height:1.6;color:var(--brand)}
+.gds h2{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(26px,3vw,38px);line-height:1.4;color:var(--ink);text-wrap:balance}
+.gds p{margin:0;font-size:17px;line-height:1.95;color:#3a3f63;text-wrap:pretty}
+.gds .btn{margin-top:10px}
+.gds .btn small{font-size:12.5px;font-weight:400;opacity:.72}
+.gds-c{position:relative;display:block;width:clamp(210px,21vw,264px);margin-inline-end:clamp(0px,3vw,40px);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.gds-c::before{content:"";position:absolute;border-radius:5px;background:#fff;box-shadow:0 0 0 1px rgba(26,29,58,.1),0 34px 54px -28px rgba(14,18,51,.55)}
+html[dir=ltr] .gds-c::before{inset:7px -7px -7px 7px}
+html[dir=rtl] .gds-c::before{inset:7px 7px -7px -7px}
+.gds-c img{position:relative;width:100%;height:auto;border-radius:5px}
+.gds-c:hover{transform:translateY(-6px)}
+@media(max-width:760px){
+.gds-in{grid-template-columns:1fr;gap:34px}
+.gds-c{order:-1;width:190px;margin-inline:auto}
+.gds h2{font-size:27px}
+.gds p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.gds-c{transition:none}.gds-c:hover{transform:none}}
+</style><!--/guide-sec-css-->
 </head>
 <body>
 <a class="skip" href="#top">Перейти к содержимому</a>
@@ -176,6 +199,17 @@
       </section>
     </div>
   </article>
+  <!--guide-sec--><section class="gds" aria-labelledby="gds-h">
+    <div class="gds-in rv">
+      <div class="gds-t">
+        <span class="gds-k">Издание Unicorn Group</span>
+        <h2 id="gds-h">Путеводитель по жизни в Медине</h2>
+        <p>Познавательный путеводитель о жизни в Медине: от её религиозного и исторического значения до услуг, инфраструктуры и качества жизни.</p>
+        <a href="../medina-life/en/" class="btn btn-ink" hreflang="en">Открыть путеводитель <small>(на английском)</small></a>
+      </div>
+      <a href="../medina-life/en/" class="gds-c" tabindex="-1" aria-hidden="true" hreflang="en"><img src="../assets/img/medina-guide-cover-en.webp" width="640" height="905" alt="" loading="lazy" decoding="async"></a>
+    </div>
+  </section><!--/guide-sec-->
 </main>
 <footer class="bwf bwf-l6" data-in="false">
   <div class="mft"><span class="mft-stars" aria-hidden="true"><i style="top:6%;left:4%;animation-delay:0s"></i><i style="top:10%;left:18%;animation-delay:1.4s"></i><i style="top:47%;left:71%;animation-delay:2.1s"></i><i style="top:14%;left:32%;animation-delay:2.8s"></i><i style="top:51%;left:85%;animation-delay:3.5s"></i><i style="top:55%;left:7%;animation-delay:0.9s"></i><i style="top:59%;left:21%;animation-delay:2.3s"></i><i style="top:26%;left:74%;animation-delay:3s"></i><i style="top:63%;left:35%;animation-delay:3.7s"></i><i style="top:30%;left:88%;animation-delay:0.4s"></i></span><div class="mft-head"><span class="mft-logo" role="img" aria-label="Unicorn Group"></span><p class="mft-tg">Ваш первый адрес для инвестиций в Медине</p></div><nav class="mft-nav" aria-label="Быстрые ссылки"><a href="about.html">О нас</a><span class="mft-dot" aria-hidden="true"></span><a href="services.html">Наши услуги</a><a href="opportunities.html">Инвестиционные возможности</a><span class="mft-dot" aria-hidden="true"></span><a href="deal-arrangement.html">Организация сделок</a></nav><div class="mft-soc"><a href="https://www.linkedin.com/company/unicorn-ksa" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"></rect><path d="M8 10.5V16M12 16v-5.5M12 13c0-1.6 1-2.6 2.4-2.6s2.1.9 2.1 2.4V16"></path><circle cx="8" cy="7.7" r=".55" fill="currentColor"></circle></svg></a><a href="https://x.com/unicorn_1sa" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.1"><path d="M17.6 3.5h2.9l-6.3 7.2 7.4 9.8h-5.8l-4.5-5.9-5.2 5.9H3.2l6.7-7.7L2.8 3.5h5.9l4.1 5.4 4.8-5.4Zm-1 15.3h1.6L7.9 5.1H6.2l10.4 13.7Z"></path></svg></a><a href="mailto:PR@unicorn.com.sa" aria-label="Эл. почта"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg></a></div><svg class="mft-draw" viewBox="0 0 375 172" aria-hidden="true"><path pathLength="1000" d="M0 168 L61 168 L61 111.2 L58 111.2 L58 106.2 L62.4 106.2 L62.4 82.8 L59.4 82.8 L59.4 81.1 L63.9 77.8 L63.9 62.2 L61.5 62.2 L61.5 60.6 L65.1 58 L65.1 52.3 C63.9 47.3 66.6 39.5 70 35.9 L70 31 A3.2 3.2 0 1 0 70 24.6 A3.2 3.2 0 1 0 70 31 L70 35.9 C73.4 39.5 76.1 47.3 74.9 52.3 L74.9 58 L78.5 60.6 L78.5 62.2 L76.1 62.2 L76.1 77.8 L80.6 81.1 L80.6 82.8 L77.6 82.8 L77.6 106.2 L82 106.2 L82 111.2 L79 111.2 L79 168 L135 168 L135 154.6 L140 154.6 L140 152.6 C140 100.4 161.6 94.6 188 91.2 L188 86.2 A1.8 1.8 0 1 0 188 82.6 A1.8 1.8 0 1 0 188 86.2 L188 82.6 L188 76.2 L188 91.2 C214.4 94.6 236 100.4 236 152.6 L236 154.6 L241 154.6 L241 168 L297 168 L297 111.2 L294 111.2 L294 106.2 L298.4 106.2 L298.4 82.8 L295.4 82.8 L295.4 81.1 L299.9 77.8 L299.9 62.2 L297.5 62.2 L297.5 60.6 L301.1 58 L301.1 52.3 C299.9 47.3 302.6 39.5 306 35.9 L306 31 A3.2 3.2 0 1 0 306 24.6 A3.2 3.2 0 1 0 306 31 L306 35.9 C309.4 39.5 312.1 47.3 310.9 52.3 L310.9 58 L314.5 60.6 L314.5 62.2 L312.1 62.2 L312.1 77.8 L316.6 81.1 L316.6 82.8 L313.6 82.8 L313.6 106.2 L318 106.2 L318 111.2 L315 111.2 L315 168 L375 168"></path></svg></div>
