@@ -49,7 +49,7 @@
 
 @font-face{font-family:"TS";src:url("../fonts/noto-sans-latin-700-normal.woff2") format("woff2");font-weight:700;unicode-range: U+0, U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+1DE-1DF, U+1FA-1FB, U+22A-22D, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+327, U+329, U+1E08-1E09, U+1E2E-1E2F, U+1E4C-1E4F, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+202F, U+2032-2033, U+2039-203A, U+2044, U+2066-2069, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;}
 
-@font-face{font-family:"Num";src:url("../fonts/dm-serif-display-latin.woff2") format("woff2");unicode-range:U+0030-0039,U+0024,U+002B-002E,U+0025}
+@font-face{font-family:"Num";src:url("../fonts/jost-digits.woff2") format("woff2");unicode-range:U+0030-0039,U+0024,U+002B-002E,U+0025,U+2013,U+2212;font-weight:1 999;size-adjust:96%}
 :root{color-scheme:dark;--bg:#0f1130;--navy:#1a1d3a;--glass:rgba(14,18,51,.45);--glass2:rgba(255,255,255,.06);--edge:rgba(255,255,255,.14);--line:rgba(217,189,138,.32);--ink:#fff;--soft:rgba(255,255,255,.78);--mute:rgba(255,255,255,.56);--gold:#f0c48a;--gold2:#d9bd8a;--card:var(--glass)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
@@ -499,6 +499,8 @@ sup.sq{font-size:.55em;vertical-align:super;line-height:0}
 @font-face{font-family:"GDX";src:url("../fonts/gilda-display-latin.woff2") format("woff2");font-weight:400;font-display:swap}
 html[lang=ru] body{font-family:"TS",system-ui,sans-serif}
 html[lang=ru] h1,html[lang=ru] h2,html[lang=ru] h3,html[lang=ru] h4,html[lang=ru] .sub1,html[lang=ru] .lq,html[lang=ru] .card b.big.wd{font-family:"GDX","TD",serif;font-weight:400;letter-spacing:0}
+html[lang=ru] .card b.big.wd{font-family:"Num","GDX","TD",serif}
+.axn{flex:none}@media(max-width:480px){.axh{gap:10px}html[lang=ru] body .axh h3{font-size:18px}}
 html[lang=ru] main{text-align:left}
 html[lang=ru] .hd .tr,html[lang=ru] .qpanel .t{font-family:"GDX",serif;font-style:italic;text-align:center;direction:ltr}
 html[lang=ru] .hd .ref{direction:ltr}

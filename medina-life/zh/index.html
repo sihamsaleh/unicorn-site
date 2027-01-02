@@ -27,7 +27,7 @@
 @font-face{font-family:"TS";src:url("../fonts/thmanyah-sans-regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"TS";src:url("../fonts/thmanyah-sans-bold.woff2") format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"TD";src:url("../fonts/thmanyah-serif-display-black.woff2") format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:"Num";src:url("../fonts/dm-serif-display-latin.woff2") format("woff2");unicode-range:U+0030-0039,U+0024,U+002B-002E,U+0025}
+@font-face{font-family:"Num";src:url("../fonts/jost-digits.woff2") format("woff2");unicode-range:U+0030-0039,U+0024,U+002B-002E,U+0025,U+2013,U+2212;font-weight:1 999;size-adjust:96%}
 :root{color-scheme:dark;--bg:#0f1130;--navy:#1a1d3a;--glass:rgba(14,18,51,.45);--glass2:rgba(255,255,255,.06);--edge:rgba(255,255,255,.14);--line:rgba(217,189,138,.32);--ink:#fff;--soft:rgba(255,255,255,.78);--mute:rgba(255,255,255,.56);--gold:#f0c48a;--gold2:#d9bd8a;--card:var(--glass)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
@@ -477,6 +477,7 @@ sup.sq{font-size:.55em;vertical-align:super;line-height:0}
 @font-face{font-family:"Gilda Display";src:url("../fonts/gilda-display-latin.woff2") format("woff2");font-weight:400;font-display:swap}
 html[lang=zh] body{font-family:"TS","PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
 html[lang=zh] h1,html[lang=zh] h2,html[lang=zh] h3,html[lang=zh] h4,html[lang=zh] .sub1,html[lang=zh] .lq,html[lang=zh] .card b.big.wd{font-family:"Gilda Display","TD",serif;font-weight:400;letter-spacing:0}
+html[lang=zh] .card b.big.wd{font-family:"Num","Gilda Display","TD",serif}
 html[lang=zh] main{text-align:left}
 html[lang=zh] .hd .tr,html[lang=zh] .qpanel .t{font-family:"Gilda Display",serif;font-style:italic;text-align:center;direction:ltr}
 html[lang=zh] .hd .ref{direction:ltr}
