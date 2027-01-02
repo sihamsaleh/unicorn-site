@@ -105,11 +105,11 @@
   </div>
 </footer>
 
-<script src="assets/js/site.js?v=20261230ds"></script>
+<script src="assets/js/site.js?v=20270102lk"></script>
 <script>
 /* Topic preselect, only for links that carry ?topic= (from the deal arrangement page) */
 (function(){var k=new URLSearchParams(location.search).get('topic');if(!k)return;
-var id={offer:'t5',operate:'t6',discuss:'t2',study:'t4',report:'t4'}[k];var r=id&&document.getElementById(id);if(!r)return;
+var id={offer:'t5',operate:'t6',discuss:'t2',study:'t4',report:'t4',consult:'t1',site:'t3'}[k];var r=id&&document.getElementById(id);if(!r)return;
 var l=r.closest('label');if(l)l.hidden=false;r.checked=true;
 var m=document.getElementById('fmsg');if(m&&r.dataset.ph)m.placeholder=r.dataset.ph;
 var op={'jawharat-al-gharb':'جوهرة الغرب','educational-complexes':'تطوير وتشغيل مجمعات تعليمية'}[new URLSearchParams(location.search).get('opp')];if(m&&op&&!m.value)m.value='أرغب في معرفة المزيد عن فرصة'+' «'+op+'»';

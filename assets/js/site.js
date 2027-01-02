@@ -523,14 +523,18 @@
       var show=function(viaSheet){var d=$('#cdone'); d.hidden=false;
         var ex=$('#cextra'); if(ex) ex.hidden=topic.indexOf('استشارة')<0;
         var fb=d.querySelector(".cfall"); if(fb) fb.style.display=viaSheet?"none":"";
+        /* "we received your request" shows only once the server confirmed it; the email fallback shows its own line alone */
+        var ok=d.querySelector('.cok');
+        if(!ok){ok=document.createElement('span');ok.className='cok';d.insertBefore(ok,d.firstChild);while(ok.nextSibling&&ok.nextSibling!==fb)ok.appendChild(ok.nextSibling)}
+        ok.hidden=!viaSheet;
         $('#cmail').setAttribute('href',href);
         if(!viaSheet){try{window.location.href=href}catch(x){}}};
       var rows=[['الاسم',name],['الجوال',phone||'-'],['البريد الإلكتروني',email||'-'],['الموضوع',topic]];
       if(site){rows.push(['رابط الموقع',el.fmap.value.trim()],['المساحة (م²)',el.farea.value.trim()])}
       rows.push(['الرسالة',msg]);
-      var p=window.uniSend&&uniSend('تواصل معنا','['+topic+'] من '+name,rows);
+      var p=window.uniSend&&uniSend('تواصل معنا','['+topic+'] من '+name,rows,true);
       if(!p){show(false);return}
-      var btn=form.querySelector('[type=submit]'); if(btn) btn.disabled=true;
+      var btn=form.querySelector('[type=submit]'); if(btn) btn.disabled=true; $('#cdone').hidden=true;
       p.then(function(){show(true);form.reset()},function(){show(false)}).then(function(){if(btn)btn.disabled=false});
     });
   }
@@ -573,8 +577,9 @@
     [].forEach.call(form.querySelectorAll('[data-cal] .q-cal-sum.on b'),function(b){rows.push(['الموعد المختار',b.textContent.trim()])});
     return rows;
   };
-  /* returns a promise when the sheet is connected, or null so the page keeps its email fallback */
-  window.uniSend=function(formName,subject,rows){
+  /* returns a promise when the sheet is connected, or null so the page keeps its email fallback.
+     confirm=true reads the server's reply and rejects unless it says the request was saved */
+  window.uniSend=function(formName,subject,rows,confirm){
     if(!FORMS_URL)return null;
     /* GA4 lead event, named by page so it is the same in every language */
     if(window.uniTrack){
@@ -585,8 +590,9 @@
       uniTrack('generate_lead',{form_name:fn,site_language:lg});
       uniTrack(EV[fn]||'lead_other',{form_name:fn,site_language:lg});
     }
-    return fetch(FORMS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    var sent=fetch(FORMS_URL,{method:'POST',mode:confirm?'cors':'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
       body:JSON.stringify({form:formName,subject:subject,rows:rows,page:location.pathname})});
+    return confirm?sent.then(function(r){return r.json()}).then(function(j){if(!j||j.ok!==true)throw new Error('not saved')}):sent;
   };
 })();
 
@@ -638,4 +644,17 @@
     t.parentNode.replaceChild(f,t);
   });
   fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+})();
+
+/* Contact page: switching language keeps the link's parameters (opportunity, report issue) and the request type chosen in the form */
+(function(){
+  var form=document.getElementById('cform');if(!form)return;
+  var links=[].slice.call(document.querySelectorAll('.lang-sw a[hreflang],.m-lang a[hreflang]'));
+  var KEY={t1:'consult',t2:'discuss',t3:'site',t4:'study',t5:'offer',t6:'operate'};
+  links.forEach(function(a){a.setAttribute('data-base',a.getAttribute('href').split(/[?#]/)[0])});
+  function upd(q){links.forEach(function(a){a.setAttribute('href',a.getAttribute('data-base')+q)})}
+  upd(location.search);
+  form.addEventListener('change',function(e){
+    if(e.target.name!=='topic'||!KEY[e.target.id])return;
+    var p=new URLSearchParams(location.search);p.set('topic',KEY[e.target.id]);upd('?'+p)});
 })();
