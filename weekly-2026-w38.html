@@ -24,7 +24,11 @@
 .phero-cta2{margin-inline-start:10px}@media(max-width:900px){.phero-cta2{display:flex;width:max-content;margin-inline-start:0;margin-top:12px}}
 .wk-crumb{display:flex;gap:8px;font-size:13.5px;color:rgba(255,255,255,.75);margin-bottom:14px}.wk-crumb a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .wk-pub{font-size:.9em;opacity:.8}
-.wk-head{margin-bottom:clamp(22px,3vw,36px)}
+.wk-page .block{padding-block:clamp(20px,2.4vw,32px)}
+.wk-page .phero+.block{padding-top:clamp(40px,4.6vw,64px)}
+.wk-page .block.wk-end{padding-top:clamp(28px,3vw,40px);padding-bottom:clamp(56px,6vw,88px)}
+.wk-head{margin-bottom:clamp(18px,2.4vw,28px)}
+.wk-h3{margin-top:clamp(24px,2.8vw,36px)!important}
 .wk-sub{font-size:14px;color:var(--ink-soft);margin-top:8px}
 .wk-lead{font-size:clamp(16px,1.5vw,19px);line-height:1.9;max-width:62ch;margin-bottom:clamp(22px,3vw,34px)}
 .wk-soft{background:var(--paper)}
@@ -84,7 +88,7 @@
   <div><a href="contact.html" class="btn btn-light" style="font-size:15px">تواصل معنا</a></div>
 </div>
 
-<main id="top" tabindex="-1">
+<main id="top" class="wk-page" tabindex="-1">
   <section class="phero wk-hero">
     <img src="assets/img/madinah-1.webp" srcset="assets/img/madinah-1-sm.webp 836w, assets/img/madinah-1.webp 1672w" sizes="100vw" alt="" style="object-position:50% 68%">
     <div class="wrap">
