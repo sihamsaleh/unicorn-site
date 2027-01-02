@@ -8,6 +8,8 @@
   var GTM_ID='GTM-PLS96VQS';
   var LIVE=/(^|\.)unicorn\.com\.sa$/.test(location.hostname);
   window.uniTrack=function(){};
+  /* team devices opt out once at /team.html: nothing is loaded or counted on them */
+  try{if(localStorage.getItem('uni_team')==='1')return}catch(e){}
   if(!LIVE||(!GA_ID&&!GTM_ID))return;
   window.dataLayer=window.dataLayer||[];
   function load(src){var s=document.createElement('script');s.async=true;s.src=src;document.head.appendChild(s)}
@@ -117,7 +119,7 @@
     nums.forEach(function(n){n.dataset.to=n.dataset.raw||n.textContent;n.textContent=UNF((0).toFixed((n.dataset.to.split('.')[1]||'').length))});
     // keep each counting number at a fixed width (widest digit x digit count) so the row never wobbles
     var fixW=function(){nums.forEach(function(n){
-      var to=n.dataset.to,t=document.createElement('span'),mx=0;t.style.cssText='position:absolute;visibility:hidden;white-space:pre';n.parentElement.appendChild(t);
+      var to=n.dataset.to,t=document.createElement('span'),mx=0;t.style.cssText='position:absolute;visibility:hidden;white-space:pre;letter-spacing:'+getComputedStyle(n).letterSpacing;n.parentElement.appendChild(t);
       for(var d=0;d<10;d++){t.textContent=String(d);mx=Math.max(mx,t.getBoundingClientRect().width)}
       t.textContent=to.replace(/[0-9]/g,'');var rest=t.getBoundingClientRect().width;t.remove();
       n.style.width=Math.ceil(mx*to.replace(/[^0-9]/g,'').length+rest+1)+'px';n.style.textAlign='left';
@@ -598,4 +600,42 @@
     if(m&&!m.querySelector('a[href="'+href+'"]')){var b=document.createElement('a');b.href=href;b.className='mnav-pv';b.textContent=t;m.appendChild(b)}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();
+})();
+
+// Large and heading digits get a light space between them (digits only: Arabic letters must stay joined).
+// Browsers ignore letter-spacing on digits that share a line with Arabic, so each number sits in its own inline-block.
+(function(){
+  if(!document.body)return;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),L=[],t;
+  while((t=w.nextNode()))if(/\d/.test(t.data))L.push(t);
+  var S=[],fit=function(){
+    // tighten when the wider number would push its unit to a new line
+    S.forEach(function(x){
+      var e=x[0],p=e.parentElement,h;
+      while(p.parentElement&&(getComputedStyle(p).display.indexOf('inline')===0||/flex/.test(getComputedStyle(p.parentElement).display)))p=p.parentElement;
+      [0,.05,.03,.015,0].some(function(v,i){
+        e.style.letterSpacing=v+'em';if(x[1])e.style.marginRight=-v+'em';
+        if(!i){h=p.offsetHeight;return false}
+        return p.offsetHeight<=h+4;
+      });
+    });
+  },space=function(e){
+    var s=getComputedStyle(e);
+    S.push([e,s.display.indexOf('inline')===0&&parseFloat(s.marginRight)===0]);
+    if(s.display==='inline')e.style.display='inline-block';
+  };
+  L.forEach(function(t){
+    var e=t.parentElement;
+    if(!e||e.closest('script,style,noscript,svg,select,textarea,.nm,.eyebrow,.latin,.kicker'))return;
+    if(!e.closest('h1,h2,h3,h4')&&parseFloat(getComputedStyle(e).fontSize)<19)return;
+    if(e.childNodes.length===1&&/^[\d\s.,+%\u2013\u200e\u200f-]+$/.test(t.data)&&!/^H[1-4]$/.test(e.tagName)){space(e);return}
+    var f=document.createDocumentFragment();
+    t.data.split(/(%?\d(?:[\d.,\/:-]*\d)?%?)/).forEach(function(x){
+      if(!x)return;
+      if(!/\d/.test(x)){f.appendChild(document.createTextNode(x));return}
+      var n=document.createElement('data');n.className='nm';n.textContent=x;n.style.cssText='display:inline-block;letter-spacing:.05em;margin-right:-.05em';f.appendChild(n);
+    });
+    t.parentNode.replaceChild(f,t);
+  });
+  fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
 })();
